@@ -14308,5 +14308,72 @@
         "开发记录说明了如何根据验证错误和推理开销逐次调整几何处理、特征乘积和拟合方法。"
       ]
     }
+  },
+  {
+    "id": "acerola-cube",
+    "category": "control",
+    "name": [
+      "Wuji Hand 2 · Two hands turn a cube",
+      "舞肌 Hand 2 · 双手转魔方"
+    ],
+    "author": "Acerola-OvO",
+    "year": 2027,
+    "summary": [
+      "An 810-byte Python program reads the cube’s pose and six face angles 100 times a second. It directs two wrists and 40 finger joints through a supplied sequence of turns.",
+      "810 字节的 Python 程序每秒读取 100 次魔方位姿和六个面的转角，控制两个手腕和 40 个手指关节，执行给定的转动序列。"
+    ],
+    "detail": [
+      "The author reports 44 successful full sequences in 44 simulated starts. A separate three-move test gives 44/44 without pushes, 38/44 with 1 N pulses and 9/44 with 2 N pulses. The controller gets ground-truth state and a move list. It does not plan a solution from sticker colors.",
+      "作者报告在仿真中，44 个开局全部执行完指定序列并还原魔方。另一组三步测试中，无推力、1 N 和 2 N 脉冲推力下分别成功 44、38、9 次，每组 44 次。控制器读取状态真值，转动顺序由外部给定，未考查从色块推算解法。"
+    ],
+    "links": {
+      "Project": "https://acerola-ovo.github.io/Heuristic-Dexterous-Manipulation/",
+      "Code": "https://github.com/Acerola-OvO/Heuristic-Dexterous-Manipulation/tree/67db7d272b929d6bcb2652b4460b838d6b64b88d/cube",
+      "Policy": "https://github.com/Acerola-OvO/Heuristic-Dexterous-Manipulation/blob/67db7d272b929d6bcb2652b4460b838d6b64b88d/cube/810b.py",
+      "Explanation": "https://github.com/Acerola-OvO/Heuristic-Dexterous-Manipulation/blob/67db7d272b929d6bcb2652b4460b838d6b64b88d/cube/readable.py",
+      "Environment": "https://github.com/Acerola-OvO/Heuristic-Dexterous-Manipulation/blob/67db7d272b929d6bcb2652b4460b838d6b64b88d/cube/world.py",
+      "Evaluation": "https://github.com/Acerola-OvO/Heuristic-Dexterous-Manipulation/blob/67db7d272b929d6bcb2652b4460b838d6b64b88d/cube/evaluate.py",
+      "Results": "https://github.com/Acerola-OvO/Heuristic-Dexterous-Manipulation/blob/67db7d272b929d6bcb2652b4460b838d6b64b88d/cube/results/cube.json",
+      "Disturbances": "https://github.com/Acerola-OvO/Heuristic-Dexterous-Manipulation/blob/67db7d272b929d6bcb2652b4460b838d6b64b88d/cube/results/disturbed.json"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Acerola-OvO/Heuristic-Dexterous-Manipulation/blob/67db7d272b929d6bcb2652b4460b838d6b64b88d/README.md#cube",
+      "why": [
+        "The coding agent revised the controller after simulated failures. A numerical search tuned the grasps in the same simulator.",
+        "编程智能体根据仿真失败修改控制逻辑，抓握参数也通过仿真搜索确定。"
+      ]
+    }
+  },
+  {
+    "id": "heurbench",
+    "category": "discovery",
+    "name": [
+      "HeurBench · Learning across changing conditions",
+      "HeurBench · 工况变化下的持续学习"
+    ],
+    "author": "Tastick0829",
+    "year": 2027,
+    "summary": [
+      "How much does an edited policy retain? A model revises one Python program through three changing conditions in CartPole, dispatch scheduling or maze navigation.",
+      "同一段 Python 策略连续经过三轮工况变化后，还能处理早期情形吗？任务包括倒立摆、调度和迷宫导航。"
+    ],
+    "detail": [
+      "The study compares a score alone, a failure trace and a check against regressions on earlier conditions. The authors report 45 complete runs with one model, separating policy selection from held-out tests.",
+      "研究比较只读得分、查看失败轨迹和加入早期工况回归检查三种方式。作者报告一个模型完成了 45 次实验，保留哪版程序由开发集决定，测试集单独评估。"
+    ],
+    "links": {
+      "Code": "https://github.com/Tastick0829/heurbench/tree/0fb481b1c6e05728a99d26fb6d9ce63e6468ac48",
+      "Protocol": "https://github.com/Tastick0829/heurbench/blob/0fb481b1c6e05728a99d26fb6d9ce63e6468ac48/docs/PROTOCOL.md",
+      "Harness": "https://github.com/Tastick0829/heurbench/blob/0fb481b1c6e05728a99d26fb6d9ce63e6468ac48/heurbench/harness.py"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/Tastick0829/heurbench/blob/0fb481b1c6e05728a99d26fb6d9ce63e6468ac48/README.md",
+      "why": [
+        "The model reads evaluations and submits replacement source code. Accepted revisions carry forward to the next condition.",
+        "模型阅读评测反馈后提交新的策略源码。通过验收的版本进入下一工况。"
+      ]
+    }
   }
 ]

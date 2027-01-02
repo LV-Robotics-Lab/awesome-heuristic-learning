@@ -1,0 +1,41 @@
+{
+  "revision": "a88956b9c952e0230d0249df3af72a6cc0e5ac80",
+  "weights": "bc37ec72ae79c2a5bdcfd617909cd2a9bf52ef6c4729d0b226a02af4b297b6c2",
+  "examples": {
+    "demo": {
+      "components": 32,
+      "symbols": 28,
+      "regions": 16,
+      "checkpoints": 48,
+      "tex": "\\int_{0}^{\\infty} e^{- x^{2}} d x = \\frac{\\sqrt{\\pi}}{2}, \\sum_{n = 1}^{\\infty} \\frac{1}{n^{2}} = \\frac{\\pi^{2}}{6}"
+    },
+    "quadratic": {
+      "components": 16,
+      "symbols": 9,
+      "regions": 5,
+      "checkpoints": 25,
+      "tex": "x = \\frac{- b \\pm \\sqrt{b^{2} - 4 a c}}{2 a}"
+    },
+    "rotation_matrix": {
+      "components": 24,
+      "symbols": 21,
+      "regions": 5,
+      "checkpoints": 34,
+      "tex": "R = \\left( \\begin{array}{c c}{\\cos \\theta} &{- \\sin \\theta} \\\\{\\sin \\theta} &{\\cos \\theta} \\\\ \\end{array} \\right)"
+    },
+    "schrodinger": {
+      "components": 13,
+      "symbols": 11,
+      "regions": 3,
+      "checkpoints": 20,
+      "tex": "\\hat{H} \\psi = i \\hbar \\frac{\\partial \\psi}{\\partial t}"
+    },
+    "dark_screenshot_sce": {
+      "components": 15,
+      "symbols": 10,
+      "regions": 4,
+      "checkpoints": 23,
+      "tex": "Y = \\frac{X - E (X)}{\\sqrt{D (X)}}"
+    }
+  }
+}

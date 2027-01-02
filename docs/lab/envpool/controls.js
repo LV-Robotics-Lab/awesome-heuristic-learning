@@ -9,7 +9,7 @@ import {START,configs} from './simulation.js?v=paths';
 export function sceneMenu(id,search,t,svg){
   const key=search.get('control');
   const env=search.get('policy')==='envpool';
-  const scene=id==='flight-lab'&&search.has('airTask')?'flight-nav':['skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge'].includes(id)?id:id==='cbwbt'?'x2':id==='kori-locomotion'?(key==='drone'?'drone':key==='swim'?'kori-swim':'kori-quad'):id==='backflip'?'backflip':id==='ant'?(env?'trot':key==='gait'?'gait':'ant'):
+  const scene=id==='flight-lab'&&search.has('airTask')?'flight-nav':['skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4'].includes(id)?id:id==='cbwbt'?'x2':id==='kori-locomotion'?(key==='drone'?'drone':key==='swim'?'kori-swim':'kori-quad'):id==='backflip'?'backflip':id==='ant'?(env?'trot':key==='gait'?'gait':'ant'):
     key==='cheetah'?(env?'stride':'cheetah'):
     ['chairs','hopper','walker','pusher'].includes(key)||Object.hasOwn(configs,key)?key:'double';
   const activeScene=scene==='kori-swim'?'swim':scene==='stride'?'cheetah':['gait','trot'].includes(scene)?'ant':scene;
@@ -33,7 +33,7 @@ export function sceneMenu(id,search,t,svg){
   const trial=picked[0];
   const labels={
     x2:t('Tracking','动作跟踪'),
-    chairs:t('Rocket Chairs','火箭抢位'),drone:t('LSY · racing','LSY · 竞速'),'flight-lab':t('QuadRace','四旋翼竞速'),'flight-nav':t('Drone navigation','无人机导航'),'frontier-program':t('Frontier flight','室内探索'),'reflex-forge':t('Cargo drone','吊运无人机'),skydio:t('X2 flips','X2 前翻'),'drone-race-lab':t('Fisheye racing','鱼眼竞速'),q4flight:t('Q4 · flight','Q4 · 特技飞行'),
+    chairs:t('Rocket Chairs','火箭抢位'),'lsy-safe4':t('LSY · Replan','LSY · 重规划'),drone:t('LSY · racing','LSY · 竞速'),'flight-lab':t('QuadRace','四旋翼竞速'),'flight-nav':t('Drone navigation','无人机导航'),'frontier-program':t('Frontier flight','室内探索'),'reflex-forge':t('Cargo drone','吊运无人机'),skydio:t('X2 flips','X2 前翻'),'drone-race-lab':t('Fisheye racing','鱼眼竞速'),q4flight:t('Q4 · flight','Q4 · 特技飞行'),
     'kori-quad':t('Quadruped','四足奔跑'),
     backflip:t('Backflip','后空翻'),hopper:t('Hopper','单腿跳'),walker:t('Walker2d','双足走'),pusher:t('Pusher','推圆盘'),
     humanoid:t('Humanoid','人形奔跑'),stand:t('Stand up','起身站稳'),
@@ -70,8 +70,8 @@ export function sceneMenu(id,search,t,svg){
   };
   const opt=k=>'<option value="'+k+'"'+(activeScene===k?' selected':'')+'>'+labels[k]+'</option>';
   const selector='<label class="pool-scene"><select aria-label="'+t('MuJoCo environment','MuJoCo 环境')+'">'+
-    ['humanoid','stand','pusher','reach','ant','cheetah','walker','hopper','backflip','kori-quad','drone','flight-lab','flight-nav','frontier-program','reflex-forge','chairs','skydio','q4flight','drone-race-lab','x2','swim','double','pole'].map(opt).join('')+'</select>'+svg('down')+'</label>';
-  if(['chairs','skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','flight-nav'].includes(scene))return {selector,scene};
+    ['humanoid','stand','pusher','reach','ant','cheetah','walker','hopper','backflip','kori-quad','drone','lsy-safe4','flight-lab','flight-nav','frontier-program','reflex-forge','chairs','skydio','q4flight','drone-race-lab','x2','swim','double','pole'].map(opt).join('')+'</select>'+svg('down')+'</label>';
+  if(['chairs','skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4','flight-nav'].includes(scene))return {selector,scene};
   if(scene==='x2')return x2Menu(selector,search,t,svg);
   if(scene==='drone')return droneMenu(selector,search,t,svg);
   if(id==='kori-locomotion')return motionMenu(scene,selector,search,t,svg);

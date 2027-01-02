@@ -59,6 +59,8 @@ const choices=[
   ['#swiftbox','35,822'],['?boxSample=cat#swiftbox','35,822'],
   ['#mnist-shrink160','9,912'],['?shrinkIndex=321#mnist-shrink160','5,576'],
   ['#simon-wbt','500'],['?simonTick=245#simon-wbt','500'],
+  ['#lsy-safe4','36'],['?lsySeed=4001&lsyCue=change#lsy-safe4','4.36'],
+  ['#latex-ocr','150'],['?formula=rotation_matrix#latex-ocr','79'],
   ['#microduck-hl','4,102'],['?mhCase=r004852&mhTick=241#microduck-hl','4,102'],
   ['#microduck-zero','347,840'],['?duck=push320-251-back-3&duckTick=163#microduck-zero','133/168'],
   ['#microduck-kaiwen','1,836'],['?kwFit=after&kwPose=live22#microduck-kaiwen','414'],

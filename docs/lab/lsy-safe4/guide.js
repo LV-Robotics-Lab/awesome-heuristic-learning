@@ -1,0 +1,35 @@
+export const stops=[109,166,198,205,116,121,129,130,152,268,312,314,70,73,75];
+export function guide(t){
+  return [
+    [t('Read the course','读取赛道'),t('K counts the five passes. The map starts with nominal poses. Objects become known within a horizontal radius of 70 cm. The policy also reads the drone’s position, velocity and attitude.',
+      'K 表示要穿门五次。地图初始为标称位置。水平距离进入 70 厘米时，仿真器给出物体的实际位置。策略也读取飞机位置、速度和姿态。')],
+    [t('Detect a map change','检查地图变化'),t('A new gate pose or pole position can trigger another six ticks of search. The first call also activates search.',
+      '门框位姿或立柱位置变化可触发六个控制周期的搜索，首次调用也会触发。')],
+    [t('Search for a lower cost','搜索更低代价'),t('The browser ports the JAX search to NumPy. Four rounds each score 48 proposals and keep eight. The cost penalizes collisions, thrust, turning, time and departures from the prior plan.',
+      '浏览器以 NumPy 移植 JAX 搜索。每轮评估 48 组方案，选出 8 组，共四轮。代价包括碰撞、推力、转动、用时和偏离原计划。')],
+    [t('Set time to target','更新剩余时间'),t('Only the knots still free to move receive the winning values. The controller updates the time left on this leg if the first knot was free.',
+      '仅替换允许调整的航点。若首个航点可调，控制器也会更新本段剩余时间。')],
+    [t('Move the gate targets','更新穿门目标'),t('Map each local pass position, velocity and acceleration into the world. The current target freezes near arrival. Orange shows the new quintic path before obstacle offsets. The dashed line shows the previous plan at the same clock time.',
+      '把各门局部的位置、速度与加速度变换到世界坐标。临近穿门时锁定当前目标。橙线是未加避障偏移的五次曲线，虚线是相同时刻更新前的路线。')],
+    [t('Join the next segment','拼接下一段'),t('Two quintics connect the current reference to the next two knots, matching position, velocity and acceleration at the join. The readout is the remaining time on the first segment.',
+      '两段五次多项式连接参考状态与后两个航点，在接点保持位置、速度、加速度连续。读数是当前段剩余时间。')],
+    [t('Plan pole clearance','规划绕柱'),t('Check the two segments against poles. The readout shows the largest planned detour, in meters.',
+      '检查两段曲线与立柱的间距。读数是规划的最大绕行偏移量，单位为米。')],
+    [t('Bend the reference','修正参考轨迹'),t('Evaluate the collision-adjusted reference 20 ms ahead. The three coordinates give the next desired point, before tracking error.',
+      '计算 20 毫秒后经避障修正的参考状态。三个坐标对应期望位置，尚未考虑跟踪误差。')],
+    [t('Advance the flight clock','推进参考时钟'),t('Wait for the rotors to spin up. The reference can advance more slowly when the vehicle lags. Physical time still advances 20 ms per cycle.',
+      '等待旋翼提速。若飞机滞后，参考时钟可减速。物理时间每个周期仍推进 20 毫秒。')],
+    [t('Estimate thrust response','估计推力响应'),t('Compare the measured velocity change with the previous command. Limit the gain estimate to 0.8–1.25.',
+      '用速度变化与上一条指令比较，将推力增益估计限制在 0.8 至 1.25。')],
+    [t('Encode the thrust','编码推力'),t('Transform the requested thrust into an acceleration command using the onboard mass and thrust calibration. The readout shows thrust in newtons.',
+      '用机载质量和推力标定，把目标推力转成加速度指令。读数为牛顿。')],
+    [t('Return 16 values','返回 16 个数'),t('The first six echo the measured position and velocity. Acceleration, a quaternion and three angular rates complete the command. The last three values are shown here.',
+      '前六项回填实测位置和速度，后面是加速度、四元数和三轴角速度。这里显示末三项。')],
+    [t('Apply noisy commands','执行带噪声的指令'),t('The 50 Hz state controller converts the perturbed command to desired attitude and collective thrust. This is browser simulation code.',
+      '浏览器仿真以 50 Hz 将扰动后的状态指令转换为目标姿态和总推力。')],
+    [t('Fly ten physics steps','推进十个物理步'),t('Every 2 ms the attitude controller updates four motor targets. Integrate rotor response and rigid-body motion. The number is the fastest rotor speed.',
+      '姿态控制器每 2 毫秒更新四个电机目标。仿真积分旋翼响应和刚体运动。数值是最快旋翼的转速。')],
+    [t('Check the crossing','判定穿门'),t('Test bounds, collisions and the next required gate. Cross gates 1, 2, 3, 4 and then 2 again. The finish time uses the fifth crossing. The simulator disables the aircraft one step later.',
+      '检测越界、碰撞和指定门。按 1、2、3、4、2 的顺序穿门。完赛用时以第五次穿门为准，仿真器在下一步停机。')]
+  ];
+}

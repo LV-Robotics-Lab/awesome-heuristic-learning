@@ -277,6 +277,18 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Over ten seconds, mean horizontal base, height and hand errors were 0.394, 0.133 and 0.372 cm in Chrome. Native simulation gave 0.432, 0.126 and 0.390 cm.',
       '十秒内，Chrome 测得基座水平、基座高度和双手平均误差依次为 0.394、0.133 和 0.372 厘米。原生仿真对应为 0.432、0.126 和 0.390 厘米。'),
     'simon-wbt/README.md','simon-wbt/checks.json');
+  if(id==='lsy-safe4')return row(t('LSY · Crazyflie · Level 2','LSY · Crazyflie · 第 2 关'),
+    t('On the same 12 courses, Safe4 and Race6 each finished 11. Safe4 finished 6 when we disabled the search it runs in flight. All 36 outcomes matched native execution.',
+      '同样的 12 条赛道，Safe4 与 Race6 各完成 11 条，关掉飞行中搜索的 Safe4 完成 6 条。36 次完赛判断均与原生程序一致。'),
+    t('On 30 flights every position component agreed within 11 µm. On the other six, numerical differences changed the search. Deviations reached 4.36 cm on one axis and one control tick at a gate.',
+      '其中 30 条轨迹的位置各分量偏差不超过 11 微米。另 6 次的数值差异改变了搜索结果，单轴偏差最大 4.36 厘米，穿门时刻最多差一个控制周期。'),
+    'lsy-safe4/README.md','lsy-safe4/checks.json');
+  if(id==='latex-ocr')return row(t('LaTeX from a screenshot · Po Tsui','把公式截图转成 LaTeX · Po Tsui'),
+    t('On five of the author’s images, the browser matched the native program on grayscale pixels, masks, 100 connected components, 79 top-level symbols and 33 parsing regions.',
+      '作者附带的五个样例中，浏览器与原生程序的灰度像素、掩码、100 个连通域、79 个顶层符号和 33 个解析区域一致。'),
+    t('All five formula strings and 150 trace checkpoints matched. These are examples from the repository. They do not establish accuracy on unfamiliar fonts or handwritten equations.',
+      '五段公式文本和 150 个执行检查点一致。这些样例来自原仓库，不能据此判断陌生字体或手写公式上的准确率。'),
+    'latex-ocr/README.md','latex-ocr/verified.json');
   if(id==='microduck-hl')return row('Microduck HL · DesertsP · MuJoCo 4.2.0',
     t('A 50 Hz C controller drives the robot in a 200 Hz simulation. The developer fitted some feedback gains to demonstrations from an ONNX policy.',
       'C 控制器以 50 Hz 驱动机器人，物理仿真频率为 200 Hz。开发者用 ONNX 策略的示范拟合了部分反馈增益。'),

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>Compare LaTeX OCR with native Python</title>
+<style>pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<pre>Loading Python…</pre>
+<script type="module">
+import {formulas,revision} from '../../docs/lab/latex-ocr/catalog.js';
+const pre=document.querySelector('pre');
+const worker=new Worker('../../docs/lab/latex-ocr/worker.js',{type:'module'});
+function send(message){
+  return new Promise((resolve,reject)=>{
+    worker.onmessage=({data})=>data.type==='error'?reject(Error(data.why)):resolve(data);
+    worker.onerror=e=>reject(Error(e.message));
+    worker.postMessage(message);
+  });
+}
+async function digest(image){
+  const bytes=Uint8Array.from(atob(image[2]),c=>c.charCodeAt(0));
+  if(bytes.length!==image[0]*image[1])throw Error('Invalid size');
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+  return Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('');
+}
+try{
+  const native=await (await fetch('native.json')).json();
+  const {info}=await send({type:'boot'});
+  const results={revision,weights:native.weights,examples:{}};
+  let seq=0;
+  for(const key of Object.keys(formulas)){
+    pre.textContent='Reading '+key;
+    const {batch}=await send({type:'start',seq:++seq,count:1000,payload:{key}});
+    const get=k=>batch.find(x=>x.kind===k), last=batch.at(-1);
+    const symbols=get('symbols').symbols;
+    if(!last.last||last.kind!=='latex'||!batch.every(x=>
+      info.files[x.source].text.split('\n')[x.line-1]?.trim()&&x.calls[0].path===x.stack.join(' › ')&&x.owner===x.stack[0]))throw Error('Invalid trace');
+    const observed={
+      gray:await digest(get('input').image),mask:await digest(get('mask').image),
+      components:get('components').boxes,symbols:symbols.map(a=>[a.box,a.kind,a.token]),
+      crops:await Promise.all(symbols.map(a=>digest(a.mask))),
+      tex:last.tex,regions:batch.filter(e=>e.kind==='region').map(x=>[x.role,x.depth,x.tex]),
+      features:batch.filter(e=>e.kind==='feature').map(x=>x.box),
+      calls:batch.map(e=>e.stack)
+    };
+    for(const [field,value] of Object.entries(observed)){
+      if(JSON.stringify(value)!==JSON.stringify(native.examples[key][field]))throw Error(key+' '+field+' mismatch '+JSON.stringify(value).slice(0,320));
+    }
+    results.examples[key]={components:observed.components.length,symbols:symbols.length,regions:observed.regions.length,checkpoints:batch.length,tex:last.tex};
+  }
+  pre.textContent=JSON.stringify(results,null,2);pre.dataset.status='ok';
+}catch(error){pre.textContent=String(error);pre.dataset.status='failed'}
+finally{worker.terminate()}
+</script>
+</html>

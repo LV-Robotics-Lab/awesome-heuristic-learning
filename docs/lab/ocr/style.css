@@ -136,3 +136,12 @@
   .ocr .oc-cost{gap:4px}
   .ocr .oc-operation select{max-width:57%}
 }
+.ocr .stage-head select.ocr-task{min-width:0;max-width:78px}
+@media (max-width:1080px){
+  .ocr .stage-head:has(.ocr-task){grid-template-columns:62px minmax(0,1.06fr) minmax(0,.8fr) minmax(0,1fr) auto;gap:5px}
+  .ocr .stage-head select.ocr-task{font-size:12px;padding-left:4px}
+}
+@media (max-width:480px){
+  .ocr .stage-head:has(.ocr-task){grid-template-columns:53px minmax(0,1fr) minmax(0,.74fr) minmax(0,.78fr) auto;gap:3px;padding-inline:7px}
+  .ocr .stage-head:has(.ocr-task) :is(select,button){font-size:11px;padding-inline:2px}
+}

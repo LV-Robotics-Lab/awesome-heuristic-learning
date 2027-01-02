@@ -1,0 +1,15 @@
+{
+  "LICENSE": "83aef7fb8da2078d16518d70fd7d316a377b781bb43b51bcf66d6bb42400c590",
+  "bank.py": "e87ac751d74162cd2c9b66296fb42e43f7c72b11e8cc70fca64ebf35cc36a6a9",
+  "demo.png": "0e7d9b1f9cc3434e3254155cd93518da08c268cd05c3d43ae280a560652ba3d3",
+  "examples/dark_screenshot_sce.png": "2f40a2273de3d5363fd8d2e65dc0592fcdd230c5ca69a810d5dc0ea3b09c39a0",
+  "examples/quadratic.png": "1acb63002db70b1de26f19a63b589586d9dac164e9cf772e220a79f1b72e8388",
+  "examples/rotation_matrix.png": "7805c388d0108b7ba3e8f7fc81113babfe1a83acf70ed1eb4305206ea64aff9e",
+  "examples/schrodinger.png": "0cc2129197c51b0890929453978b8c6afe1a3b2ca8a0141762ba1234926c37c2",
+  "glyph.py": "2efc19c2aabfed7b5d1ee51acbcf81910e305c8ad19398048be62e8fba415cc2",
+  "latex_ocr.py": "1b71b25b172a97e15684cc8d33fdd4da3bca548262ae98eefc9b7db5a2a61fb8",
+  "math.npz": "bc37ec72ae79c2a5bdcfd617909cd2a9bf52ef6c4729d0b226a02af4b297b6c2",
+  "parse.py": "2d135e1e73f91d2622ef9333e7280a193a58fdbf8a33cec83d36e8921af7c930",
+  "requirements.txt": "e28035a28301ed0ed9025819d6698d83f9be7a85bfa06ecb95a87944490f1a83",
+  "segment.py": "86c82b4b996ea61763f65a18f8af78dbce1a8fac3853b230c558efbef841118d"
+}

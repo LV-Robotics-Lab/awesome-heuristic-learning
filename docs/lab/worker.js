@@ -1,4 +1,4 @@
-import {tables} from './tables.js?v=sensor2';
+import {tables} from './tables.js?v=latexFly';
 import {Runner} from './runner.js?v=traffic1';
 
 let runner, task, mj, renderState, renderModel;
