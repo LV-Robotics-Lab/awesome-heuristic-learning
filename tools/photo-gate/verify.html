@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>Practice photos · compare with native Python</title>
+<style>pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<pre>Loading Python and both practice image files…</pre>
+<script type="module">
+import {days,sha} from '../../docs/lab/photo-gate/catalog.js';
+const pre=document.querySelector('pre');
+const worker=new Worker('../../docs/lab/photo-gate/worker.js',{type:'module'});
+function send(message){
+  return new Promise((resolve,reject)=>{
+    worker.onmessage=({data})=>data.type==='error'?reject(Error(data.why)):resolve(data);
+    worker.onerror=e=>reject(Error(e.message));
+    worker.postMessage(message);
+  });
+}
+try{
+  const native=await (await fetch('native.json')).json();
+  const {info}=await send({type:'boot'});
+  if(info.thumbs.length!==240)throw Error('Missing samples');
+  const results={revision:sha,sample:'240 practice photos',days:{},decisions:0,probes:0,maxAbsError:0};
+  let seq=0;
+  function compare(v,w){
+    const delta=Math.abs(v-w);
+    if(!(delta<1e-4))throw Error('Score difference '+v+' '+w);
+    results.maxAbsError=Math.max(results.maxAbsError,delta);
+  }
+  for(const day of Object.keys(days)){
+    const {records,probes}=native.days[day];
+    for(const [index,probe] of Object.entries(probes)){
+      const i=Number(index),{batch}=await send({type:'start',seq:++seq,count:100,payload:{i,day}});
+      const calls=batch.map(e=>[e.file,e.line,e.stack]);
+      if(JSON.stringify(calls)!==JSON.stringify(probe.paths)||!batch.at(-1).last)throw Error('Trace mismatch '+i);
+      if(batch.some(e=>!info.files[e.file].text.split('\n')[e.line-1].trim()||e.owner!==e.stack[0]||e.calls[0].path!==e.stack.join(' › ')))throw Error('Source alignment');
+      batch.filter(e=>e.kind==='answer').forEach((answer,k)=>{
+        if(answer.cat!==records[i][k+1])throw Error('Trace answer mismatch');
+        compare(answer.score,probe.scores[k]);
+        answer.cells.forEach(({score},j)=>compare(score,probe.votes[k][j]));
+      });
+      results.probes++;
+    }
+    const stats={v05:0,v06:0,fixed:0,broken:0};
+    for(let start=0;start<240;start+=10){
+      pre.textContent=day+' · '+start+' / 240';
+      const {value}=await send({type:'check',seq:++seq,payload:{start,end:start+10,day}});
+      for(const [n,record] of value.entries()){
+        const i=n+start,[hash,a,b]=record,truth=+(i<120);
+        if(hash!==records[i][0])throw Error(day+' camera pixels '+i);
+        if(a!==records[i][1]||b!==records[i][2])throw Error(day+' prediction '+i);
+        stats.v05+=+(a===truth);stats.v06+=+(b===truth);results.decisions+=2;
+        if(a!==b)stats[b===truth?'fixed':'broken']++;
+      }
+    }
+    results.days[day]=stats;
+  }
+  if(results.decisions!==1920||results.probes!==24)throw Error('Incomplete sweep');
+  pre.textContent=JSON.stringify(results,null,2);pre.dataset.status='ok';
+}catch(error){pre.textContent=String(error);pre.dataset.status='failed'}
+finally{worker.terminate()}
+</script>
+</html>

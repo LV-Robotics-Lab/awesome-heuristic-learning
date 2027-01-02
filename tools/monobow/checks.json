@@ -1,0 +1,1482 @@
+{
+  "revision": "0a5773319307a4c73debd2081b6f732fec3de8ec",
+  "scenarioCount": 196,
+  "nativeStrokes": 209,
+  "browserStrokes": 209,
+  "passByAttempt": [
+    185,
+    9,
+    2
+  ],
+  "maxAbsoluteError": {
+    "hits": 0,
+    "level": 1.3855583347321954e-12,
+    "sigma": 2.1116441928370477e-12,
+    "p95": 1.8670398560516333e-11,
+    "pitch": 4.376943252282217e-12,
+    "stable": 0,
+    "peak": 6.80039358158524e-13
+  },
+  "mismatches": [],
+  "physicsMaxAbsoluteError": {
+    "arm": [
+      8.881784197001252e-16,
+      4.440892098500626e-16,
+      3.608224830031759e-16,
+      8.303125168755005e-17
+    ],
+    "normal": 6.0294408354977236e-12,
+    "speed": 6.8833827526759706e-15,
+    "distance": 8.326672684688674e-16,
+    "tangential": 1.9508700210835173e-12,
+    "position": [
+      4.440892098500626e-16,
+      3.885780586188048e-16
+    ],
+    "strokes": 17
+  },
+  "columns": [
+    "trial",
+    "stableWindows",
+    "passed"
+  ],
+  "panels": {
+    "test01": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "test02": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "test03": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "test04": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "test05": [
+      [
+        31,
+        55,
+        false
+      ],
+      [
+        36,
+        100,
+        true
+      ]
+    ],
+    "test06": [
+      [
+        31,
+        99,
+        true
+      ]
+    ],
+    "test07": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "test08": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "test09": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "test10": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "test11": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "test12": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind01": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind02": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind03": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind04": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind05": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind06": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind07": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind08": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind09": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind10": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind11": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind12": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind13": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind14": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind15": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind16": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind17": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind18": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind19": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind20": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind21": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind22": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind23": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "blind24": [
+      [
+        31,
+        97,
+        true
+      ]
+    ],
+    "reserve01": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve02": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve03": [
+      [
+        31,
+        99,
+        true
+      ]
+    ],
+    "reserve04": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve05": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve06": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve07": [
+      [
+        31,
+        0,
+        false
+      ],
+      [
+        36,
+        100,
+        true
+      ]
+    ],
+    "reserve08": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve09": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve10": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve11": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve12": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve13": [
+      [
+        31,
+        97,
+        true
+      ]
+    ],
+    "reserve14": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve15": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve16": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve17": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve18": [
+      [
+        31,
+        98,
+        true
+      ]
+    ],
+    "reserve19": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve20": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve21": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve22": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve23": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve24": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve25": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve26": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve27": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve28": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve29": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve30": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve31": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "reserve32": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh01": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh02": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh03": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh04": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh05": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh06": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh07": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh08": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh09": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh10": [
+      [
+        31,
+        98,
+        true
+      ]
+    ],
+    "fresh11": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh12": [
+      [
+        31,
+        83,
+        false
+      ],
+      [
+        36,
+        100,
+        true
+      ]
+    ],
+    "fresh13": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh14": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh15": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh16": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh17": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh18": [
+      [
+        31,
+        89,
+        false
+      ],
+      [
+        36,
+        86,
+        false
+      ],
+      [
+        32,
+        100,
+        true
+      ]
+    ],
+    "fresh19": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh20": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh21": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh22": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh23": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh24": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh25": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh26": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh27": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh28": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh29": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh30": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh31": [
+      [
+        31,
+        95,
+        false
+      ],
+      [
+        36,
+        100,
+        true
+      ]
+    ],
+    "fresh32": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh33": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh34": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh35": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh36": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh37": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh38": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh39": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh40": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh41": [
+      [
+        31,
+        66,
+        false
+      ],
+      [
+        36,
+        100,
+        true
+      ]
+    ],
+    "fresh42": [
+      [
+        31,
+        77,
+        false
+      ],
+      [
+        36,
+        100,
+        true
+      ]
+    ],
+    "fresh43": [
+      [
+        31,
+        0,
+        false
+      ],
+      [
+        36,
+        1,
+        false
+      ],
+      [
+        32,
+        100,
+        true
+      ]
+    ],
+    "fresh44": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh45": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh46": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh47": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh48": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh49": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh50": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh51": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh52": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh53": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh54": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh55": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh56": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh57": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh58": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh59": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh60": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh61": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh62": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh63": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "fresh64": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation01": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation02": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation03": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation04": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation05": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation06": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation07": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation08": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation09": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation10": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation11": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation12": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation13": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation14": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation15": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation16": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation17": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation18": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation19": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation20": [
+      [
+        31,
+        90,
+        false
+      ],
+      [
+        36,
+        100,
+        true
+      ]
+    ],
+    "confirmation21": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation22": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation23": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation24": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation25": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation26": [
+      [
+        31,
+        96,
+        true
+      ]
+    ],
+    "confirmation27": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation28": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation29": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation30": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation31": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation32": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation33": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation34": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation35": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation36": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation37": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation38": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation39": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation40": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation41": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation42": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation43": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation44": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation45": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation46": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation47": [
+      [
+        31,
+        93,
+        false
+      ],
+      [
+        36,
+        100,
+        true
+      ]
+    ],
+    "confirmation48": [
+      [
+        31,
+        59,
+        false
+      ],
+      [
+        36,
+        100,
+        true
+      ]
+    ],
+    "confirmation49": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation50": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation51": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation52": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation53": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation54": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation55": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation56": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation57": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation58": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation59": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation60": [
+      [
+        31,
+        99,
+        true
+      ]
+    ],
+    "confirmation61": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation62": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation63": [
+      [
+        31,
+        100,
+        true
+      ]
+    ],
+    "confirmation64": [
+      [
+        31,
+        100,
+        true
+      ]
+    ]
+  }
+}

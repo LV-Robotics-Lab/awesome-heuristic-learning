@@ -3330,6 +3330,40 @@
     }
   },
   {
+    "id": "nativepilot-so101",
+    "category": "control",
+    "name": [
+      "NativePilot · SO-101 pick and place",
+      "NativePilot · SO-101 夹取与搬运"
+    ],
+    "author": "hu00yan",
+    "year": 2027,
+    "summary": [
+      "A contact trace revealed that the SO-101’s fixed finger struck the cube during descent. The revised C++ controller offsets the gripper and checks jaw angle to catch empty grasps.",
+      "接触轨迹显示，SO-101 下降时固定指会碰到方块顶部。修改后的 C++ 控制器先让夹爪后移，再用夹爪角度判断是否抓空。"
+    ],
+    "detail": [
+      "The MuJoCo trial varies mass and friction and adds up to 1.5 mm of noise per coordinate to the simulated object position. Grasp, lift and placement depend on state feedback. The separate driving stack uses neural models.",
+      "MuJoCo 测试改变质量和摩擦系数，并给仿真物体位置的每个坐标加入至多 1.5 毫米噪声。抓取、抬升和放置依赖状态反馈。仓库中另有使用神经网络的驾驶系统。"
+    ],
+    "links": {
+      "Code": "https://github.com/hu00yan/nativepilot/tree/bbeaa73ec39a6f04b05d315222262e5495fe7ced",
+      "Policy": "https://github.com/hu00yan/nativepilot/blob/bbeaa73ec39a6f04b05d315222262e5495fe7ced/policies/so101_policy.cpp",
+      "Environment": "https://github.com/hu00yan/nativepilot/blob/bbeaa73ec39a6f04b05d315222262e5495fe7ced/src/sim/so101_mujoco_sim.cpp",
+      "Evaluation": "https://github.com/hu00yan/nativepilot/blob/bbeaa73ec39a6f04b05d315222262e5495fe7ced/src/app/so101_eval_main.cpp",
+      "Scene": "https://github.com/hu00yan/nativepilot/blob/bbeaa73ec39a6f04b05d315222262e5495fe7ced/scenes/so101_pick_place.xml",
+      "Runner": "https://github.com/hu00yan/nativepilot/blob/bbeaa73ec39a6f04b05d315222262e5495fe7ced/src/app/so101_hl_runner.cpp"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/hu00yan/nativepilot/blob/bbeaa73ec39a6f04b05d315222262e5495fe7ced/policies/so101_policy.cpp#L1-L13",
+      "why": [
+        "The author links contact feedback in the first heuristic learning round to a new gripper approach and an empty-grasp retry rule.",
+        "作者记录了第一轮启发式学习的接触反馈，以及据此调整的下探方式与抓空重试规则。"
+      ]
+    }
+  },
+  {
     "id": "novak101",
     "category": "control",
     "name": [
@@ -14373,6 +14407,37 @@
       "why": [
         "The model reads evaluations and submits replacement source code. Accepted revisions carry forward to the next condition.",
         "模型阅读评测反馈后提交新的策略源码。通过验收的版本进入下一工况。"
+      ]
+    }
+  },
+  {
+    "id": "hlbench-42",
+    "category": "discovery",
+    "name": [
+      "HLBench · Program design and compression",
+      "HLBench · 程序设计与压缩"
+    ],
+    "author": "HLBench Authors",
+    "year": 2027,
+    "summary": [
+      "Coding agents spend 30 minutes on a standalone program and another 30 refining and compressing it. The benchmark covers 42 tasks across eight domains.",
+      "编程智能体先用 30 分钟写出可独立运行的程序，再用 30 分钟改进和压缩。评测覆盖八个领域的 42 个任务。"
+    ],
+    "detail": [
+      "The programs run without neural networks or gradient optimization. Only development feedback is visible during editing. The benchmark counts both source and assets, with per-task results for bipedal running, dexterous manipulation and recognition.",
+      "程序不使用神经网络或梯度优化。编辑期间只能看到开发集反馈。体积计算同时包括源码和资源，逐项结果涵盖双足跑步、灵巧操作和识别等任务。"
+    ],
+    "links": {
+      "Project": "https://hlbench.github.io/",
+      "Protocol": "https://github.com/hlbench/hlbench.github.io/blob/576bcc5f9ebe653261161a47a649c55f45486771/index.html",
+      "Results": "https://github.com/hlbench/hlbench.github.io/blob/576bcc5f9ebe653261161a47a649c55f45486771/hlbench-v1.json"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/hlbench/hlbench.github.io/blob/576bcc5f9ebe653261161a47a649c55f45486771/index.html",
+      "why": [
+        "The benchmark measures how coding agents revise executable policies using feedback under an explicit time budget.",
+        "基准考察编程智能体如何在限定时间内利用反馈修改可执行策略。"
       ]
     }
   }

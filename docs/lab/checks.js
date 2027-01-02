@@ -289,6 +289,13 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('All five formula strings and 150 trace checkpoints matched. These are examples from the repository. They do not establish accuracy on unfamiliar fonts or handwritten equations.',
       '五段公式文本和 150 个执行检查点一致。这些样例来自原仓库，不能据此判断陌生字体或手写公式上的准确率。'),
     'latex-ocr/README.md','latex-ocr/verified.json');
+  if(id==='acerola-cube')return row(t('Two Wuji hands · 810 B','舞肌双手 · 810 B'),t('On 10,296 shared observations the port matched all 40 finger angles and both wrist transforms within 7 × 10⁻¹⁶. The task supplies three moves, cube pose and six face angles.','给两份控制器输入相同的 10,296 组观测，40 个手指关节角和双腕变换的最大差异低于 7 × 10⁻¹⁶。输入包括指定的三步、魔方位姿和六面转角。'),
+    t('Four of five closed-loop verdicts matched. With 2 N pushes, start 10210 passed in Chrome and fell in native MuJoCo. Start 10213 fell in both.','五组闭环判定中有四组一致。施加 2 N 推力时，10210 在 Chrome 通过，原生 MuJoCo 中掉落。10213 两端都掉落。'),
+    'acerola-cube/README.md','acerola-cube/checks.json');
+  if(id==='photo-gate')return row(t('Two versions · 240 practice photos','两个版本 · 240 张练习照片'),t('For each photo the browser ran both programs under four lighting and camera settings. All 1,920 labels matched Python and the published practice results.','每张照片都在四种光照或相机条件下运行两个版本。全部 1,920 次分类都与 Python 和作者发布的练习结果一致。'),t('Under clear light v06 corrected 12 errors and introduced 8, raising the total from 178 to 182. The practice set was available during development.','明亮环境中 v06 改对 12 张，同时新增 8 次错误，正确张数从 178 增至 182。作者开发时可查看这组练习数据。'),
+    'photo-gate/README.md','photo-gate/verified.json');
+  if(id==='monobow')return row(t('One open string · 196 simulated conditions','单根空弦 · 196 种仿真条件'),t('The first bow stroke passed in 185 conditions. Nine took a second stroke and two needed a third. Chrome and native Python agreed on the number of stable windows and the verdict for all 209 attempts.','185 种情况第一弓通过，9 种需要第二弓，2 种需要第三弓。全部 209 弓中，Chrome 与原生 Python 判断的合格窗口数和通过结果均一致。'),t('The listener evaluates a single A4 tone after each stroke. Try test05 and check which feedback changes the second attempt.','监听器每弓结束后评估一个 A4 单音。试试 test05，观察哪些反馈改变了第二弓。'),
+    'monobow/README.md','monobow/checks.json');
   if(id==='microduck-hl')return row('Microduck HL · DesertsP · MuJoCo 4.2.0',
     t('A 50 Hz C controller drives the robot in a 200 Hz simulation. The developer fitted some feedback gains to demonstrations from an ONNX policy.',
       'C 控制器以 50 Hz 驱动机器人，物理仿真频率为 200 Hz。开发者用 ONNX 策略的示范拟合了部分反馈增益。'),

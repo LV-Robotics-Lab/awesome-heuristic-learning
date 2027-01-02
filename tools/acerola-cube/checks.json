@@ -1,0 +1,239 @@
+{
+  "mujoco": "4.1.0",
+  "numpy": "2.5.5",
+  "python": "3.12.15",
+  "host": "Darwin arm64",
+  "cases": [
+    {
+      "case": "none",
+      "seed": 10210,
+      "author": {
+        "seed": 10210,
+        "ok": true,
+        "fell": false,
+        "seconds": 27.9,
+        "quarters": 3,
+        "worst_layer": 2.9,
+        "hands_N": 15.2,
+        "overlap_mm": 0.8
+      },
+      "native": {
+        "seed": 10210,
+        "ok": true,
+        "fell": false,
+        "seconds": 28,
+        "quarters": 3,
+        "worst_layer": 2.2,
+        "hands_N": 16.3,
+        "overlap_mm": 0.65
+      },
+      "forcedInputs": {
+        "commands": 2797,
+        "maxPoseDelta": 4.440892098500626e-16,
+        "maxFingerDelta": 0,
+        "sameStop": true
+      },
+      "wasm": {
+        "events": 22335,
+        "steps": 2783,
+        "physicsSeconds": 27.82,
+        "ok": true,
+        "fell": false,
+        "worstDegrees": 2.6431702316503247,
+        "faceAngles": [
+          0.9998813786117399,
+          0.0009243395509776937,
+          1.029368558129448,
+          0.9950934245399722,
+          -0.001327201826031336,
+          0.017666346901825544
+        ]
+      }
+    },
+    {
+      "case": "late",
+      "seed": 10210,
+      "author": {
+        "seed": 10210,
+        "ok": true,
+        "fell": false,
+        "seconds": 28.6,
+        "quarters": 3,
+        "worst_layer": 2.7,
+        "hands_N": 16.3,
+        "overlap_mm": 0.85
+      },
+      "native": {
+        "seed": 10210,
+        "ok": true,
+        "fell": false,
+        "seconds": 28.5,
+        "quarters": 3,
+        "worst_layer": 3.1,
+        "hands_N": 17.1,
+        "overlap_mm": 0.93
+      },
+      "forcedInputs": {
+        "commands": 2854,
+        "maxPoseDelta": 6.661338147750939e-16,
+        "maxFingerDelta": 0,
+        "sameStop": true
+      },
+      "wasm": {
+        "events": 22919,
+        "steps": 2856,
+        "physicsSeconds": 28.55,
+        "ok": true,
+        "fell": false,
+        "worstDegrees": 3.2648547473205625,
+        "faceAngles": [
+          0.9999988096712289,
+          -0.0001667900637756255,
+          1.0362761638591174,
+          0.9982764828350126,
+          -0.0005718378541205697,
+          0.020605112887733795
+        ]
+      }
+    },
+    {
+      "case": "push1",
+      "seed": 10210,
+      "author": {
+        "seed": 10210,
+        "ok": true,
+        "fell": false,
+        "seconds": 27.6,
+        "quarters": 3,
+        "worst_layer": 2.5,
+        "hands_N": 12.6,
+        "overlap_mm": 0.81
+      },
+      "native": {
+        "seed": 10210,
+        "ok": true,
+        "fell": false,
+        "seconds": 27.7,
+        "quarters": 3,
+        "worst_layer": 2.4,
+        "hands_N": 14.6,
+        "overlap_mm": 0.66
+      },
+      "forcedInputs": {
+        "commands": 2768,
+        "maxPoseDelta": 4.440892098500626e-16,
+        "maxFingerDelta": 0,
+        "sameStop": true
+      },
+      "wasm": {
+        "events": 25210,
+        "steps": 2800,
+        "physicsSeconds": 27.99,
+        "ok": true,
+        "fell": false,
+        "worstDegrees": 2.941698486421045,
+        "faceAngles": [
+          0.9991767249778717,
+          -0.0012451726114350507,
+          1.0326855387380116,
+          0.9974002499972004,
+          -0.001195860681601146,
+          0.02227028417905404
+        ]
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10210,
+      "author": {
+        "seed": 10210,
+        "ok": false,
+        "fell": true,
+        "seconds": 15,
+        "quarters": 3,
+        "worst_layer": 90.4,
+        "hands_N": 9.9,
+        "overlap_mm": 0.83
+      },
+      "native": {
+        "seed": 10210,
+        "ok": false,
+        "fell": true,
+        "seconds": 15.1,
+        "quarters": 3,
+        "worst_layer": 90.4,
+        "hands_N": 9.3,
+        "overlap_mm": 0.75
+      },
+      "forcedInputs": {
+        "commands": 1506,
+        "maxPoseDelta": 4.440892098500626e-16,
+        "maxFingerDelta": 0,
+        "sameStop": null
+      },
+      "wasm": {
+        "events": 25048,
+        "steps": 2782,
+        "physicsSeconds": 27.81,
+        "ok": true,
+        "fell": false,
+        "worstDegrees": 2.9389879632737537,
+        "faceAngles": [
+          0.9991990880236453,
+          -0.0006413047816759289,
+          1.0326554218141528,
+          0.9946071046072621,
+          -0.001302098864648468,
+          0.017275715290263772
+        ]
+      }
+    },
+    {
+      "case": "push2",
+      "seed": 10213,
+      "author": {
+        "seed": 10213,
+        "ok": false,
+        "fell": true,
+        "seconds": 4.6,
+        "quarters": 4,
+        "worst_layer": 180,
+        "hands_N": 23,
+        "overlap_mm": 1.14
+      },
+      "native": {
+        "seed": 10213,
+        "ok": false,
+        "fell": true,
+        "seconds": 3.7,
+        "quarters": 4,
+        "worst_layer": 179.3,
+        "hands_N": 16.1,
+        "overlap_mm": 0.82
+      },
+      "forcedInputs": {
+        "commands": 371,
+        "maxPoseDelta": 4.440892098500626e-16,
+        "maxFingerDelta": 0,
+        "sameStop": null
+      },
+      "wasm": {
+        "events": 3287,
+        "steps": 370,
+        "physicsSeconds": 3.7,
+        "ok": false,
+        "fell": true,
+        "worstDegrees": 179.71023560619454,
+        "faceAngles": [
+          -0.008082961298370307,
+          0.0032196043756161524,
+          0.004055483442398167,
+          0.004064993872231724,
+          -0.01601709232154506,
+          -0.015301800836321489
+        ]
+      }
+    }
+  ],
+  "node": "v26.15.0"
+}

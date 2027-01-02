@@ -1,0 +1,33 @@
+{
+  "revision": "cf47a2281a2ebc461b1af6183706e18b46a1f937",
+  "sample": "240 practice photos",
+  "days": {
+    "clear": {
+      "v05": 178,
+      "v06": 182,
+      "fixed": 12,
+      "broken": 8
+    },
+    "evening": {
+      "v05": 182,
+      "v06": 174,
+      "fixed": 17,
+      "broken": 25
+    },
+    "night": {
+      "v05": 149,
+      "v06": 149,
+      "fixed": 16,
+      "broken": 16
+    },
+    "sideways": {
+      "v05": 143,
+      "v06": 142,
+      "fixed": 9,
+      "broken": 10
+    }
+  },
+  "decisions": 1920,
+  "probes": 24,
+  "maxAbsError": 1.7393540015231412e-7
+}

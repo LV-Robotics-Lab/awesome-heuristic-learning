@@ -8,13 +8,13 @@ import {isWuji,startPicker,validSeed,isPaired,firstPair} from './menu.js';
 
 export const handTarget=name=>name==='card'?'ball':name==='paced'||name==='pinky'||name==='lite'||name==='clock'?'wuji':name;
 export function handControls(id,query,t,svg){
-  const c2=id==='code2control';
+  const headOnly=id==='code2control'||id==='acerola-cube';
   const cube=id==='dexcuber';
   const retarget=id==='dex-keypoints';
   const cyber=id==='cyberdex';
   const baoding=id==='dex5s-pair';
   const myo=id==='myo-reach';
-  if(!c2&&!myo&&!baoding&&!cyber&&!cube&&!retarget&&id!=='ball'&&id!=='wuji')return;
+  if(!headOnly&&!myo&&!baoding&&!cyber&&!cube&&!retarget&&id!=='ball'&&id!=='wuji')return;
   const name=isWuji(query.get('wuji'))?query.get('wuji'):'pinky';
   const single=id==='ball', balls=name==='pinky'||name==='clock';
   // Stress belongs to the paired dice split only. Never silently double a
@@ -23,14 +23,14 @@ export function handControls(id,query,t,svg){
   const seed=validSeed(name,query.get('wujiSeed')??(stress?firstPair:null));
   const wide=stress&&isPaired(seed);
   const options=single?null:{wuji:name,seed,wide,task:balls?'balls':'dice'};
-  const selected=single&&query.get('ballPolicy')==='card'?'card':c2||myo?id:baoding?'pinky':retarget||cyber?id:cube?'dexcuber':single?'ball':balls?'pinky':'paced';
-  const family=[['ball',t('One ball','单球')],['pinky',t('Two balls','双球')],['code2control','Code2Control'],['card','CARD'],['paced',t('Flip die','骰子')],['cyberdex','CyberDex'],['dexcuber',t('Cube','魔方')],['dex-keypoints',t('Retarget','重定向')],['myo-reach',t('MyoSuite','肌肉控制')]];
+  const selected=single&&query.get('ballPolicy')==='card'?'card':headOnly||myo?id:baoding?'pinky':retarget||cyber?id:cube?'dexcuber':single?'ball':balls?'pinky':'paced';
+  const family=[['ball',t('One ball','单球')],['pinky',t('Two balls','双球')],['code2control','Code2Control'],['card','CARD'],['paced',t('Flip die','骰子')],['cyberdex','CyberDex'],['dexcuber',t('Cube','魔方')],['acerola-cube',t('Dual turn','双手转面')],['dex-keypoints',t('Retarget','重定向')],['myo-reach',t('MyoSuite','肌肉控制')]];
   const tabs=family.map(([value,label])=>'<button type="button" data-hand="'+value+'" aria-pressed="'+(selected===value)+'">'+label+'</button>');
   const arrow=(side,label)=>'<button class="hand-scroll" type="button" aria-label="'+label+'">'+svg(side)+'</button>';
   const head='<div class="hand-rail">'+arrow('left',t('Previous hand tasks','前面的掌内操作'))+
     '<div class="hand-modes" role="group" aria-label="'+t('Hand task','掌内操作')+'">'+tabs.join('')+'</div>'+
     arrow('right',t('More hand tasks','更多掌内操作'))+'</div>';
-  if(c2)return {head};
+  if(headOnly)return {head};
   if(myo)return myoMenu(head,query,t);
   if(baoding)return pairMenu(head,query,t,svg);
   if(cyber)return cyberMenu(head,query,t);

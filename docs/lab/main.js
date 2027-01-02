@@ -47,14 +47,14 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {settings as c2Options,controls as c2Controls} from './code2control/controls.js?v=c2v2';
-import {handControls,handTarget,bindHandRail} from './wuji/controls.js?v=rail2';
-import {attachChecks} from './checks.js?v=latexFly';
+import {handControls,handTarget,bindHandRail} from './wuji/controls.js?v=turn1';
+import {attachChecks} from './checks.js?v=arms5';
 import {g1Family} from './g1flip/controls.js?v=newports1';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
 import {settings as piperOptions,controls as piperControls} from './jepalive/controls.js?v=handoff1';
 import {tableOptions,controls as tableControls} from './fivedemos/controls.js?v=layouts';
-import {tables,visibleTables,tableParams} from './tables.js?v=latexFly';
+import {tables,visibleTables,tableParams} from './tables.js?v=arms5';
 import {settings as railOptions,controls as railControls} from './motion/controls.js';
 import {settings as pairOptions,controls as pairControls} from './jepa2265/controls.js';
 import {settings as greenOptions,controls as greenControls} from './green-j/controls.js';
@@ -192,7 +192,7 @@ function sportPicker(id){
   select.onchange=()=>{location.hash=select.value};
   return select;
 }
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['latex-ocr','hl-lab-parking','tts993','omok-hl','muse-rover','eight-arms','chess-sense','yang-rod','g1flip','zero-nn-g1','codetrack','g1-996','g1-cem-walk','dyno-g1','g1-snowboard','g1-dishes','g1world','simon-wbt','boneseed','g1nav','pace17','g1-wbc','g1bike','g1trail','o1','zllm-gait','s10piper','go2-lidar','microduck-kaiwen','microduck-zero','microduck-hl','microduck-repair','microduck-boogie','walk977','kori-load','wuji','dex5s-pair','code2control','myo-reach','cyberdex','dexcuber','dex-keypoints','kws','wake-score','algodig','hog979','pure-hl-mnist','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist','ink396','nlp-rules','lambda-star','offline-browser','penlogic','ethanol-window','hlimage','cifar100','bottle-line-counter','swiftbox','four-cv','fmnist-hl-reg','omni','backflip','kori-locomotion','cbwbt','skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4','promptpo','sharpa-walk','sharpa-lift','sharpa-general'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['acerola-cube','latex-ocr','hl-lab-parking','tts993','omok-hl','muse-rover','monobow','eight-arms','chess-sense','yang-rod','g1flip','zero-nn-g1','codetrack','g1-996','g1-cem-walk','dyno-g1','g1-snowboard','g1-dishes','g1world','simon-wbt','boneseed','g1nav','pace17','g1-wbc','g1bike','g1trail','o1','zllm-gait','s10piper','go2-lidar','microduck-kaiwen','microduck-zero','microduck-hl','microduck-repair','microduck-boogie','walk977','kori-load','wuji','dex5s-pair','code2control','myo-reach','cyberdex','dexcuber','dex-keypoints','kws','wake-score','algodig','hog979','pure-hl-mnist','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist','ink396','nlp-rules','lambda-star','offline-browser','penlogic','ethanol-window','hlimage','cifar100','bottle-line-counter','photo-gate','swiftbox','four-cv','fmnist-hl-reg','omni','backflip','kori-locomotion','cbwbt','skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4','promptpo','sharpa-walk','sharpa-lift','sharpa-general'].includes(id));
 function walkingPicker(id){
   const select=document.createElement('select');
   select.className='walking-picker';
@@ -234,9 +234,10 @@ function walkingPicker(id){
 function planningPicker(id){
   const select=document.createElement('select');
   select.className='arm-planning-picker';
-  select.setAttribute('aria-label',tr('Arm planning project','机械臂规划项目'));
+  select.setAttribute('aria-label',tr('Robot arm project','机械臂项目'));
   select.add(new Option('Baxter','baxter'));
   select.add(new Option(tr('Eight Arms','八臂协作'),'eight-arms'));
+  select.add(new Option(tr('MonoBow · A4','单弦运弓 · A4'),'monobow'));
   select.value=id;
   select.onchange=()=>{location.hash=select.value};
   return select;
@@ -313,7 +314,7 @@ function imagePicker(id){
   const select=document.createElement('select');
   select.className='image-picker';
   select.setAttribute('aria-label',tr('Computer vision experiment','计算机视觉实验'));
-  for(const key of ['imagenet','cifar100','hlimage','bottle-line-counter','swiftbox','four-cv','fmnist-hl-reg','omni'])select.add(new Option(key==='bottle-line-counter'?tr('Bottle counting','瓶子计数'):cases[key][2],key));
+  for(const key of ['imagenet','cifar100','hlimage','bottle-line-counter','photo-gate','swiftbox','four-cv','fmnist-hl-reg','omni'])select.add(new Option(key==='bottle-line-counter'?tr('Bottle counting','瓶子计数'):cases[key][2],key));
   select.value=id;
   select.onchange=()=>{location.hash=select.value};
   return select;
@@ -524,6 +525,9 @@ function choose(id,scroll=false,restore=null){
     if(active==='simon-wbt')for(const k of ['simonTick','simonJoint'])url.searchParams.delete(k);
     if(active==='lsy-safe4')for(const k of ['lsySeed','lsyPlan','lsyTick','lsyCue'])url.searchParams.delete(k);
     if(active==='latex-ocr')for(const k of ['formula'])url.searchParams.delete(k);
+    if(active==='acerola-cube')for(const k of ['turnSeed','turnCase'])url.searchParams.delete(k);
+    if(active==='photo-gate')for(const k of ['pet','light'])url.searchParams.delete(k);
+    if(active==='monobow')for(const k of ['mbCase','mbTake','mbTick','mbCue'])url.searchParams.delete(k);
     if(active==='four-cv')url.searchParams.delete('fashion');
     if(active==='fmnist-hl-reg')for(const k of ['fashionIndex','fashionRound','fashionOffset'])url.searchParams.delete(k);
     if(active==='drone-race-lab')for(const k of ['fishTrack','fishSpeed','fishMode','fishView','fishMs','fishOp'])url.searchParams.delete(k);
@@ -577,7 +581,7 @@ function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  markTab(id==='latex-ocr'?'ocr':id==='hl-lab-parking'?'drive':id==='tts993'?'tinytts':id==='muse-rover'?'mmpga':id==='eight-arms'?'baxter':id==='chess-sense'?'morue':id==='ethanol-window'?'evolved-nir':id==='yang-rod'?'battery53':id==='sharpa-walk'||id==='sharpa-lift'||id==='sharpa-general'?'agendex':id==='go2-lidar'||id==='walk977'||id==='o1'||id==='zllm-gait'||id==='s10piper'||id==='microduck-kaiwen'||id==='microduck-zero'||id==='microduck-hl'||id==='microduck-repair'||id==='microduck-boogie'?'go2':id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-cem-walk'||id==='dyno-g1'||id==='g1-snowboard'||id==='g1-dishes'||id==='g1world'||id==='simon-wbt'||id==='boneseed'||id==='g1bike'||id==='g1trail'||id==='pace17'||id==='g1-wbc'||id==='g1nav'?'g1walk':['ink396','hog979','pure-hl-mnist','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score','algodig'].includes(id)?'commands':id==='kori-load'?'pen':id==='code2control'||id==='myo-reach'||id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)||id==='omok-hl'?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'||id==='promptpo'||['skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4'].includes(id)?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100','bottle-line-counter','swiftbox','four-cv','fmnist-hl-reg','omni'].includes(id)?'imagenet':id);
+  markTab(id==='acerola-cube'?'ball':id==='latex-ocr'?'ocr':id==='hl-lab-parking'?'drive':id==='tts993'?'tinytts':id==='muse-rover'?'mmpga':id==='eight-arms'||id==='monobow'?'baxter':id==='chess-sense'?'morue':id==='ethanol-window'?'evolved-nir':id==='yang-rod'?'battery53':id==='sharpa-walk'||id==='sharpa-lift'||id==='sharpa-general'?'agendex':id==='go2-lidar'||id==='walk977'||id==='o1'||id==='zllm-gait'||id==='s10piper'||id==='microduck-kaiwen'||id==='microduck-zero'||id==='microduck-hl'||id==='microduck-repair'||id==='microduck-boogie'?'go2':id==='nlp-rules'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-cem-walk'||id==='dyno-g1'||id==='g1-snowboard'||id==='g1-dishes'||id==='g1world'||id==='simon-wbt'||id==='boneseed'||id==='g1bike'||id==='g1trail'||id==='pace17'||id==='g1-wbc'||id==='g1nav'?'g1walk':['ink396','hog979','pure-hl-mnist','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score','algodig'].includes(id)?'commands':id==='kori-load'?'pen':id==='code2control'||id==='myo-reach'||id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)||id==='omok-hl'?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'||id==='promptpo'||['skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4'].includes(id)?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100','bottle-line-counter','photo-gate','swiftbox','four-cv','fmnist-hl-reg','omni'].includes(id)?'imagenet':id);
   if(moduleName==='chess'){
     panel.textContent=tr('Opening the board…','正在载入棋盘…');
     refreshPlayer=()=>{};
@@ -629,7 +633,7 @@ function choose(id,scroll=false,restore=null){
   // Interactive tasks that run in response to user input own their controls.
   const chairs=id==='envpool'&&new URLSearchParams(location.search).get('control')==='chairs';
   const cardHand=id==='ball'&&new URLSearchParams(location.search).get('ballPolicy')==='card';
-  if(cardHand||chairs||luoject||gauges||classicGolf||['muse-rover','hl-lab-parking','hedo','sentiment-zh','pulse-filter','tinytts','tts993','patch-antenna','omok-hl','anonymous-cube','star-ferry','yang-rod','battery53','domino','skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4','promptpo','g1-cem-walk','g1bike','g1trail','g1-tennis','baxter','eight-arms','walk977','go2','o1','zllm-gait','s10piper','go2-lidar','microduck-kaiwen','microduck-zero','microduck-hl','microduck-repair','microduck-boogie','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','ethanol-window','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','pure-hl-mnist','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist','pybot','pixel','hlimage','imagenet','bottle-line-counter','swiftbox','four-cv','fmnist-hl-reg','omni','flow','ocr','latex-ocr','maskless','codefield','rps','billiards','so101','bimanual-hl','libero-67kb','novak-jepa','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','simon-wbt','boneseed','pace17','g1-wbc','g1nav'].includes(id)){
+  if(cardHand||chairs||luoject||gauges||classicGolf||['acerola-cube','muse-rover','hl-lab-parking','hedo','sentiment-zh','pulse-filter','tinytts','tts993','patch-antenna','omok-hl','anonymous-cube','star-ferry','yang-rod','battery53','domino','skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4','promptpo','g1-cem-walk','g1bike','g1trail','g1-tennis','baxter','monobow','eight-arms','walk977','go2','o1','zllm-gait','s10piper','go2-lidar','microduck-kaiwen','microduck-zero','microduck-hl','microduck-repair','microduck-boogie','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','ethanol-window','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','hog979','pure-hl-mnist','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist','pybot','pixel','hlimage','imagenet','bottle-line-counter','photo-gate','swiftbox','four-cv','fmnist-hl-reg','omni','flow','ocr','latex-ocr','maskless','codefield','rps','billiards','so101','bimanual-hl','libero-67kb','novak-jepa','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','simon-wbt','boneseed','pace17','g1-wbc','g1nav'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
@@ -681,7 +685,7 @@ function choose(id,scroll=false,restore=null){
         raceChecks(revision){
           if(!signal.aborted&&id==='flight-lab'&&!airNav)attachChecks(panel,{id,t:tr,revision});
         },
-        handHead:cardHand?handControls(id,new URLSearchParams(location.search),tr,svg).head:null,
+        handHead:cardHand||id==='acerola-cube'?handControls(id,new URLSearchParams(location.search),tr,svg).head:null,
         pool:chairs||['skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4'].includes(id)?sceneMenu(id,new URLSearchParams(location.search),tr,svg):null,restore});
       if(!signal.aborted){
         if(id==='ocr'||id==='latex-ocr'){
@@ -713,16 +717,18 @@ function choose(id,scroll=false,restore=null){
             choose('go63');
           };
         }
+        if(id==='monobow')panel.querySelector('.stage-head .mb-title')?.replaceWith(planningPicker(id));
         if(id==='baxter'||id==='eight-arms')
           panel.querySelector('.stage-head>strong')?.replaceWith(planningPicker(id));
-        if(cardHand){
+        if(cardHand||id==='acerola-cube'){
           bindHandRail(panel,signal);
           if(restore?.expanded)panel.querySelector('.enlarge').click();
           for(const b of panel.querySelectorAll('[data-hand]'))b.onclick=()=>{
-            if(b.dataset.hand==='card')return;
+            if(b.dataset.hand===(cardHand?'card':id))return;
             const next=handTarget(b.dataset.hand),url=new URL(location.href);
             const expanded=!!panel.querySelector('.bench.expanded');
-            for(const k of ['line','ballPolicy','cardItem'])url.searchParams.delete(k);
+            for(const k of ['line','ballPolicy','cardItem','turnSeed','turnCase'])url.searchParams.delete(k);
+            if(b.dataset.hand==='card')url.searchParams.set('ballPolicy','card');
             if(next==='wuji'&&b.dataset.hand!=='pinky')url.searchParams.set('wuji',b.dataset.hand);
             url.hash=next;history.replaceState(null,'',url);
             active='';choose(next,false);
@@ -1287,8 +1293,8 @@ function choose(id,scroll=false,restore=null){
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
       if(id==='green-j'){options.input=await table.request(loading,signal);if(!alive)return}
-      const studio=id==='twintable'?import('./twintable/stage.js'):id==='myo-reach'?import('./myo-hand/studio.js?v=armm2'):fingers?import('./sharpa/walk/stage.js'):wave||general?import('./sharpa/stage.js?v=ten1'):id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js?v=x291'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=latexFly');
-      worker=new Worker(new URL('./worker.js?v=latexFly',import.meta.url),{type:'module'});
+      const studio=id==='twintable'?import('./twintable/stage.js'):id==='myo-reach'?import('./myo-hand/studio.js?v=armm2'):fingers?import('./sharpa/walk/stage.js'):wave||general?import('./sharpa/stage.js?v=ten1'):id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js?v=x291'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=arms5');
+      worker=new Worker(new URL('./worker.js?v=arms5',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;
