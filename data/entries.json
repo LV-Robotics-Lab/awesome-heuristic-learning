@@ -5844,6 +5844,37 @@
     }
   },
   {
+    "id": "push-alphabet",
+    "category": "control",
+    "name": [
+      "Push Alphabet",
+      "Push Alphabet · 双推头拼字"
+    ],
+    "author": "Shuangyu Xie · ehehee",
+    "year": 2026,
+    "summary": [
+      "Two pushers line up letter blocks to spell a word. The controller tries candidate pushes in MuJoCo and checks where the blocks actually land before planning again.",
+      "两个推头把字母块排成单词。控制器在 MuJoCo 中试推候选动作，再根据字母块的实际落点重新规划。"
+    ],
+    "detail": [
+      "Try a word of one to seven letters in the author’s CPU preview. The planner reads block poses and uses reach maps to divide the row between two kinematic pushers. The preview scores each block after settling. Its centre must be within 10 mm on both axes and its speed at most 20 mm/s. The full robot arms and inverse kinematics are outside this preview.",
+      "在作者的 CPU 预览环境中输入一至七个字母。规划器读取字块位姿，参考可达范围给两个运动学推头分工。待字块静置后，逐个检查中心在两个方向上的误差是否都在 10 毫米以内，速度是否不超过每秒 20 毫米。预览不模拟完整机械臂与逆运动学。"
+    ],
+    "links": {
+      "Code": "https://github.com/ehehee/push-alphabet",
+      "Preview": "https://github.com/ehehee/push-alphabet/blob/1a807faed517dec58a3d09b6308d8002dcadc18e/push_alphabet/preview.py",
+      "Iterations": "https://github.com/ehehee/push-alphabet/blob/1a807faed517dec58a3d09b6308d8002dcadc18e/examples/agent_iteration/README.md"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/ehehee/push-alphabet/blob/1a807faed517dec58a3d09b6308d8002dcadc18e/examples/agent_iteration/README.md",
+      "why": [
+        "The author documents two coding-agent revisions to the planner, with diffs, matched simulation runs and decisions to keep or revert each change. Neither revision improved the measured result.",
+        "作者公开了两轮编程智能体修改规划器的过程，包括代码差异、相同条件下的对照实验和取舍。两轮都没有带来可测的成绩提升。"
+      ]
+    }
+  },
+  {
     "id": "kori-transport",
     "category": "control",
     "name": [
@@ -9345,6 +9376,38 @@
       "why": [
         "Validation runs guided the alignment and silence rules. Fitting the classifier uses labeled audio and linear algebra with autograd disabled.",
         "作者根据验证结果改进了对齐和静音判断，关闭自动求导后用带标签音频和线性代数拟合分类器。"
+      ]
+    }
+  },
+  {
+    "id": "tiny-vad-hl",
+    "category": "recognition",
+    "name": [
+      "Tiny VAD",
+      "Tiny VAD · 语音活动检测"
+    ],
+    "author": "LIHUA919",
+    "year": 2026,
+    "summary": [
+      "Two short programs decide every 30 milliseconds whether a recording contains speech. Listen to the sound each one keeps.",
+      "两个小程序每 30 毫秒判断一次是否有人说话，可以试听各自保留的声音。"
+    ],
+    "detail": [
+      "The 497-byte Python rule remembers 14 frames. The 434-byte NumPy rule remembers 13. Compare a quiet onset or a gap between two words. The authors flag a conversion issue in the first evaluation release that turned some speech frames into silence.",
+      "497 字节的 Python 程序保留 14 帧历史，434 字节的 NumPy 程序保留 13 帧。可以比较它们如何处理轻声起音和两词之间的停顿。作者指出，首版评测在音频转码时把部分语音帧变成了静音。"
+    ],
+    "links": {
+      "Code": "https://github.com/LIHUA919/tiny-vad-hl",
+      "Python": "https://github.com/LIHUA919/tiny-vad-hl/blob/bc5ec828f6ab7007d8f200bf07b2b5e9beeeaf9a/vad_a.py",
+      "NumPy": "https://github.com/LIHUA919/tiny-vad-hl/blob/bc5ec828f6ab7007d8f200bf07b2b5e9beeeaf9a/vad_b.py",
+      "Listening room": "https://lihua919.github.io/tiny-vad-hl/?lang=en"
+    },
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/LIHUA919/tiny-vad-hl/blob/bc5ec828f6ab7007d8f200bf07b2b5e9beeeaf9a/README.md#development-evidence",
+      "why": [
+        "The search mutates programs on training audio and compares the results on a validation split to choose a short rule and its threshold.",
+        "程序搜索在训练音频上尝试变异，用验证集成绩选择较短的规则和相应的判定阈值。"
       ]
     }
   },
@@ -14708,6 +14771,39 @@
       "why": [
         "Kori tests a repair for a known failure of two published classifiers. It uses only the received pixels to estimate an integer shift.",
         "Kori 针对两个公开分类器遇到平移就容易出错的问题测试了一种修正方法，只根据收到的像素估算整数位移。"
+      ]
+    }
+  },
+  {
+    "id": "tiny-shift-mnist",
+    "category": "recognition",
+    "name": [
+      "Tiny Shift MNIST",
+      "Tiny Shift MNIST · 平移不变识别"
+    ],
+    "author": "AfonsoZhang",
+    "year": 2026,
+    "summary": [
+      "Move a handwritten digit four pixels in any direction. The classifier cancels the phase change in its Fourier features. Watch what happens when the edge cuts through a stroke.",
+      "把手写数字向任意方向移动最多四个像素。分类器会抵消平移带来的傅里叶相位变化。试试边框截断笔画会怎样。"
+    ],
+    "detail": [
+      "The 358-byte program assigns the same digit to all 680,774 shifts that preserve every nonzero pixel as it assigns to their originals. It can also repeat a mistake. The authors used 50,000 images for fitting and 10,000 for validation. Earlier experiments used the public test set too.",
+      "358 字节版在 680,774 对没有截断笔画的平移测试中都维持原图的预测，错判也可能一直保留。作者用 50,000 张图拟合、10,000 张图验证，早期实验也使用过公开测试集。"
+    ],
+    "links": {
+      "Code": "https://github.com/AfonsoZhang/tiny-shift-mnist",
+      "358 B": "https://github.com/AfonsoZhang/tiny-shift-mnist/blob/3f66dd0da03ea89e794d63ccc451dd8254df0601/phase358.py",
+      "Fitting": "https://github.com/AfonsoZhang/tiny-shift-mnist/blob/3f66dd0da03ea89e794d63ccc451dd8254df0601/refit.py",
+      "Byte search": "https://github.com/AfonsoZhang/tiny-shift-mnist/blob/3f66dd0da03ea89e794d63ccc451dd8254df0601/refine.py",
+      "Results": "https://github.com/AfonsoZhang/tiny-shift-mnist/blob/3f66dd0da03ea89e794d63ccc451dd8254df0601/results/metrics.json"
+    },
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/AfonsoZhang/tiny-shift-mnist/blob/3f66dd0da03ea89e794d63ccc451dd8254df0601/refine.py",
+      "why": [
+        "The optimizer uses derivatives of a classification loss to suggest changes to the printable bytes. It evaluates candidate edits with the loss before retaining them.",
+        "优化器利用分类损失的导数提出可打印字节的修改方案，再计算候选方案的损失来决定是否保留。"
       ]
     }
   },

@@ -1,0 +1,16 @@
+Push Alphabet CPU Preview for Awesome Heuristic Learning
+
+Original planner, preview, calibration, reach maps and block geometry
+Shuangyu Xie and the push-alphabet contributors
+https://github.com/ehehee/push-alphabet/tree/1a807faed517dec58a3d09b6308d8002dcadc18e
+Apache License 2.0 (LICENSE.txt)
+
+source.bin contains an unchanged subset of files from this release, including
+the license. Letter outlines are derived from DejaVu Sans. The font license
+is included in DejaVu-LICENSE.txt. This preview does not ship UR5e or 2F-85
+robot meshes.
+
+Gallery adaptations include browser bindings for MuJoCo, a serial executor,
+loading the records needed for sampling without the robot registry, selected
+in-memory Python trace hooks, and the Three.js viewer. The dynamic preview
+uses the original CPU simulation's kinematic boxes for the closed pushers.

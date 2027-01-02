@@ -1434,6 +1434,18 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     'pywake-steering/README.md','pywake-steering/verified.json');
   if(id==='kori-recommend')return row(t('Learning from clicks','从点击中学习'),t('17 policies × 512 seeds × 3 worlds. Each makes 3,072 recommendations and observes only the response to the selected topic.','17 种策略、512 个种子、3 种偏好变化。每组推荐 3,072 次，只能看见所选主题带来的反馈。'),t('80,216,064 choices, clicks and updates match the original synthetic traces. The cold-start comparison is separate.','与作者的模拟记录逐次核对，80,216,064 次选择、点击和更新一致。冷启动单独展示。'),
     'kori-recommend/README.md','kori-recommend/verified.json');
+  if(id==='tiny-vad-hl')return row(t('Voice activity · 30 ms','语音活动 · 30 毫秒'),t('Across 24 Speech Commands recordings and one joined clip, Chrome and Python made the same 1,686 decisions. The two detectors disagreed on 42 of the 781 frames in the original clips.','用 24 段 Speech Commands 录音及一段拼接音频核对，Chrome 与 Python 的 1,686 次判断一致。两个检测器在单段录音的 781 帧中有 42 帧判断不同。'),
+    t('The recordings have word labels. Measuring detection accuracy would require speech boundaries for each frame.','录音提供的是单词标签。评估语音检测准确率还需要逐帧标注的语音边界。'),
+    'tiny-vad-hl/README.md','tiny-vad-hl/verified.json');
+  if(id==='ding-g1')return row(t('G1 · Track C','G1 · 动作跟踪 C'),t('Across eight simulations Chrome and native Python matched over 21,045 control cycles and 84,180 physics steps. The C2 reference is a separate local input.','8 组仿真的 21,045 个控制周期、84,180 次物理积分已对照 Chrome 与原生 Python。C2 参考动作需从本地载入。'),
+    t('C2 averaged 14.47 mm of joint position error over 19.16 s in nominal conditions. Push and noise together triggered the tilt limit at 14.70 s in both runs.','C2 在标准工况下运行 19.16 秒，关节平均位置误差 14.47 毫米。推力和噪声同时施加时，两端均于 14.70 秒触发倾斜上限。'),
+    'ding-g1/README.md','ding-g1/verified.json');
+  if(id==='push-alphabet')return row(t('Push Alphabet · CPU preview','拼字 · CPU 预览'),t('For HI, seed 0, the two blocks settled 6.7 and 6.8 mm from their targets after 138 planning steps. The final errors and scores matched the native run.','HI、种子 0 的两块字母在 138 次规划后距目标分别为 6.7 和 6.8 毫米。终点误差及评分与原生程序一致。'),
+    t('The preview simulates two pusher tips and the blocks. Testing robot reach, collisions between arms and joint limits requires the full robot setup.','预览仿真两个推头和字母块。要验证机械臂的可达性、双臂碰撞和关节限位，需要运行完整的机器人环境。'),
+    'push-alphabet/README.md','push-alphabet/verified.json');
+  if(id==='tiny-shift-mnist')return row(t('81 integer shifts','81 种整数平移'),t('Chrome and Python agreed on all 3,240,000 predictions. The 358 B program gets 9,595 of 10,000 original images right. It gets 9,480 right at every offset from −4 to +4 in both axes.','Chrome 与 Python 的 3,240,000 次预测完全一致。358 B 程序在 10,000 张原图里答对 9,595 张。有 9,480 张在横纵各 −4 至 +4 像素的全部平移下都答对。'),
+    t('The reference accuracy uses the entire MNIST test set. The authors also consulted this set during earlier experiments.','基准使用完整的 MNIST 测试集。作者在早期实验中也看过这批测试样本。'),
+    'tiny-shift-mnist/README.md','tiny-shift-mnist/native.json');
   if(id==='kori-language')return row(t('When to stop reading','何时停止阅读'),t('Across 9,368 messages, Chrome and Python agreed on the prefix label, length and full-text label every time. The rule read 27.58 characters on average on the first set and 26.04 on the second.','在 9,368 条文本中，Chrome 与原版 Python 的前缀判断、停读位置和全文判断逐条一致。两组平均读取 27.58 和 26.04 个字符。'),
     t('The reader got 2,116/2,368 and 6,133/7,000 correct. The same detector with the full text got 2,212 and 6,348. Character count excludes the cost of rescoring each prefix.','按需读取分别答对 2,116/2,368 和 6,133/7,000。相同检测器读取全文分别答对 2,212 和 6,348。字符数没有计入反复匹配各前缀的计算开销。'),
     'kori-language/README.md','kori-language/verified.json');

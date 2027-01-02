@@ -1,4 +1,4 @@
-import {tables} from './tables.js?v=wide4';
+import {tables} from './tables.js?v=wide5';
 import {Runner} from './runner.js?v=traffic1';
 
 let runner, task, mj, renderState, renderModel;

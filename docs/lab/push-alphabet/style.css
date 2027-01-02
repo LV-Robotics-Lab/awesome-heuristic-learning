@@ -1,0 +1,70 @@
+.push-alphabet{--stage:clamp(465px,37vw,562px)}
+.push-alphabet .stage-head{gap:8px;padding-inline:12px}
+.push-alphabet .stage-head .table-source{min-width:0;flex:1 1 28%;max-width:168px}
+.push-alphabet .stage-head .pa-seed{flex:none;margin-left:auto}
+.pa-word{display:flex;align-items:stretch;gap:4px;height:32px;min-width:0}
+.pa-word input,.pa-word button,.pa-options button{border-radius:6px;padding:0 10px;min-width:0}
+.pa-word input{width:106px;font:var(--rv-mono);font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#171918;border:1px solid #65756f;outline-offset:2px}
+.pa-word input:focus-visible{outline:2px solid #f89361}
+.pa-word button,.pa-options button{background:#b0e9d1;color:#12271e;border:0;font-weight:620;cursor:pointer;white-space:nowrap}
+.pa-word button:disabled,.pa-options button:disabled{cursor:wait;opacity:.58}
+.push-alphabet .rv-main{display:grid;grid-template-rows:minmax(0,1fr) auto;container-type:inline-size}
+.pa-table{position:relative;min-height:0;background:#d1dcdf}
+.pa-table canvas{width:100%;height:100%;position:absolute;inset:0;display:block;cursor:grab;touch-action:none}
+.pa-table canvas:active{cursor:grabbing}
+.pa-hud,.pa-sides{pointer-events:none;position:absolute;inset-inline:12px;display:flex;align-items:center;gap:5px}
+.pa-hud{top:11px}
+.pa-sides{bottom:10px;justify-content:space-between}
+.pa-table :is(button,output){display:flex;align-items:center;min-height:29px;max-width:100%;border-radius:6px;padding:4px 9px;font:550 12px/1.2 system-ui,sans-serif;border:none;color:#f9fcfd;background:#1e2c36eb;white-space:nowrap}
+.pa-table button{cursor:pointer;pointer-events:auto}
+.pa-table .pa-home{font:23px/1 system-ui,sans-serif;padding:0 6px}
+.pa-table .pa-clock{font:var(--rv-mono)}
+.pa-table .pa-top{margin-left:auto}
+.pa-table .pa-top[aria-pressed=true],.pa-table .pa-count[data-success=true]{color:#142f24;background:#9eebcb}
+.pa-table .pa-count[data-success=false]{background:#ffe0cc;color:#572811}
+.pa-sides output{min-height:25px;max-width:49%;overflow:hidden}
+.pa-sides output::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff7848;margin-right:7px;flex:none}
+.pa-sides output:last-child::before{background:#68a3ff}
+.pa-table .pa-error{white-space:normal;background:#792719;position:absolute;top:48px;left:12px;right:12px}
+.pa-stats{border-top:1px solid #343b37;background:#19211f}
+.pa-row,.pa-options{display:flex;align-items:center;gap:8px;padding:9px 14px}
+.pa-row{border-bottom:1px solid #35423d;min-height:51px}
+.pa-row span,.pa-row div{display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0}
+.pa-row span{color:#cbdbd4;font:550 12px/1.25 system-ui,sans-serif}
+.pa-row div{border-radius:5px;color:#ebf0ee;background:#313c37;min-height:31px;padding:4px 8px;font:var(--rv-mono)}
+.pa-row div[data-pass=true]{color:#a3ebc9;background:#214937}
+.pa-row b{color:#fcfdfe}
+.pa-options button{height:29px;font-size:13px}
+.pa-options label{display:flex;align-items:center;gap:5px;cursor:pointer;font-size:13px;white-space:nowrap;color:#e0ebe5}
+.pa-options input{accent-color:#ff7242}
+.pa-options .pa-budget{font-size:13px;height:29px;margin-left:auto}
+@container (max-width:600px){
+  .pa-row{gap:5px;padding:7px 10px}
+  .pa-row div{padding:3px 6px;gap:3px;font-size:12px}
+  .pa-row:has(>div:nth-child(6)) div{flex-direction:column;flex:1 1 auto;align-items:center}
+}
+@container (max-width:435px){
+  .pa-row{gap:3px;padding:6px}
+  .pa-row div{padding:4px;gap:4px;font-size:11px}
+  .pa-row span{font-size:11px;max-width:46px}
+  .pa-table :is(button,output){font-size:11px;padding-inline:6px}
+  .pa-table .pa-home{font-size:20px}
+  .pa-hud,.pa-sides{inset-inline:7px}
+  .pa-options{padding:7px;gap:6px}
+  .pa-options button,.pa-options label,.pa-options .pa-budget{font-size:12px}
+}
+@media(max-width:1160px){
+  .push-alphabet .stage-head{padding-inline:8px;gap:5px}
+  .push-alphabet .stage-head select{font-size:13px;padding-inline:6px}
+  .pa-word{height:30px}
+  .pa-word button,.pa-word input{padding:0 7px;font-size:13px}
+  .pa-word input{width:85px}
+}
+@media(max-width:760px){
+  .push-alphabet{--stage:clamp(413px,84vw,500px)}
+  .push-alphabet .stage-head .table-source{flex:1 1 auto}
+  .push-alphabet .stage-head select{font-size:12px;padding-inline:4px;min-width:0}
+  .pa-word{flex:0 1 auto}
+  .pa-word input{width:73px;font-size:12px;letter-spacing:.04em;padding-inline:4px}
+  .pa-word button{font-size:12px;padding-inline:6px}
+}
