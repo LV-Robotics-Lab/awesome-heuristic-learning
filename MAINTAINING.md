@@ -10,6 +10,19 @@ Run `python3 tools/build.py` after changing the inputs. It uses the Python stand
 
 GitHub Pages publishes the tracked files in `docs/` from the `main` branch of [LV-Robotics-Lab/awesome-heuristic-learning](https://github.com/LV-Robotics-Lab/awesome-heuristic-learning). Include the generated files with each update. Keep local media out of the public repository.
 
+## Check the interactive demos
+
+With Playwright and Chrome installed, run the preview server and use a fresh report path for each build.
+
+```sh
+node tools/showcase-smoke.cjs /tmp/lab-desktop.jsonl
+SMOKE_WIDTH=375 node tools/showcase-smoke.cjs /tmp/lab-phone.jsonl
+```
+
+The check opens every registered demo and preset, operates a control, inspects the call trace or board response and catches page errors, unexpected dialogs and horizontal overflow. It does not test every setting or replace the [per-project numerical checks](REPRODUCTIONS.md). Inspect `fail` in the report for network failures, including those handled by a fallback.
+
+Append IDs to run a subset, for example `node tools/showcase-smoke.cjs /tmp/hand.jsonl ball code2control`. Set `BASE` to a deployed URL, `HP_BROWSER` to a Playwright Chromium channel or `MIRRORS=off` to test without a source archive. Use `RESUME=1` with the same report after an interruption. Start a fresh report whenever demo code, assets or the deployment change.
+
 ## Data and media
 
 - [entries.json](data/entries.json) defines the list. [media.json](data/media.json) maps demo IDs to original pages, file URLs, checksums and duration. For a new video, include the author’s original page so there is a fallback if the video host is unavailable.

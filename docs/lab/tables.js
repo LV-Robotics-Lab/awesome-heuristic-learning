@@ -17,6 +17,8 @@ const programs={
   'jepa-jiufeng':{label:['Trinkle / INTACT','Trinkle / INTACT'],dir:'jepalive',runtime:'python',finish:true},
   jepa4plus1:{label:['PzMNo1 · 4+1','PzMNo1 · 4+1'],dir:'jepa4plus1',physics:'mj42',runtime:'python',custom:true,finish:true},
   giuliano:{label:['Giuliano · RGB','Giuliano · RGB'],dir:'giuliano',runtime:'python',finish:true},
+  'tiny-hl':{label:['TinyHL · Faults','TinyHL · 故障'],dir:'tiny-hl',physics:'mj42',runtime:'python',custom:true,finish:true},
+  'five3887':{label:['Five · 3,887 B','五项 · 3,887 B'],dir:'five3887',physics:'mj42',runtime:'python',custom:true,finish:true},
   'five4564':{label:['Five · 4,564 B','五项 · 4,564 B'],dir:'five4564',physics:'mj42',runtime:'python',custom:true,finish:true},
   'camera4999':{label:['Camera · 4,999 B','相机 · 4,999 B'],dir:'camera4999',physics:'mj42',runtime:'python',finish:true},
   'piper3658':{label:['PiPER · 3,658 B','PiPER · 3,658 B'],dir:'piper3658',physics:'mj42',runtime:'python',custom:true,finish:true},

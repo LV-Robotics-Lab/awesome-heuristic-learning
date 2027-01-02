@@ -1,0 +1,36 @@
+Code2Control Research Licence, version 1.0
+
+Copyright (c) 2027 Ropeway. All rights reserved except as granted below.
+
+"The Work" means everything in this repository: source code, motion data, texts, figures and videos. Parts that come
+from others are listed in THIRD_PARTY.md and keep their own licences; this licence does not restrict what those
+licences allow. Parts of the Work were written by a language model under the direction of the copyright holder; this
+licence applies to the extent that the copyright holder holds rights in the Work.
+
+1. Permission. You may use, copy, modify and share the Work free of charge for non-commercial research and for
+   teaching, under the conditions below.
+
+2. Conditions.
+   a. Keep this licence, the copyright notice and THIRD_PARTY.md with every copy and with every substantial part.
+   b. Say clearly what you changed.
+   c. Share the Work and versions of it only under this licence.
+   d. If the Work contributes to a publication, a video or a talk, name Code2Control by Ropeway and link to
+      https://github.com/pengwei07/Code2Control
+
+3. Not permitted without written permission from the copyright holder (ask by opening an issue at the address above).
+   a. Commercial use, which includes use in a product or a paid service, and use to develop one.
+   b. Use in weapons, and any use that is unlawful or meant to harm people.
+   c. Use of the name of the project or of its author to suggest support for a product, a person or a result.
+
+4. Simulation only. The Work was made and tested in simulation. It has not been tested on any physical robot, and it
+   has no safety functions. Whoever runs it on hardware does so at their own risk and is responsible for the safety
+   of people, equipment and surroundings.
+
+5. End of the permission. The permission ends when a condition is broken. It starts again if the breach is repaired
+   within 30 days of the day on which you learn of it.
+
+6. No warranty, no liability. THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY AND
+   NONINFRINGEMENT. TO THE EXTENT PERMITTED BY LAW, IN NO EVENT SHALL THE AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR
+   ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+   OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE WORK.

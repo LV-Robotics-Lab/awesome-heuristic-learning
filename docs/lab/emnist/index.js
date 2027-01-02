@@ -1,6 +1,6 @@
 import {view} from '../program-view/view.js?v=letters1';
 import {drawing,openImage} from '../ftlc/input.js';
-import {letters as dataset,count,link} from './data.js';
+import {letters as dataset,count,link} from './data.js?v=hosted1';
 import {letters,label,guide,value,num,sci} from './guide.js';
 import {layout} from './template.js';
 import {input,diagnostics,features,weights,rank} from './plots.js';

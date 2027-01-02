@@ -1,0 +1,367 @@
+{
+  "commit": "1db9a95ebbf060aaa9c2d2614d2f7331b93e8ed6",
+  "python": "3.13.18",
+  "mujoco": "4.2.0",
+  "numpy": "2.6.0",
+  "trials": [
+    {
+      "task": "fault",
+      "revision": "patch",
+      "layout": 21,
+      "result": {
+        "seed": 310020,
+        "passed": true,
+        "seconds": 10.992,
+        "max_error_mm": 0.386,
+        "clearance_mm": 205.64,
+        "drift_mm": 0.0,
+        "min_lift_mm": 160.61,
+        "min_grip_steps": 1935,
+        "tilt_deg": 0.0321,
+        "yaw_error_deg": 0.5453
+      }
+    },
+    {
+      "task": "fault",
+      "revision": "base",
+      "layout": 21,
+      "result": {
+        "seed": 310020,
+        "passed": false,
+        "reason": "arm touched case",
+        "seconds": 7.984
+      }
+    },
+    {
+      "task": "fault",
+      "revision": "patch",
+      "layout": 14,
+      "result": {
+        "seed": 310013,
+        "passed": true,
+        "seconds": 13.066,
+        "max_error_mm": 0.781,
+        "clearance_mm": 237.75,
+        "drift_mm": 0.0,
+        "min_lift_mm": 171.73,
+        "min_grip_steps": 1939,
+        "tilt_deg": 0.0321,
+        "yaw_error_deg": 0.5828
+      }
+    },
+    {
+      "task": "fault",
+      "revision": "base",
+      "layout": 14,
+      "result": {
+        "seed": 310013,
+        "passed": false,
+        "reason": "arm touched case",
+        "seconds": 6.272
+      }
+    },
+    {
+      "task": "fault",
+      "revision": "patch",
+      "layout": 52,
+      "result": {
+        "seed": 310051,
+        "passed": true,
+        "seconds": 13.048,
+        "max_error_mm": 0.691,
+        "clearance_mm": 218.98,
+        "drift_mm": 0.0,
+        "min_lift_mm": 172.55,
+        "min_grip_steps": 1939,
+        "tilt_deg": 0.0321,
+        "yaw_error_deg": 0.0858
+      }
+    },
+    {
+      "task": "fault",
+      "revision": "base",
+      "layout": 52,
+      "result": {
+        "seed": 310051,
+        "passed": false,
+        "reason": "timeout",
+        "seconds": 17.2
+      }
+    },
+    {
+      "task": "fault",
+      "revision": "patch",
+      "layout": 62,
+      "result": {
+        "seed": 310061,
+        "passed": true,
+        "seconds": 7.5,
+        "max_error_mm": 0.141,
+        "clearance_mm": 222.37,
+        "drift_mm": 0.0,
+        "min_lift_mm": 160.77,
+        "min_grip_steps": 1922,
+        "tilt_deg": 0.0321,
+        "yaw_error_deg": 0.0442
+      }
+    },
+    {
+      "task": "fault",
+      "revision": "base",
+      "layout": 62,
+      "result": {
+        "seed": 310061,
+        "passed": false,
+        "seconds": 7.5,
+        "max_error_mm": 18.044,
+        "clearance_mm": 223.34,
+        "drift_mm": 0.023256,
+        "min_lift_mm": 160.77,
+        "min_grip_steps": 1782,
+        "reason": "stem not touching well floor"
+      }
+    },
+    {
+      "task": "fault",
+      "revision": "patch",
+      "layout": 1,
+      "result": {
+        "seed": 310000,
+        "passed": true,
+        "seconds": 11.5,
+        "max_error_mm": 0.091,
+        "clearance_mm": 247.88,
+        "drift_mm": 0.0,
+        "min_lift_mm": 160.82,
+        "min_grip_steps": 1931,
+        "tilt_deg": 0.0321,
+        "yaw_error_deg": 0.0839
+      }
+    },
+    {
+      "task": "fault",
+      "revision": "base",
+      "layout": 1,
+      "result": {
+        "seed": 310000,
+        "passed": true,
+        "seconds": 11.5,
+        "max_error_mm": 0.091,
+        "clearance_mm": 247.88,
+        "drift_mm": 0.0,
+        "min_lift_mm": 160.82,
+        "min_grip_steps": 1931,
+        "tilt_deg": 0.0321,
+        "yaw_error_deg": 0.0839
+      }
+    },
+    {
+      "task": "fault",
+      "revision": "patch",
+      "layout": 71,
+      "result": {
+        "seed": 310070,
+        "passed": true,
+        "seconds": 12.956,
+        "max_error_mm": 0.184,
+        "clearance_mm": 220.98,
+        "drift_mm": 0.0,
+        "min_lift_mm": 161.01,
+        "min_grip_steps": 1931,
+        "tilt_deg": 0.0321,
+        "yaw_error_deg": 0.0533
+      }
+    },
+    {
+      "task": "fault",
+      "revision": "base",
+      "layout": 71,
+      "result": {
+        "seed": 310070,
+        "passed": false,
+        "reason": "arm touched case",
+        "seconds": 6.13
+      }
+    },
+    {
+      "task": "disturb",
+      "revision": "base",
+      "layout": 10,
+      "result": {
+        "seed": 451009,
+        "passed": true,
+        "push_mm": 42.2,
+        "push_target": "active",
+        "push_index": 0,
+        "push_step": 134,
+        "seconds": 30.55,
+        "max_error_mm": 0.305,
+        "clearance_mm": 412.5,
+        "drift_mm": 0.0,
+        "min_lift_mm": 133.39,
+        "min_grip_steps": 1902,
+        "yaw_error_deg": 0.0463
+      }
+    },
+    {
+      "task": "disturb",
+      "revision": "base",
+      "layout": 2,
+      "result": {
+        "seed": 451001,
+        "passed": true,
+        "push_mm": 37.8,
+        "push_target": "placed",
+        "push_index": 0,
+        "push_step": 10907,
+        "seconds": 36.1,
+        "max_error_mm": 0.301,
+        "clearance_mm": 413.04,
+        "drift_mm": 0.0,
+        "min_lift_mm": 133.41,
+        "min_grip_steps": 1901,
+        "yaw_error_deg": 0.0741
+      }
+    },
+    {
+      "task": "cube",
+      "revision": "base",
+      "layout": 1,
+      "result": {
+        "seed": 451000,
+        "passed": true,
+        "seconds": 7.5,
+        "max_error_mm": 0.931,
+        "clearance_mm": 391.9,
+        "drift_mm": 1e-06,
+        "degrees": 90.527,
+        "dual_steps": 650,
+        "initial_deg": -90.0,
+        "remaining_deg": 0.527
+      }
+    },
+    {
+      "task": "cube",
+      "revision": "base",
+      "layout": 100,
+      "result": {
+        "seed": 451099,
+        "passed": true,
+        "seconds": 7.5,
+        "max_error_mm": 0.718,
+        "clearance_mm": 392.11,
+        "drift_mm": 1e-06,
+        "degrees": 90.527,
+        "dual_steps": 650,
+        "initial_deg": -90.0,
+        "remaining_deg": 0.527
+      }
+    },
+    {
+      "task": "pods",
+      "revision": "base",
+      "layout": 1,
+      "result": {
+        "seed": 451000,
+        "passed": true,
+        "seconds": 7.5,
+        "max_error_mm": 0.184,
+        "clearance_mm": 173.52,
+        "drift_mm": 0.0,
+        "min_lift_mm": 161.05,
+        "min_grip_steps": 1931,
+        "tilt_deg": 0.0321,
+        "yaw_error_deg": 0.0034
+      }
+    },
+    {
+      "task": "pods",
+      "revision": "base",
+      "layout": 100,
+      "result": {
+        "seed": 451099,
+        "passed": true,
+        "seconds": 7.5,
+        "max_error_mm": 0.15,
+        "clearance_mm": 236.14,
+        "drift_mm": 0.0,
+        "min_lift_mm": 161.05,
+        "min_grip_steps": 1931,
+        "tilt_deg": 0.0321,
+        "yaw_error_deg": 0.0141
+      }
+    },
+    {
+      "task": "marker",
+      "revision": "base",
+      "layout": 1,
+      "result": {
+        "seed": 451000,
+        "passed": true,
+        "seconds": 14.65,
+        "max_error_mm": 1.936,
+        "clearance_mm": 398.89,
+        "drift_mm": 0.0,
+        "min_lift_mm": 190.83,
+        "min_grip_steps": 1867,
+        "insertion_steps": [
+          2601,
+          6176
+        ],
+        "upright": 2
+      }
+    },
+    {
+      "task": "marker",
+      "revision": "base",
+      "layout": 100,
+      "result": {
+        "seed": 451099,
+        "passed": true,
+        "seconds": 14.65,
+        "max_error_mm": 1.961,
+        "clearance_mm": 398.93,
+        "drift_mm": 0.0,
+        "min_lift_mm": 190.85,
+        "min_grip_steps": 1867,
+        "insertion_steps": [
+          2601,
+          6176
+        ],
+        "upright": 2
+      }
+    },
+    {
+      "task": "jepa",
+      "revision": "base",
+      "layout": 1,
+      "result": {
+        "seed": 451000,
+        "passed": true,
+        "seconds": 28.95,
+        "max_error_mm": 0.364,
+        "clearance_mm": 412.91,
+        "drift_mm": 0.0,
+        "min_lift_mm": 133.39,
+        "min_grip_steps": 1902,
+        "yaw_error_deg": 0.1321
+      }
+    },
+    {
+      "task": "jepa",
+      "revision": "base",
+      "layout": 100,
+      "result": {
+        "seed": 451099,
+        "passed": true,
+        "seconds": 28.95,
+        "max_error_mm": 0.338,
+        "clearance_mm": 412.8,
+        "drift_mm": 0.0,
+        "min_lift_mm": 133.43,
+        "min_grip_steps": 1901,
+        "yaw_error_deg": 0.0383
+      }
+    }
+  ]
+}

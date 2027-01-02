@@ -132,7 +132,7 @@ export function simulateBox(kernel,key,stream,slots){
       invoke(update.name,()=>update(this,action));
       this.steps++;
       this.score+=this.reward;
-      if(!this.outcome&&this.steps===(walking?1600:1000))this.outcome='limit';
+      if(!this.outcome&&this.steps===(this.limit??(walking?1600:1000)))this.outcome='limit';
       this.done=!!this.outcome;
     }
   };

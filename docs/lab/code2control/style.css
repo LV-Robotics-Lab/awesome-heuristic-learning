@@ -1,0 +1,45 @@
+.c2-bench .viewport{container-type:inline-size}
+.c2-toolbar,.c2-inspect,.c2-status,.c2-drawer{
+  position:absolute;z-index:2;font-size:12px;color:#f4f6f1;
+}
+.c2-toolbar{inset:10px 10px auto 10px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;pointer-events:none}
+.c2-toolbar select,.c2-inspect,.c2-status{
+  font:inherit;line-height:1.4;pointer-events:auto;border:1px solid #525b56;border-radius:6px;
+  color:inherit;background:#151b19eb;padding:6px;cursor:pointer;
+}
+.c2-toolbar select{appearance:auto;max-width:100%;font-size:12px;color:#f4f6f1}
+.c2-inspect,.c2-status{bottom:11px;font-size:12px;padding:6px 9px;color:#eef5f0}
+.c2-inspect{right:56px}
+.c2-inspect:hover,.c2-inspect[aria-expanded=true],.c2-toolbar select:hover{background:#30423c}
+.c2-status{left:10px;color:#beefd6;max-width:calc(100% - 170px);pointer-events:none}
+.c2-status.warn,.c2-drawer .bias{color:#ffad82}
+.c2-drawer{top:51px;right:10px;bottom:50px;max-width:calc(100% - 20px);width:305px;padding:12px;z-index:3;
+  background:#121814f7;border:1px solid #59665c;border-radius:8px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.c2-drawer h4{font-size:14px;margin:0}
+.c2-drawer p{color:#c3cdc7;margin:6px 0;line-height:1.4;font-size:11px}
+.c2-drawer table{width:100%;font:12px/1.6 var(--mono);border-collapse:collapse}
+.c2-drawer :is(th,td){text-align:right}
+.c2-drawer :is(th,td):first-child{text-align:left}
+.c2-drawer tr.section{border-top:1px solid #435047}
+.c2-drawer th{font-weight:500;color:#9ccebe;position:sticky;top:-12px;background:#171d19}
+@container(max-width:485px){
+  .c2-toolbar{gap:4px;inset:7px 7px auto 7px}
+  .c2-toolbar select,.c2-status,.c2-inspect{font-size:11px;padding:5px}
+  .c2-inspect{right:47px}
+  .c2-status{max-width:calc(100% - 125px);left:7px}
+  .c2-drawer{top:74px}
+}
+/* The task menu stays in a single scrollable row at every studio width. */
+.c2-bench .stage .stage-head .hand-modes:has([data-hand="code2control"]){
+  flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;
+}
+.c2-bench .stage .stage-head .hand-modes button{flex:none}
+.c2-bench .c2-inspect{bottom:16px;right:58px}
+.c2-bench .c2-status{bottom:16px;left:16px}
+.c2-bench .c2-status:not(.outcome){left:114px;max-width:calc(100% - 265px)}
+@container(max-width:485px){
+  .c2-bench .c2-inspect,.c2-bench .c2-status{bottom:13px}
+  .c2-bench .c2-status:not(.outcome){display:none}
+}
+
+.c2-bench .stage{grid-template-columns:minmax(0,1fr)}

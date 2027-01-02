@@ -4,6 +4,10 @@
 
 The only input to the classifier is a 28 × 28 grayscale image. It estimates stroke slant, pools four stroke directions into 16 soft spatial cells and scores 41 alternatives. The winning row maps to one of 26 letters. You can inspect the character, exponent, signed weight and feature at any of the 2,624 matrix positions. The post includes the full predictor. How the author chose the 328 characters is undocumented.
 
+### Data credit
+
+The [EMNIST Letters test split](https://research-data.westernsydney.edu.au/published/2d9cc060519411ecb15399911543e199) by Gregory Cohen, Saeed Afshar, Jonathan Tapson and André van Schaik is distributed under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). Copyright Western Sydney University, 2017. [Dataset DOI](https://doi.org/10.26183/zn7s-gh79). Both compressed IDX files are unchanged. The gallery checks their SHA-256 digests before decoding. The [mirror](https://huggingface.co/datasets/Heliosoph/EMNIST/tree/e1ce0ec731a6482d8a708c641c2030d6a6cc1f31) serves the same files if the local copies are unavailable. Axis changes run in memory.
+
 ## What the browser runs
 
 The worker checks the text from the encoding declaration through the final expression against a pinned SHA-256 before using it. The 650 B figure counts the CP850 source with LF line breaks and no trailing newline. It excludes the runtime, input and instrumentation. When the post cannot be fetched, the lab identifies and runs a separate [expanded NumPy expression](../../docs/lab/emnist/expanded.py) with the same [character codes](../../docs/lab/emnist/codes.json). A digest mismatch stops execution.

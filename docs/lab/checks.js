@@ -295,6 +295,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Over 20 seconds with no push or 0.5 m/s pushes, native MuJoCo and Chrome agree on 14 of 14 fall checks. Only Go1 with pushes fell, at 15.814 s. G1 trajectories diverged. Its final X with pushes was 6.543 m in Python and 6.366 m in Chrome.',
       '20 秒无横推和 0.5 m/s 横推两组共 14 例，原生 MuJoCo 和 Chrome 对跌倒的判断全部相同，仅受推的 Go1 在 15.814 秒跌倒。G1 轨迹有分叉，受推时原生和网页终点 X 为 6.543 米和 6.366 米。'),
     'walk977/README.md','walk977/browser.json');
+  if(id==='go2-lidar')return row(t('Go2 · LiDAR navigation','Go2 · 激光雷达避障'),
+    t('The planner casts 1,713 rays per scan at 10 Hz, filters out ground returns and scores candidate directions. The gait controller runs at 500 Hz.',
+      '规划器每秒扫描十次，每次发射 1,713 条射线，滤掉地面回波后给候选方向打分。步态控制器以 500 Hz 运行。'),
+    t('Across 220 starts the WebAssembly and native macOS runs agreed on every pass and failure. Both passed 211/220, as in the published log. Six individual outcomes differed from that log.',
+      '在 220 个开局上，WebAssembly 与 macOS 原生版本的逐局成败全部一致。两者和作者记录均通过 211/220，但有 6 局的成败与作者记录不同。'),
+    'go2-lidar/README.md','go2-lidar/results.csv',t('Per-course results','逐场景结果'));
   if(id==='rulf-go2')return row(t('Go2 · Two pushes','Go2 · 两次侧推'),
     t('At 3.132 s, the 546 mrad/s cutoff keeps a lift in A and skips it in B. Both pass. A later correction gets C to 681 mm, but its recovery tilt reaches 243 mrad against a limit of 200.',
       '3.132 秒时，546 毫弧度每秒的阈值让 A 抬腿、B 保持，两者均通过。C 在延后纠偏后走了 681 毫米，恢复倾角却达到 243 毫弧度，超过 200 的上限。'),
@@ -487,6 +493,18 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('On the first set’s cube #57, version 1 registered 288 steps with both grippers under load in Chrome and 287 in native MuJoCo. The test needs 540. Version 2 held for 700 in both. The cube pose is fixed, while the initial wrist angles depend on the program.',
       '第 1 组魔方第 57 局，初版双爪同时受力在 Chrome 累计 288 步，原生为 287 步。要求至少 540 步。新版在两端都达到 700 步。这组对照固定魔方位姿，两版各自设置手腕初始角度。'),
     'jepa4plus1/README.md','jepa4plus1/results.csv');
+  if(id==='tiny-hl')return row(t('TinyHL · Earbud repair','TinyHL · 耳机入盒修复'),
+    t('Start 21 adds an 8 ms delay. Switch from the frozen repair to V3 to see where the gripper hits the case. The viewer runs the released policies. It skips the diagnosis and repair search.',
+      '开局 21 加入 8 毫秒延迟。把冻结版切回 V3，可看到夹爪在哪里碰到盒子。网页运行已发布的策略，未执行故障诊断和补丁搜索。'),
+    t('The browser and native MuJoCo agreed on 22/22 sampled outcomes and end times. All verdicts agreed with the author, including five failures. Two delayed trials ended 0.008 s and 1.06 s apart from the published times.',
+      '网页与原生 MuJoCo 抽测 22/22 局，结论与结束时间逐局一致。判定均与作者相同，包含 5 次失败。两局延迟测试的结束时间与发布记录分别相差 0.008 秒和 1.06 秒。'),
+    'tiny-hl/README.md','tiny-hl/checks.json');
+  if(id==='five3887')return row(t('Five Tasks, No Demos · 3,887 B','五个任务，零示教 · 3,887 字节'),
+    t('The Python controller reads object poses and controls both arms. Choose one of five tasks and compare a regular start with an extra 5 mm displacement.',
+      'Python 控制器读取物体位姿并控制双臂。可以在五个任务中选择一个，对比常规开局与额外偏移 5 毫米的开局。'),
+    t('We verified the 20,000 starts against the published MuJoCo 4.2 records. In 12 runs of the browser engine every outcome and finish time matched. Ten runs matched every field. The two cube trials differed by up to 0.010 mm, 0.081° and four steps with both grippers engaged.',
+      '对照作者的 MuJoCo 4.2 记录核对了 20,000 个开局。用浏览器仿真引擎复跑 12 局，结果和结束时间全部一致。10 局各字段完全一致，两局魔方最大差异为 0.010 毫米、0.081° 和 4 个双爪接触步。'),
+    'five3887/README.md','five3887/checks.json');
   if(id==='five4564')return row('Five tasks · MuJoCo 4.2.0',
     t('The 4,564 B controller reads joint state and simulated object poses. Chrome and native Python matched all 1,000 published verdicts. Each passed 500 normal and 499 of 500 shifted starts. The two groups use different seeds.',
       '4,564 字节程序读取关节状态和仿真物体位姿。Chrome 和原生 Python 的 1,000 次判定都与作者一致。常规组均通过 500 次，平移组均通过 499/500 次。两组使用不同种子。'),
@@ -1068,6 +1086,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Including one fixed and 16 additional starts, all 27,300 step verdicts agreed. Given identical observations the 39 actions matched exactly. The browser runs the published controller and response tables. The offline search was not released.',
       '另加一组固定目标与 16 组新开局，逐步判定共 27,300 次，全部一致。同一观察下 39 路动作逐项相同。页面运行公开的控制器和响应表，作者未公开离线搜索过程。'),
     'myo-hand/README.md','myo-hand/episodes.csv',t('273 starts','273 组明细'));
+  if(id==='code2control')return row(t('Code2Control · Dex5-S','Code2Control · Dex5-S'),
+    t('The hand has 22 actuated joints. Run Ropeway’s two controllers on the same seed. The feedback version simulates candidate actions from the observed state. The open-loop version follows a plan without further observations.',
+      '这只手有 22 个驱动关节。同一个种子下可切换 Ropeway 的两种控制器。闭环版本从观测到的状态试算候选动作，开环版本按计划运行，途中不再读取观测。'),
+    t('On nominal seed 0 the native and Chrome verdicts agreed for both controllers with both ball sizes and the pen. With 34 mm balls the open-loop hand dropped a ball after 3.42 s. The feedback run lasted 60 s.',
+      '标准环境、种子 0 下，两种控制器分别测试两种球径和转笔，六组原生与 Chrome 运行结论相同。34 毫米双球在开环下 3.42 秒掉球，闭环跑满 60 秒。'),
+    'code2control/README.md','code2control/verification.json');
   if(id==='dex5s-pair')return row(t('Dex5-S · Grip and rotation','Dex5-S · 留球与转圈'),
     t('The published plan turned 747.01° in native MuJoCo and lost a ball at 161.81° in Chrome. Running the same search in WebAssembly gave a new plan that turns 740.50° here.',
       '同一套原动作在原生 MuJoCo 转过 747.01°，在 Chrome 转到 161.81° 时丢球。用同一搜索算法在网页物理引擎重算，得到一组可转 740.50° 的新动作。'),
@@ -1349,6 +1373,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('On 72050, all 1,681 sequences from step 117 fail. Across the panel, choosing a fixed setting with hindsight covers 745 starts. Switching among the same 16 settings raises that ceiling to 764. The gain change lies outside those settings.',
       '开局 72050 从第 117 步起尝试全部物理动作，1,681 条路径都失败。已知结局后，每局选最佳固定组合能覆盖 745 个开局。每步可在 16 种组合之间切换，上限升至 764。改高度系数超出了这 16 种组合。'),
     'lbg/satori/README.md','lbg/satori/verification.json');
+  if(id==='classic'&&revision==='simple-shinka')return row('SimpleShinka · 699 B',
+    t('The controller uses four torso readings to drive the hips and knees. The search favors distance. All three walkers reached the end within the extended 6,000 steps, with negative Gymnasium returns.',
+      '控制器读取四个躯干观测值，驱动髋和膝关节。搜索优先考虑距离。三个开局都在延长的 6,000 步内走到终点，Gymnasium 累计奖励均为负。'),
+    t('The browser and Gymnasium agreed on observations and final distance across 15,207 steps. At the usual 1,600-step limit the walkers had covered only 22.14 to 26.88 m of the roughly 84 m course.',
+      '浏览器与 Gymnasium 的 15,207 步观测和三次终点距离一致。在通常的 1,600 步限制内，三次只走完约 84 米路程中的 22.14 至 26.88 米。'),
+    'simple-shinka/README.md','simple-shinka/results.csv');
   if(id==='classic'&&revision==='koriwalker')return row('BipedalWalker · Kori · Box2D',
     t('On 80 terrains the landing controller finished 77 times, the fixed landing rule 72 times and the Gymnasium heuristic 6 times. Chrome and native Python agreed on all 297,074 actions, observations and rewards.',
       '80 个地形中，落脚修正版走完全程 77 次，固定落脚版 72 次，Gymnasium 自带策略 6 次。Chrome 与原生 Python 的 297,074 步动作、观测和奖励逐项一致。'),

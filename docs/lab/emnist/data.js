@@ -1,15 +1,17 @@
 import {verified} from '../upstream.js';
 
 export const link='https://x.com/Qsing0/status/2138372049890685343';
+// Test split by Cohen, Afshar, Tapson & van Schaik, CC BY-ND 4.0.
+// Both local gzip files are byte-for-byte copies. See tools/emnist/README.md.
 const prefix='https://huggingface.co/datasets/Heliosoph/EMNIST/resolve/e1ce0ec731a6482d8a708c641c2030d6a6cc1f31/emnist-letters-test-';
 export const dataURL='https://www.nist.gov/itl/products-and-services/emnist-dataset';
 export const count=20800;
 async function idx(name,hash,offset,expected,signal){
-  const url=prefix+name+'-ubyte.gz';
-  for(const suffix of ['','?download=true']){
+  const file=name+'-ubyte.gz',local=new URL('emnist-letters-test-'+file,import.meta.url);
+  for(const url of [local,prefix+file,prefix+file+'?download=true']){
     let r;
     try{
-      r=await fetch(url+suffix,{credentials:'omit',referrerPolicy:'no-referrer',
+      r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',
         signal:AbortSignal.any([signal,AbortSignal.timeout(22000)])});
       if(!r.ok)continue;
     }catch{signal.throwIfAborted();continue}

@@ -1,0 +1,42 @@
+.bench.go2-lidar{--stage:clamp(421px,33vw,528px)}
+.go2-lidar .stage-head select{font-size:12px;max-width:42%;min-width:0}
+.go2-lidar .stage-head .lidar-seed{margin-left:auto;font:var(--rv-mono)}
+.go2-lidar .rv-statement small{display:none}
+.go2-lidar .rv-statement code{white-space:pre-wrap!important;overflow-wrap:anywhere}
+.go2-lidar .rv-main{display:grid;grid-template-rows:minmax(0,1fr) 89px}
+.lidar-scene{position:relative;overflow:hidden;background:#cedce0}
+.lidar-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.lidar-canvas:active{cursor:grabbing}
+.lidar-top,.lidar-low{display:flex;align-items:center;gap:6px;position:absolute;left:10px;right:10px;pointer-events:none}
+.lidar-top{top:10px}
+.lidar-low{bottom:10px}
+.lidar-scene output,.lidar-scene button,.go2-lidar .lidar-eye{font:550 12px/1.2 system-ui,sans-serif;padding:6px 8px;border-radius:6px}
+.lidar-scene output{background:#162635eb;color:#fff;font:var(--rv-mono)}
+.lidar-scene button,.go2-lidar .lidar-eye{background:#f8fcff;color:#172e3c;pointer-events:auto;color-scheme:light;border:1px solid #abbdc5}
+.lidar-scene .lidar-show,.lidar-scene .lidar-next{margin-left:auto}
+.lidar-scene .lidar-show[aria-pressed=true]{color:#075d95;background:#d1efff;border-color:#89bcd4}
+.lidar-scene .lidar-next{background:#ffe5d9;color:#753715;border-color:#e8b797}
+.lidar-scene .lidar-next:disabled{display:none}
+.lidar-scene output[data-result="ok"]{background:#165748;color:#caffea}
+.lidar-scene output[data-result="fail"]{background:#743828;color:#ffe0cf}
+.lidar-foot{padding:9px var(--rv-inset) 5px;background:#1a211f;color:#dce7e1}
+.lidar-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.lidar-row>div{display:grid;gap:4px;align-content:start}
+.lidar-row small{font:12px/1.3 system-ui;color:#b3c4bc}
+.lidar-row output{font:600 15px/1.25 var(--mono)}
+.lidar-pts{color:#93cee9}.lidar-dir{color:#ffad80}
+.lidar-info{padding-top:5px;margin-top:6px;border-top:1px solid #35403b;font:var(--rv-mono);color:#b6c6bf;white-space:pre-wrap}
+@media(max-width:530px){
+ .go2-lidar .stage-head select{font:11px/1.2 system-ui;padding-inline:3px}
+ .go2-lidar .stage-head .lidar-seed{max-width:29%;font-size:11px}
+ .go2-lidar .stage-head .lidar-course{max-width:32%}
+ .lidar-row small,.lidar-info{font-size:10px}
+ .lidar-row output{font-size:13px}
+}
+.lidar-scene .lidar-score{margin-left:auto}
+.lidar-card{position:absolute;right:10px;bottom:47px;width:min(345px,calc(100% - 20px));padding:7px 10px;border-radius:8px;background:#172324f5;color:#f4f8f9;font:12px/1.2 system-ui;max-height:calc(100% - 96px);overflow:auto}
+.lidar-card div{display:grid;grid-template-columns:1.16fr 1fr 1fr;gap:3px;text-align:right;padding:5px 0;font-variant-numeric:tabular-nums}
+.lidar-card div:first-child{color:#b7cac9;border-bottom:1px solid #425555}
+.lidar-card span:first-child{text-align:left}
+.lidar-card .miss{color:#ffa588}
+@media(max-width:530px){.lidar-card{font-size:11px}}

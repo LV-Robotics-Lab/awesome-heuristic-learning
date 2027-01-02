@@ -466,3 +466,25 @@ body.big-lab{overflow:hidden}
   .drag-factor select{padding:4px 6px;font-size:11px}
   .stage:has(.drag-factor) .pen-grip select{max-width:183px}
 }
+
+/* A single, scrollable row for hand tasks, with room for the simulation clock. */
+.bench .stage:has(.hand-rail){grid-template-columns:minmax(0,1fr)}
+.bench .stage .stage-head:has(.hand-rail){flex-wrap:nowrap;min-width:0}
+.bench .stage .stage-head:has(.hand-rail)>strong{flex:none}
+.hand-rail{display:flex;flex:1 1 auto;align-items:center;min-width:0;gap:2px}
+.bench .stage .stage-head .hand-rail .hand-modes{
+  display:flex;flex:1 1 auto;flex-wrap:nowrap;min-width:0;max-width:none;
+  overflow:auto hidden;scrollbar-width:none;overscroll-behavior-x:contain;
+  justify-content:flex-start;gap:2px;padding:3px;
+}
+.hand-rail .hand-modes::-webkit-scrollbar{display:none}
+.bench .stage .stage-head .hand-rail .hand-modes button{flex:none;min-width:0;padding:6px 9px;font-size:12px}
+.hand-rail .hand-scroll{display:grid;place-items:center;flex:none;width:26px;height:32px;color:#e1e6e1;border-radius:6px}
+.hand-rail .hand-scroll:enabled:hover{background:#333a36}
+.hand-rail .hand-scroll:disabled{color:#5b6560;cursor:default}
+.hand-rail .hand-scroll svg:not(#wave){width:14px;height:14px}
+.hand-rail button:focus-visible{outline:2px solid var(--action);outline-offset:-2px}
+@container stage (max-width:510px){
+  .bench .stage .stage-head .hand-rail .hand-modes button{padding-inline:7px}
+  .bench .stage .stage-head:has(.hand-rail)>strong{display:none}
+}

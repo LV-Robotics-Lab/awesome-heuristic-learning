@@ -1,8 +1,8 @@
 import {golfOptions,golfBytes} from '../classic-golf/menu.js?v=rgbg1';
-import {special,walkerMenu} from '../koriwalker/menu.js?v=rgbg1';
+import {special,walkerMenu,id as shinka} from '../simple-shinka/menu.js';
 import {nested} from '../calls.js';
 import {environment,simulate,height} from './dynamics.js?v=torque';
-import {isBox,boxEngine,boxOptions,boxProgram,tickBox,boxStudio,meters,legend,lineFor} from './box/index.js?v=pair1';
+import {isBox,boxEngine,boxOptions,boxProgram,tickBox,boxStudio,meters,legend,lineFor} from './box/index.js?v=walk1';
 import {timingPanel} from './box/timing-panel.js?v=bound1';
 import {pairStep} from './box/timing.js';
 import {tick} from './policy.js?v=torque';
@@ -123,7 +123,7 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify,s
         env.threshold=clock();
       }
     },
-    time(){return env.pair?timing.time(env):env.steps+' / '+environment[key].limit},
+    time(){return env.pair?timing.time(env):env.steps+' / '+(env.limit??environment[key].limit)},
     tick(){return env.pair?nested('compare',pairStep(env)):special(policy)?walker.tick(task.emit):isBox(key)?nested('tickBox',tickBox(env,policy)):tick(env,policy,tree)},
     readout(){
       if(env.pair)return timing.readout(env);
@@ -269,9 +269,9 @@ export async function load({view,zh,signal,restart,seekTo,sourceChanged,verify,s
     else if(custom)Object.assign(task,custom);
     else Object.assign(task,six?alternate:runs[key],six?thresholdProgram(t,clock(),Number(motor.value)/100):
       isBox(key)?boxProgram(key,policy,t):describe(key,policy,t));
-    verify?.(paired?'timing':custom?'koriwalker':six?policy:null);
+    verify?.(paired?'timing':policy===shinka?shinka:custom?'koriwalker':six?policy:null);
     task.dt=(isBox(key)||key==='cart') ? .02 : key==='acro' ? .2 : .071;
-    el.textContent=paired?'50 Hz × 2':custom?(policy==='gym'?'Gymnasium':'Kori · 50 Hz'):six?(changed?t('Variant','对照组'):'178 B'):environment[key].name.split('-')[0];
+    el.textContent=paired?'50 Hz × 2':policy===shinka?'699 B':custom?(policy==='gym'?'Gymnasium':'Kori · 50 Hz'):six?(changed?t('Variant','对照组'):'178 B'):environment[key].name.split('-')[0];
     task.reset();
     if(update){
       const url=new URL(location.href);

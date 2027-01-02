@@ -1,0 +1,13 @@
+{
+  "LICENSE": "1db56bef1076752a5fafeea5ed3ca8275d873790fca29200ad4835e9f354dc5f",
+  "avoid.py": "59a476a9581f74fc787604d05d7fb34633be2b7ee2eaed19c753367c59427836",
+  "configs/reflex.json": "1710db6a56b55a54645976f72967e4a9a05e33b4241beb006d6d049d261a3a71",
+  "long_eval.py": "2bfeb7b1e1ca6c56da2f9a1ddec4cd4d40a9e058bc7e184268045b9bff52320c",
+  "model/LICENSE": "036f13c31abacb402f81ad8af971b6014b382c9fb742b9f1c68b74bddf344577",
+  "model/go2.xml": "4da5683d618dae6c7a4d32247b287f48cb43b2f8e5c91f76b5c60b29e2d12b3b",
+  "policy.hpp": "98ee737b029d7b59d14cf422a63b5543a928b0cabb771a848defdb1daf9c25bf",
+  "real/arena_long.cpp": "77ca4d4b4d5c948fd28dba666961bd63dfb9a8d84bde36a10cbfb25c822eb5e7",
+  "real/avoid_long.hpp": "4a8c4f881abbfed5492517612083bb1c14739a8c07e2ffe16b7da0d9f51b27d0",
+  "records/long.json": "3986718bfb9ce19df239b8b0586a62db5128408818aef5dd82de10267c632938",
+  "terrain.py": "fc9a5f1150f6910b0af845548e9efd93e7048cd5a18c4728ef460ea4b333fb5e"
+}

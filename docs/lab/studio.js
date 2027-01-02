@@ -1,4 +1,4 @@
-import {tables} from './tables.js?v=omni1';
+import {tables} from './tables.js?v=longwalk1';
 import {sawyerStage} from './hl15mw/stage.js';
 import {adroitStage} from './adroit/studio.js';
 import {paintColor} from './jepa3d/stage.js';
@@ -73,6 +73,7 @@ function shapeOf(o,meshes,id,scene){
   const obj=new T.Mesh(geo,mat);
   if(id==='cyberdex')paintCyber(obj,o);
   if(id==='dex5s-pair')paintPair(obj,o);
+  if(id==='code2control'&&o.type===2)mat.color.setRGB(...o.color.slice(0,3),T.SRGBColorSpace);
   if(id==='wuji')paintWuji(obj,o);
   if(tables[id]&&!tables[id].custom){
     mat.color.setRGB(o.color[0],o.color[1],o.color[2],T.SRGBColorSpace);
@@ -86,7 +87,7 @@ function shapeOf(o,meshes,id,scene){
     obj.castShadow=obj.receiveShadow=true;
   }
   if(id==='envpool')paintLink(obj,o,scene);
-  if(id==='pen'&&o.type===5){
+  if((id==='pen'||id==='code2control')&&o.type===5){
     // Paint bands only. Collision shape and mass come directly from the MJB.
     for(const end of [-1,1])for(const [offset,len,c] of [[.008,.016,end===1?0x28292e:0xfff7e0],[.018,.002,0xffebd1],[.022,.001,0xffebd1]]){
       const ring=new T.Mesh(new T.CylinderGeometry(r*1.005,r*1.005,len+.0001,48).rotateX(PI/2),finish(c));

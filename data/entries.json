@@ -12062,8 +12062,8 @@
       "22 关节灵巧手在仿真中转笔、盘双球、拧下灯泡和还原魔方。改变关节偏差和摩擦后，作者报告自家固定转笔程序的成功率为 1%，加入反馈的版本为 97%。"
     ],
     "detail": [
-      "The controllers read joint angles and object poses from MuJoCo at 50 Hz. In a separate test with delayed, noisy observations and missed commands, the pen reached 82%, the 40 mm and 34 mm balls 70% and 63%, the bulb 99% and the cube 91%.",
-      "控制器每秒从 MuJoCo 读取 50 次关节角度和物体位姿。另一组测试模拟了观测延迟、噪声和指令丢失，转笔成功率为 82%，40 毫米和 34 毫米双球分别为 70% 和 63%，拧灯泡为 99%，还原魔方为 91%。"
+      "The gallery runs both sizes of ball and the pen. The controllers read joint angles and object poses from MuJoCo at 50 Hz. In a separate test with delayed, noisy observations and missed commands, the pen reached 82%, the 40 mm and 34 mm balls 70% and 63%, the bulb 99% and the cube 91%.",
+      "网页可运行两种球径的双球和转笔。控制器每秒从 MuJoCo 读取 50 次关节角度和物体位姿。另一组测试模拟了观测延迟、噪声和指令丢失，转笔成功率为 82%，40 毫米和 34 毫米双球分别为 70% 和 63%，拧灯泡为 99%，还原魔方为 91%。"
     ],
     "note": [
       "Ropeway reports 128 trials per condition for the pen and each ball size, 512 for the bulb and 96 for the cube. All tests used simulated state. A separate comparison put Weng’s 365-byte pen routine at 86% in the nominal model and 24% with mismatch.",

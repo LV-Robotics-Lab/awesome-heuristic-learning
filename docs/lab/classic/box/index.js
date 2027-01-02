@@ -1,5 +1,5 @@
 import {verified} from '../../upstream.js';
-import {loadBox,simulateBox} from './physics.js';
+import {loadBox,simulateBox} from './physics.js?v=walk1';
 import {comparison,streamAt} from './timing.js';
 import {trials} from './parameters.js';
 export {boxProgram,boxOptions} from './program.js';
