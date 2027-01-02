@@ -184,6 +184,7 @@ LABELS = {
     'Discussion': '讨论',
 
     'What counts as a model?': '模型有多大？',
+    'Reranking': '重排范围',
     'Runtime': '对话程序',    'Weng’s quote': '翁家翌引用',
     'Code status': '代码发布说明',
     'Weng’s post': '翁家翌原帖', 'Fixed assignment':'固定分工',
@@ -208,9 +209,14 @@ LABELS = {
     'Calibration':'标定','Vision':'视觉','Refit':'重新拟合','Data':'数据','Comment':'相关讨论','Limits':'局限','Usage':'用法','Inspiration':'灵感来源',
     'Video':'视频', 'Policy':'策略', 'Prompts':'提示词',
 }
-RUNNABLE = {'g1-wbc','microduck-boogie','morue','chess-sense','reflex-forge','patch-antenna','g1-cem-walk','microduck-repair','hl-lab-handwriting','ethanol-window','jepa4993','bottle-line-counter','dyno-g1','g1-tennis','zllm-gait','pochen-jepa','yang-rod','battery53','microduck-kaiwen','microduck-zero','g1bike','novak-jepa','libero-67kb','twintable','s10piper','green-j','sharpa-walk','novak101','hl879','g1world','offline-browser','retry','domino','pushjepa','inkmatch','g1-dishes','hog979','promptpo','skydio','q4flight','flight-lab','exoplanet','algodig','myo-reach','sharpa-lift','o1','baxter','ocr','g1nav','nerone','mmpga','muse-rover','dex5s-pair','walk977','motion','go2','hl15','cyberdex','boneseed','ruhl','swiftvo','emnist','sketch-4kb','ftlc','g1-snowboard','wake-score','g1-996','word-switch','penlogic','evolved-nir','codetrack','elf3','r1','lambda-star','zero-nn-g1','nlp-rules','table-grid','jepa1827','jepa4plus1','giuliano','pixel','dex-keypoints','evojepa','drive','ink396','maskless','five4564','air-hockey','billiards','tiny-return','camera4999','loopback','kws','kori-load','piper3658','hl3550','one-miss','jepa3d','dexcuber','jepa2985','airpods499','jepa-hl','nero','kori-transport','cbwbt','rps','kori-locomotion','kori-adroit','kori-fetch','jepa999','make-it-miss','letters1746','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','g1flip','flow','imagenet','hlimage','pybot','classic','langid','commands','emg','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
+RUNNABLE = {'so101','bimanual-hl','eight-arms','pace17','frontier-program','drone-race-lab','four-cv','fmnist-hl-reg','star-ferry','g1-wbc','microduck-boogie','morue','chess-sense','reflex-forge','patch-antenna','g1-cem-walk','microduck-repair','hl-lab-handwriting','ethanol-window','jepa4993','bottle-line-counter','dyno-g1','g1-tennis','zllm-gait','pochen-jepa','yang-rod','battery53','microduck-kaiwen','microduck-zero','g1bike','novak-jepa','libero-67kb','twintable','s10piper','green-j','sharpa-walk','novak101','hl879','g1world','offline-browser','retry','domino','pushjepa','inkmatch','g1-dishes','hog979','promptpo','skydio','q4flight','flight-lab','exoplanet','algodig','myo-reach','sharpa-lift','o1','baxter','ocr','g1nav','nerone','mmpga','muse-rover','dex5s-pair','walk977','motion','go2','hl15','cyberdex','boneseed','ruhl','swiftvo','emnist','sketch-4kb','ftlc','g1-snowboard','wake-score','g1-996','word-switch','penlogic','evolved-nir','codetrack','elf3','r1','lambda-star','zero-nn-g1','nlp-rules','table-grid','jepa1827','jepa4plus1','giuliano','pixel','dex-keypoints','evojepa','drive','ink396','maskless','five4564','air-hockey','billiards','tiny-return','camera4999','loopback','kws','kori-load','piper3658','hl3550','one-miss','jepa3d','dexcuber','jepa2985','airpods499','jepa-hl','nero','kori-transport','cbwbt','rps','kori-locomotion','kori-adroit','kori-fetch','jepa999','make-it-miss','letters1746','myjepa','demoparty','kori-five','code2jepa','jepa4948','jepa-fivecpu','jepa4868','jepa2265','jepa1593','jepa-copula','jepa-jiufeng','backflip','codefield','cifar100','agendex','wuji','g1walk','g1flip','flow','imagenet','hlimage','pybot','classic','langid','commands','emg','fivedemos','pen','ball','mnist','tanks','ant','envpool','go'}
 # Alternate programs share an existing simulation and its tab.
 VARIANTS = {
+    'catch995': {'demo': 'pen', 'query': 'grip=catch995&seed=845239'},
+    'settle355': {'demo': 'pen', 'query': 'grip=settle&seed=845241'},
+    'pen-rehearsal': {'demo': 'pen', 'query': 'grip=rehearse&seed=845241'},
+    'pace17': {'demo': 'pace17', 'query': 'pacePolicy=17&pacePair=1&paceTick=200&paceOp=140'},
+    'eight-arms': {'demo': 'eight-arms', 'query': 'eaPlan=proposal&eaArm=6&eaTarget=0'},
     'card-inhand': {'demo': 'ball', 'query': 'ballPolicy=card'},
     'card-rocket-chairs': {'demo': 'envpool', 'query': 'control=chairs&seed=74'},
     'card-humanoid': {'demo': 'envpool', 'query': 'control=humanoid&policy=card-balance&condition=side&seed=74'},

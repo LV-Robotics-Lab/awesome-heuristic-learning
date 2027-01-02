@@ -1,0 +1,37 @@
+[
+  {
+    "round": 4,
+    "count": 2000,
+    "correct": [
+      1633,
+      1603
+    ],
+    "flips": 191,
+    "different": [],
+    "nonfinite": [],
+    "peakScore": 0.0000018030405044555664,
+    "peakFeature": 2.6728957891464233e-7
+  },
+  {
+    "round": 5,
+    "count": 2000,
+    "correct": [
+      1677,
+      1677
+    ],
+    "flips": 0,
+    "different": [],
+    "nonfinite": [
+      [
+        1350,
+        0
+      ],
+      [
+        1350,
+        1
+      ]
+    ],
+    "peakScore": 0.000021383166313171387,
+    "peakFeature": 0.0000012187138054287061
+  }
+]

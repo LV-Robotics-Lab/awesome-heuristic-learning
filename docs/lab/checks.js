@@ -10,6 +10,30 @@ const proofs={
 function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,task,layout,race}){
   // Each result names the quantity checked, its limit, and the underlying files.
   const row=(name,match,limit,method,data,label=t('Test results','逐项结果'))=>({name,match,limit,method,data,label});
+  if(id==='star-ferry')return row(t('Star Ferry · 7 lanes','星际摆渡 · 7 条航道'),
+    t('On 20,000 test routes the JavaScript policy in Node reproduced all 600,000 Rust proposals and final moves. The safety rule changed 77 proposals. The browser recomputes the decisions on eight selected routes.',
+      '在 20,000 条测试路线上，Node 中的 JavaScript 程序与 Rust 的 600,000 次提议和最终决策全部一致。安全规则改了 77 次提议。浏览器实时计算其中八条路线的决策。'),
+    t('The 8 bytes encode the search settings. Each observation and neural comparison comes from Rust. The eight examples include rare overrides and cannot estimate their frequency.',
+      '8 字节编码搜索参数。每一步的观测和神经网络对照都来自 Rust。八条示例特意包含少见的干预，不能用来估算干预概率。'),
+    'star-ferry/README.md','star-ferry/results.json');
+  if(id==='drone-race-lab')return row(t('Drone Racing Lab · 190° fisheye','无人机竞速 · 190° 鱼眼'),
+    t('At 10 m/s on Alpha the final crossing is at 7.602 s. Blank frames trigger braking at 0.90 s. With braking disabled the fourth rotor strikes gate 4 at 4.101 s. Chrome and Node agreed on all 56 outcomes and on which runs kept 3 cm clearance.',
+      'Alpha 赛道设为 10 m/s，第八道门通过时间为 7.602 秒。黑屏时 0.90 秒开始制动，关掉制动则在 4.101 秒由第 4 个旋翼撞上第 4 道门。56 次测试中，浏览器与 Node 的结果和 3 厘米净距判定全部一致。'),
+    t('The pilot gets exact motion state, synthetic pixels and noisy waypoints. Across those runs the largest differences were 6 ms in gate times and 1.03 cm in minimum clearance. Sprint and its speed control are two additional runs. The trace left every camera input and recorded pose unchanged across all 58 runs.',
+      '飞行器使用精确运动状态、合成图像和带噪航点。过门时刻最多相差 6 毫秒，最小净距最多相差 1.03 厘米。另测了 Sprint 和同速对照。共 58 次运行，加入追踪前后的每帧相机输入和记录姿态均一致。'),
+    'drone-race-lab/README.md','drone-race-lab/results.json');
+  if(id==='four-cv')return row('Fashion-MNIST · Jiayi Weng',
+    t('The published predictions contain 9,361 correct first choices on 10,000 images (93.61%). The WebAssembly implementation in Node matched the ordered top five on 12 images, including two mistakes.',
+      '作者公布的 10,000 张图像有 9,361 张首选正确（93.61%）。在 Node 中复跑 WebAssembly，12 张图的前五名及顺序与原结果一致，含两个错例。'),
+    t('The frozen dictionary and three-bit classifier are fitted parameters. The run covers the Fashion-MNIST experiment. The other three transfer tasks use different procedures.',
+      '字典和三位分类器使用拟合好的参数。这里只复现 Fashion-MNIST，另外三项迁移任务使用了不同的计算流程。'),
+    'four-cv/README.md','four-cv/check.json');
+  if(id==='fmnist-hl-reg')return row(t('Fashion-MNIST · Batch dependence','Fashion-MNIST · 批次依赖'),
+    t('Across 2,000 held-out images, the JavaScript and Python choices agreed in 8,000 tests. Running images together changed 191 predictions in round 4 and none in round 5. Round 5 returned invalid scores twice on image #1350.',
+      '2,000 张锁定测试图一共做了 8,000 次判断，JavaScript 与 Python 一致。放入批次后，第 4 轮有 191 张图的预测改变，第 5 轮为 0。第 5 轮在图 #1350 的两种运行方式下均返回无效分数。'),
+    t('This independent fit on 500 examples scored 80.15% and 83.85% in batches. The archive reports 79.30% and 85.70%. The cause of the discrepancy remains open.',
+      '这次用 500 张图独立拟合，批量准确率为 80.15% 和 83.85%。原始记录为 79.30% 和 85.70%，尚未确定差异原因。'),
+    'fmnist-hl-reg/README.md','fmnist-hl-reg/results.json');
   if(id==='morue')return row('Morue · E0, H1, E2a',
     t('Chrome and native Rust matched on 7,866 searches, including the legal moves, choice, score and nodes visited. At depth three, the king rule changed 59 of 113 endgame replies. The bishop rule changed 49 of 2,000 development openings.',
       '7,866 次搜索中，Chrome 与原生 Rust 的合法着法、选择、分数和节点数一致。三层搜索下，王表在残局的 113 个后续局面中改变了 59 手，双象规则在 2,000 个开发集开局中改变了 49 手。'),

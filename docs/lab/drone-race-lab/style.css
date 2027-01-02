@@ -1,0 +1,72 @@
+.drone-race-lab{--stage:clamp(436px,35vw,565px)}
+.drone-race-lab .rv-main{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.drone-race-lab .stage-head{display:flex;gap:6px}
+.drone-race-lab .stage-head .pool-scene{flex:1;min-width:115px;margin:0;max-width:184px}
+.drone-race-lab .stage-head select{max-width:100%;min-width:0;text-overflow:ellipsis}
+.drone-race-lab .pool-scene select{width:100%;padding-right:23px}
+.drone-race-lab .fx-mode{margin-left:auto}
+.drone-race-lab .fx-box{position:relative;overflow:hidden;min-height:0;isolation:isolate;background:#243a4b}
+.drone-race-lab .fx-view{position:absolute;inset:0;height:100%;width:100%;display:block;touch-action:none}
+.drone-race-lab .fx-cluster,.drone-race-lab .fx-viewpoint,.drone-race-lab .fx-power,.drone-race-lab .fx-eye{position:absolute;border:1px solid #b8e7f939;border-radius:7px;background:#0e1c29de;font:var(--rv-mono);color:#f7fbff}
+.drone-race-lab .fx-cluster{left:12px;top:12px;display:flex;gap:9px;align-items:center;padding:7px 9px;white-space:nowrap}
+.fx-status{color:#95f4d1}
+.fx-status:is([data-result=collision],[data-result=miss],[data-result=brake]){color:#ff9f71}
+.drone-race-lab select.fx-viewpoint{right:12px;top:12px;font:var(--rv-mono);background:#0e1c29de;padding:6px 8px}
+.fx-eye{left:12px;bottom:12px;width:clamp(94px,23%,158px);overflow:hidden;display:grid;justify-items:center;gap:0;padding:0}
+.fx-eye canvas{width:100%;height:auto;aspect-ratio:1;display:block;pointer-events:none}
+.fx-eye span{display:block;padding:4px 0;font-size:11px}
+.fx-eye[aria-pressed=true]{height:calc(100% - 24px);width:auto;aspect-ratio:1;max-width:calc(100% - 24px);z-index:3;inset:0;margin:auto;align-content:center}
+.fx-eye[aria-pressed=true] canvas{width:calc(100% - 26px);max-width:100%}
+.fx-eye:hover,.fx-eye:focus-visible{border-color:#a7ffdc}
+.fx-power{bottom:12px;right:12px;display:flex;align-items:flex-end;gap:5px;padding:7px 9px}
+.fx-power div{display:grid;justify-items:center;font-size:11px;gap:3px}
+.fx-power b{display:flex;width:16px;height:44px;align-items:flex-end;background:#ffffff21;border-radius:2px;overflow:hidden}
+.fx-power i{display:block;width:100%;background:linear-gradient(to top,#ff6738,#ffae6d)}
+.fx-power small{font-size:10px;color:#b8dfeb}
+.fx-power output::after{content:'%';font-size:9px}
+.fx-stats{display:grid;grid-template-columns: .75fr 1fr 1fr auto;gap:10px;align-items:center;background:#182122;padding:10px var(--rv-inset);font-size:12px;color:#b4c7c5}
+.fx-stats output{display:block;font:14px/1.6 var(--mono);color:#f7faf6;white-space:nowrap}
+.fx-stats .fx-pass{color:#96ffd0}
+.fx-stats button{border:1px solid #59635e;border-radius:6px;padding:6px 9px;display:flex;align-items:center;gap:4px;color:#f1f7f3}
+.fx-stats button:disabled{opacity:.45}
+.fx-stats button svg{width:15px;height:15px}
+.drone-race-lab .rv-statement{min-width:0;display:flex;flex-direction:column;gap:2px}
+.drone-race-lab .rv-statement output{color:#92d5bf;font:12px/1.5 var(--mono);white-space:normal;word-break:break-word}
+.drone-race-lab .rv-statement code{white-space:pre-wrap!important;overflow-wrap:anywhere}
+.drone-race-lab .ms-read,.drone-race-lab .ms-there{color:var(--rv-mint);text-decoration:underline;text-underline-offset:3px}
+.drone-race-lab .ms-there{color:#ffc6a7;margin-left:12px}
+.drone-race-lab .ms-summary p{margin:6px 0}
+@media (max-width:1070px) and (min-width:821px),(max-width:589px){
+  .drone-race-lab .stage-head{display:grid;grid-template-columns:1fr .75fr .86fr 1fr;padding:4px 9px;gap:4px}
+  .drone-race-lab .stage-head .pool-scene{min-width:0}
+  .drone-race-lab .stage-head select{padding:5px 2px;font-size:11px;width:100%}
+  .drone-race-lab .stage-head .pool-scene select{padding-right:15px}
+  .drone-race-lab .stage-head .pool-scene svg{width:11px;right:3px}
+  .fx-stats{padding:9px 10px;gap:4px;font-size:11px}
+  .fx-stats output{font-size:12px}
+}
+@media(max-width:500px){
+  .drone-race-lab .stage{grid-template-rows:75px minmax(0,1fr) 44px}
+  .drone-race-lab .stage-head{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-content:stretch}
+  .drone-race-lab .stage-head .pool-scene{max-width:none}
+  .drone-race-lab .stage-head select{font-size:12px;padding-block:4px}
+  .drone-race-lab .fx-cluster,.drone-race-lab select.fx-viewpoint{font-size:10px;padding:6px 5px;top:8px}
+  .drone-race-lab .fx-cluster{left:7px;gap:5px}
+  .drone-race-lab select.fx-viewpoint{right:7px}
+  .fx-power{bottom:7px;right:7px;padding:4px 6px;gap:4px}
+  .fx-power div{font-size:10px}
+  .fx-power b{height:30px;width:14px}
+  .fx-eye{left:7px;bottom:7px;width:90px}
+  .fx-eye span,.drone-race-lab .measure .rv-count{font-size:10px}
+  .drone-race-lab .measure{gap:4px;padding-inline:8px}
+  .drone-race-lab .measure .rv-end{font-size:11px}
+  .fx-stats button{padding:7px 5px;font-size:10px}
+  .fx-stats button svg,.drone-race-lab .measure .rv-end svg{display:none}
+  .fx-stats output{font-size:11px}
+}
+
+.drone-race-lab .fx-scope{font:12px/1.25 system-ui,sans-serif;border:1px solid #515953;color:#d5e1d7;background:#252c28;border-radius:5px;min-width:0;padding:4px;text-overflow:ellipsis;cursor:pointer;color-scheme:dark}
+.drone-race-lab[data-scope=key] .detail-step:not(.on){display:none}
+.drone-race-lab[data-scope=key] .rv-row .statement{padding-block:4px!important}
+.drone-race-lab[data-scope=key] .rv-row code{white-space:pre!important;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:375px){.drone-race-lab .editor-head>svg{display:none}.drone-race-lab .editor-head{gap:5px}}

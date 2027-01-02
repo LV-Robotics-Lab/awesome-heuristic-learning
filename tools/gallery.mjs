@@ -5,7 +5,7 @@ import {existsSync} from 'node:fs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
-const tasks=['pen','ball','go63','morue','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','evolved-nir','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','flow','battery53','patch-antenna','tanks','envpool','rps'];
+const tasks=['pen','ball','go63','morue','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','evolved-nir','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','flow','battery53','patch-antenna','tanks','envpool','star-ferry','rps'];
 const choices=[
   ['?chess=king&chessAt=last#morue','7,866'],['?chess=dev&chessN=53&chessAt=last#chess-sense','10,000'],
   ['#eight-arms','14,584'],['?eaPlan=proposal&eaArm=2&eaTarget=0&eaAt=6&eaMesh=1&eaView=touch#eight-arms','14,584'],
@@ -22,6 +22,9 @@ const choices=[
   ['?rfPolicy=lab-swing&rfSeed=505&rfLayout=ceiling&rfCompare=1#reflex-forge','32/32'],
   ['#frontier-program','5,952'],['?frontierPair=18&frontierStep=1627#frontier-program','5,952'],
   ['?frontierVersion=feedback&frontierStep=5#frontier-program','5,952'],
+  ['#drone-race-lab','7.602'],['?fishMode=blind#drone-race-lab','4.101'],
+  ['?sfRoute=997&sfTurn=25#star-ferry','600,000'],['?fashionIndex=12#fmnist-hl-reg','191'],
+  ['?fashion=0#four-cv','93.61'],
   ['#q4flight','1,600'],['?q4Mode=zero#q4flight','64/64'],['?q4Mode=tight#q4flight','94'],
   ['?q4Mode=slit&q4At=2193&q4Cam=slot#q4flight','3,392/3,392'],['?q4Mode=slit-tight&q4At=5313&q4Cam=slot#q4flight','2.180'],
   ['#ocr','1,073'],

@@ -1,0 +1,75 @@
+import {createRequire} from 'node:module';
+import {strict as assert} from 'node:assert';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const base=process.argv[2]||'http://127.0.0.1:4322/';
+const browser=await chromium.launch({channel:process.env.HP_BROWSER||'chrome',args:['--enable-unsafe-swiftshader','--num-raster-threads=1']});
+try{
+  const page=await browser.newPage({reducedMotion:'reduce'});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  const q=s=>page.locator(s),go=s=>q(s).click();
+  const wait=()=>q('.drone-race-lab[data-ready=true]').waitFor({timeout:60000});
+  const stage=()=>q('.drone-race-lab').evaluate(x=>({...x.dataset}));
+  async function pick(s,key){await q(s).selectOption(key);await wait()}
+  for(const width of [1440,375,320]){
+    await page.setViewportSize({width,height:900});
+    await page.goto(new URL((width===375?'?lang=zh':'')+'#drone-race-lab',base).href);
+    await wait();
+    assert.equal(await q('.pool-scene select').inputValue(),'drone-race-lab');
+    assert.equal((await stage()).line,'166');
+    assert.equal(await q('.fx-track option').count(),49);
+    await go('.step');assert.equal((await stage()).line,'1145');
+    await go('.rv-prev');assert.equal((await stage()).line,'166');
+    await go('.fx-next');assert.equal((await stage()).camera,'0.05');
+    await go('.fx-eye');
+    assert.equal(await q('.fx-eye').getAttribute('aria-pressed'),'true');
+    await page.keyboard.press('Escape');
+    await go('.rv-end');
+    assert.equal((await stage()).line,'236');
+    assert.equal(await q('.fx-pass').innerText(),'8 / 8');
+    assert.match(await q('.fx-status').innerText(),/7\.602/);
+    await go('.exec-button');
+    assert.match(await q('.exec-list').innerText(),/mj_step/);
+    await go('.exec-button');
+    await go('.listing .on button');
+    assert.ok(await q('.rv-guide').isVisible());
+    await go('.rv-guide .rv-hot .ms-read');
+    assert.ok((await q('.rv-raw .rv-hot').innerText()).includes("'finish'"));
+    assert.equal(await q('.rv-raw select option').count(),13);
+    await go('[data-version="trace"]');
+    await pick('.fx-mode','mask');
+    await go('.rv-end');
+    assert.equal((await stage()).passed,'0');
+    assert.equal((await stage()).clock,'2.651');
+    await pick('.fx-mode','blind');
+    await go('.rv-end');
+    assert.equal((await stage()).clock,'4.101');
+    assert.equal((await stage()).line,'215');
+    assert.equal((await stage()).passed,'3');
+    for(const mode of ['orbit','side','above','chase'])await pick('.fx-viewpoint',mode);
+    await pick('.fx-mode','vision');
+    await pick('.fx-speed','sprint');
+    await go('.rv-end');assert.match(await q('.fx-status').innerText(),/7\.376/);
+    await pick('.fx-track','s-turn_101');assert.equal(await q('.fx-speed').inputValue(),'8');
+    await go('.rv-end');assert.equal((await stage()).passed,'7');
+    await go('.reset');await go('.toggle');
+    await page.waitForFunction(()=>Number(document.querySelector('.drone-race-lab').dataset.clock)>.1);
+    await go('.toggle');const stamp=(await stage()).clock;
+    await page.waitForTimeout(160);assert.equal((await stage()).clock,stamp);
+    const over=await page.evaluate(()=>['.stage','.stage-head','.fx-stats','.measure','.editor-head','.watch','.tools'].filter(s=>{
+      const el=document.querySelector(s);return el.scrollWidth>el.clientWidth+1;
+    }));
+    assert.deepEqual(over,[],width+'px overflows '+over);
+    const saved=page.url();await page.reload();await wait();assert.equal((await stage()).clock,stamp);
+    assert.equal(page.url(),saved);
+    await q('.pool-scene select').selectOption('ant');
+    assert.ok(!new URL(page.url()).searchParams.has('fishTrack'));
+    console.log(width+' px · passed');
+  }
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto(new URL('#drone-race-lab',base).href);
+  await wait();
+  await page.waitForFunction(()=>Number(document.querySelector('.drone-race-lab').dataset.clock)>.1);
+  assert.ok(await q('.drone-race-lab.playing').isVisible());
+  assert.deepEqual(errors,[]);
+}finally{await browser.close()}

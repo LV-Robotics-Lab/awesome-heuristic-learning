@@ -1,0 +1,12 @@
+{
+  "routes": 20000,
+  "decisions": 600000,
+  "laneValues": 4200000,
+  "overrides": 77,
+  "rulePoints": 3137860,
+  "networkPoints": 3126580,
+  "wins": 3008,
+  "ties": 14662,
+  "losses": 2330,
+  "oracleSHA256": "4cd2ae2621063f4bfd21d99b542932206758ff2dacde785eaac1c5ac2d88871c"
+}

@@ -10678,7 +10678,8 @@
       "BERT paper": "https://arxiv.org/abs/1901.04085",
       "BERT comparison": "https://github.com/RZFan525/beating-bert-without-neural-network/blob/07cb8a73065d99420b0c3061444d75f7a6569dd5/baselines/README.md#L38-L44",
       "X": "https://x.com/Vfrz525_/status/2139117043651633623",
-      "中文原帖": "https://x.com/Vfrz525_/status/2139115986825404727"
+      "中文原帖": "https://x.com/Vfrz525_/status/2139115986825404727",
+      "Reranking": "https://x.com/Vfrz525_/status/2139208245356990660"
     },
     "scope": {
       "kind": "named",
@@ -12369,7 +12370,8 @@
       "Scoring": "https://github.com/a1henu/heuristic-humanoid-tennis/blob/eb0b15fa1c0ed0fd7bb21a96f6fd289a5b1b544f/env/tennis_env.py#L1342-L1398",
       "Two robots": "https://github.com/a1henu/heuristic-humanoid-tennis/blob/eb0b15fa1c0ed0fd7bb21a96f6fd289a5b1b544f/env/selfplay_arena.py#L721-L750",
       "Protocol": "https://github.com/a1henu/heuristic-humanoid-tennis/blob/eb0b15fa1c0ed0fd7bb21a96f6fd289a5b1b544f/README.md#L72-L94",
-      "Asset": "https://github.com/GalaxyGeneralRobotics/LATENT/tree/a931da5a70320ba3f07d38debcf71458a005530d/storage/assets/unitree_g1"
+      "Asset": "https://github.com/GalaxyGeneralRobotics/LATENT/tree/a931da5a70320ba3f07d38debcf71458a005530d/storage/assets/unitree_g1",
+      "X": "https://x.com/chenxub1021/status/2138997086104453376"
     },
     "scope": {
       "kind": "named",
@@ -13776,7 +13778,8 @@
       "History": "https://github.com/zengsihang/hl-regularization/blob/1055692fc2540bee6df8bcfe988bb0f6807e6176/runs/fmnist_hl_reg/history/eval_log.jsonl",
       "Results": "https://github.com/zengsihang/hl-regularization/blob/1055692fc2540bee6df8bcfe988bb0f6807e6176/runs/fullscale_fmnist_results.json",
       "Breakout": "https://github.com/zengsihang/hl-regularization/blob/1055692fc2540bee6df8bcfe988bb0f6807e6176/runs/breakout_hl_unreg/history/eval_log.jsonl",
-      "Regularized Breakout": "https://github.com/zengsihang/hl-regularization/blob/1055692fc2540bee6df8bcfe988bb0f6807e6176/runs/breakout_hl_reg/history/eval_log.jsonl"
+      "Regularized Breakout": "https://github.com/zengsihang/hl-regularization/blob/1055692fc2540bee6df8bcfe988bb0f6807e6176/runs/breakout_hl_reg/history/eval_log.jsonl",
+      "X": "https://x.com/shzeng/status/2139165437271191634"
     },
     "scope": {
       "kind": "named",

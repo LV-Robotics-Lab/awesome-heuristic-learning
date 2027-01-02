@@ -1,0 +1,40 @@
+.bench.star-ferry{--stage:clamp(436px,34vw,502px);--sf-teal:#8be7d2;--sf-gold:#ffd276;--sf-red:#ff8973;--sf-gray:#aabab3}
+.star-ferry .stage-head{display:flex;align-items:center;justify-content:space-between}
+.star-ferry .stage-head select{max-width:44%;text-overflow:ellipsis}
+.star-ferry .sf-body{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto auto;gap:8px;padding:12px var(--rv-inset);background:linear-gradient(165deg,#18221f,#121615);box-sizing:border-box}
+.sf-body header,.sf-body footer,.sf-body .sf-key{display:flex;justify-content:space-between;align-items:center;gap:6px;font:12px/1.4 var(--mono)}
+.sf-key{color:var(--sf-gray)}
+.sf-key span:first-child{color:var(--sf-gold)}
+.sf-key span:nth-child(2){color:var(--sf-red)}
+.sf-body header strong{font-size:14px;color:var(--sf-teal)}
+.sf-body header span{color:#c0cbc4}
+.sf-body header b{color:#f7f9f6}
+.bench.star-ferry .sf-body svg.sf-view:not(#wave){stroke-width:1;color:inherit;flex:none;stroke:none;display:block;width:100%;height:100%;min-height:0;font:13px var(--mono)}
+.sf-body .sf-steps{display:grid;gap:5px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sf-steps button{background:#202b27;border:1px solid #394640;border-radius:7px;display:grid;gap:2px;padding:6px 4px;text-align:center;min-width:0;color:#d1dad4;font-size:12px}
+.sf-steps button strong{font:500 14px/1.2 var(--mono)}
+.sf-steps button.chosen{border-color:var(--sf-teal);color:var(--sf-teal);background:#163b32}
+.sf-steps button.inspect{border-color:var(--sf-gold);color:var(--sf-gold)}
+.sf-steps button.unsafe{color:var(--sf-red)}
+.sf-body .sf-status{font:13px/1.4 system-ui,sans-serif;min-height:1.4em;text-align:center;color:#dde8df;margin:0}
+.sf-body footer input{accent-color:var(--sf-teal);min-width:20px;width:100%;cursor:pointer}
+.sf-body footer button{color:var(--rv-hot);white-space:nowrap;font:12px system-ui,sans-serif;padding:3px 0}
+.sf-body footer output{white-space:nowrap;color:#eef4ee}
+.star-ferry .rv-statement small{display:flex;justify-content:space-between;gap:4px}
+.star-ferry .rv-statement output{font:11px var(--mono);color:#b6e8cf;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.star-ferry .rv-row.on output{color:#ffe7db}
+.star-ferry .rv-rawbar select{max-width:65%}
+@container stage (max-width:435px){
+  .sf-body header,.sf-body footer,.sf-body .sf-key{font-size:10.5px}
+  .sf-body header strong{font-size:12px}
+  .sf-body .sf-status{min-height:2.8em;font-size:12px}
+  .sf-steps button{font-size:11px}
+  .sf-steps button strong{font-size:12px}
+  .star-ferry .stage-head select{max-width:48%;font-size:12px}
+}
+.star-ferry .sf-body footer,.star-ferry .sf-body header{padding:0;margin:0;flex-direction:row;flex-wrap:nowrap;border:0}
+@container stage (max-width:380px){
+ .sf-body{gap:4px}
+ .sf-body footer input{width:40%}
+ .sf-body footer button{font-size:11px}
+}

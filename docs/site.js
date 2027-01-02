@@ -46,6 +46,8 @@ const item=id=>entries.find(e=>e.id===(['pong100','pong-pixels'].includes(id)?'p
 const hasFilm=e=>e.id==='pixel'||e.media?.some(k=>media[k].kind==='video')||e.films?.some(v=>['x','video','gif','webp'].includes(v.kind));
 const variant=id=>Object.hasOwn(window.catalog.variants,id)?window.catalog.variants[id]:null;
 const live=id=>location.protocol!=='file:'&&Object.hasOwn(window.labCases,(id==='go'||id==='go-check')?'go63':id==='ant'?'envpool':variant(id)?.demo||id);
+// A preset can also be the default for a standalone module.
+const liveFragment=id=>live(id)&&(!variant(id)||variant(id).demo===id);
 function runLink(id){
   const v=variant(id);
   return v?tr('?','?lang=zh&')+v.query+'#'+v.demo:'#'+(id==='go'?'go63':id);
@@ -495,14 +497,14 @@ $('#lang').onclick=()=>{
 drawWave();render();
 function followFragment(){
   const id=location.hash.slice(1);
-  if(live(id)&&!variant(id))return;
+  if(liveFragment(id))return;
   if(id==='related')$('#related').open=true;
   if(id.startsWith('notes-so101/')){
     previous='';
     if(dlg.open)clearPlayer();
     openItem('so101',false,id.slice('notes-so101/'.length));
   }else if(id.startsWith('notes-')&&item(id.slice(6))){
-    previous=!variant(id.slice(6))&&live(id.slice(6))?'#'+id.slice(6):'';
+    previous=liveFragment(id.slice(6))?'#'+id.slice(6):'';
     openItem(id.slice(6),false);
   }else if(item(id)||id==='about'||id==='citation'){
     previous='';
