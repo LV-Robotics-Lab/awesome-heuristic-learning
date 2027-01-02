@@ -124,12 +124,16 @@ export async function load({zh,signal,options,seed,accelerate=true}) {
     return extension.load({zh,signal,options,accelerate});
   }
   if(/^(catch995|settle|look)/.test(options?.grip)){
-    const extension=await import('./stages/index.js');
+    const extension=await import('./stages/index.js?v=paired');
     return extension.load({zh,signal,options,accelerate});
   }
   if(/^(?:seven(?:-base|-early|-third|-hour(?:-base)?)?|noesis(?:-wide)?(?:-base)?)$/.test(options?.grip)){
     const extension=await import('./paired/index.js');
     return extension.load({zh,signal,options,accelerate});
+  }
+  if(options?.grip==='eason'){
+    const extension=await import('./eason/index.js');
+    return extension.load({zh,signal,options,seed,accelerate});
   }
   if(options?.grip?.startsWith('smooth')){
     const extension=await import('./smooth/index.js');

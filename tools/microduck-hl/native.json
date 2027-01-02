@@ -1,0 +1,241 @@
+{
+  "commit": "6e85f2313d3be7b1d92a9786ed7000d03fadfe3c",
+  "host": "darwin",
+  "mujoco": "4.2.0",
+  "numpy": "2.5.5",
+  "results": {
+    "r004096": {
+      "native": {
+        "ticks": 3835,
+        "tilt": 7.444209400297256,
+        "slip": 0.011450913185751421,
+        "excess": 0.0,
+        "over_ticks": 0,
+        "peak_displacement": 10.034491579307119,
+        "final_x": 10.023424925580814,
+        "final_y": 0.43746659290057116,
+        "final_yaw": -0.22994818567876343,
+        "alternations": 253,
+        "stop": 0.030145167389501668,
+        "travel_s": 73.7,
+        "peak_lateral": 0.4645524518697723,
+        "yaw95": 8.248948087511714,
+        "changes": 255,
+        "hard": [],
+        "errors": [],
+        "success": true,
+        "task": "long",
+        "trajectory": "eea07a46962a63674b75aeca3a8eafe1e5f13f9895d1b945d440242a0d6e60c1",
+        "actuator_ms": 30,
+        "imu_ms": 20,
+        "mass_g": 815.9956,
+        "advanced30": false,
+        "original_errors": [
+          "lateral"
+        ]
+      },
+      "archive": {
+        "trajectory": "cc8727801c1e2fca4235dbd4df306bca0abd0b78f166d1db7a506cb190f1bf87",
+        "ticks": 3807,
+        "success": true,
+        "final_x": 10.027406963595228,
+        "final_y": 0.2000788890610324,
+        "hard": [],
+        "errors": []
+      }
+    },
+    "r004852": {
+      "native": {
+        "ticks": 4119,
+        "tilt": 13.455505481684922,
+        "slip": 0.02403188281607914,
+        "excess": 0.0,
+        "over_ticks": 0,
+        "peak_displacement": 10.023503441535416,
+        "final_x": 10.020962032652971,
+        "final_y": 0.22570153433234363,
+        "final_yaw": 2.6231646518668126,
+        "alternations": 313,
+        "stop": 0.025592630305936278,
+        "travel_s": 79.38,
+        "peak_lateral": 0.27097996650377837,
+        "yaw95": 11.44185145280489,
+        "changes": 314,
+        "hard": [],
+        "errors": [
+          "heading"
+        ],
+        "success": false,
+        "task": "long",
+        "trajectory": "65ea00371262048faab421cf974e47e7e75c4c5778ef5bae2187fa4deec04be5",
+        "actuator_ms": 15,
+        "imu_ms": 0,
+        "mass_g": 883.0942,
+        "advanced30": false,
+        "original_errors": [
+          "heading"
+        ]
+      },
+      "archive": {
+        "trajectory": "df235d5e34b1d38a02f5a07adc75f36ec467d8cf58608f78821082c085ef28b7",
+        "ticks": 241,
+        "success": false,
+        "final_x": -0.48925148467803903,
+        "final_y": 0.06752694299913925,
+        "hard": [
+          "fall"
+        ],
+        "errors": [
+          "distance",
+          "heading"
+        ]
+      }
+    },
+    "r000000": {
+      "native": {
+        "ticks": 350,
+        "tilt": 6.258749937264417,
+        "slip": 0.007047667160325609,
+        "excess": 0.0,
+        "over_ticks": 0,
+        "peak_displacement": 0.47422498088684895,
+        "final_x": 0.47184787438370257,
+        "final_y": -0.008269137846798036,
+        "final_yaw": 6.942588815835212,
+        "dx": 0.46025294310546006,
+        "dy": 0.006098269800485458,
+        "yaw": -3.300553922584471,
+        "alternations": 13,
+        "stop": 0.020641277117090354,
+        "onset": 0.8200000000000001,
+        "hard": [],
+        "errors": [],
+        "success": true,
+        "task": "short",
+        "trajectory": "fa5806922965f50507079ae56d493986276e73161fc06a607690cbee1c4a08ab",
+        "actuator_ms": 20,
+        "imu_ms": 20,
+        "mass_g": 768.7139
+      },
+      "archive": {
+        "trajectory": "2e42ce41242e631dd6040e8ffcb70f85a33242afd4e4df3778e0da1fb0ad83cf",
+        "ticks": 350,
+        "success": true,
+        "final_x": 0.47183877077042374,
+        "final_y": -0.008262569850881866,
+        "hard": [],
+        "errors": []
+      }
+    },
+    "r001024": {
+      "native": {
+        "ticks": 350,
+        "tilt": 5.951110672596309,
+        "slip": 0.008080594053744788,
+        "excess": 0.0,
+        "over_ticks": 0,
+        "peak_displacement": 0.47134859898116677,
+        "final_x": 0.47040301166002063,
+        "final_y": 0.010194766966269793,
+        "final_yaw": 5.931209766100687,
+        "dx": 0.4562938997018605,
+        "dy": 0.023840454879335733,
+        "yaw": -2.493214859699191,
+        "alternations": 13,
+        "stop": 0.025759422672339445,
+        "onset": 0.8200000000000001,
+        "hard": [],
+        "errors": [],
+        "success": true,
+        "task": "short",
+        "trajectory": "8906bae1b0ff34fe7efceaa1a509ab2d422bfbdc2a5dd2c202569cce8edac5fa",
+        "actuator_ms": 15,
+        "imu_ms": 20,
+        "mass_g": 799.0817
+      },
+      "archive": {
+        "trajectory": "5417f7ec434543a547a591429e1a0251f7bcaa346f7c543c0d60bb30c4d30214",
+        "ticks": 350,
+        "success": true,
+        "final_x": 0.47040309111144213,
+        "final_y": 0.010194682614560842,
+        "hard": [],
+        "errors": []
+      }
+    },
+    "r002048": {
+      "native": {
+        "ticks": 350,
+        "tilt": 6.138909347159737,
+        "slip": 0.008177803546383271,
+        "excess": 0.0,
+        "over_ticks": 0,
+        "peak_displacement": 0.34075584460379554,
+        "final_x": 0.3384669989447215,
+        "final_y": -0.00132428741855785,
+        "final_yaw": -2.9860233715828928,
+        "dx": 0.3337077242463965,
+        "dy": -0.012821940536060773,
+        "yaw": 2.6576684704248468,
+        "alternations": 12,
+        "stop": 0.014896266239626952,
+        "onset": 0.86,
+        "hard": [],
+        "errors": [],
+        "success": true,
+        "task": "short",
+        "trajectory": "1d38d2cd0609d5d14fb74dd99531b55f2cd4396c8b3c8d89e09a7ee673f69e95",
+        "actuator_ms": 25,
+        "imu_ms": 20,
+        "mass_g": 789.9206
+      },
+      "archive": {
+        "trajectory": "2bd453ea8c09575c22b1ac646717dc8e28a0bfba056ff639d4957e3d0d1cd602",
+        "ticks": 350,
+        "success": true,
+        "final_x": 0.33846655570073775,
+        "final_y": -0.001324109230403752,
+        "hard": [],
+        "errors": []
+      }
+    },
+    "r005120": {
+      "native": {
+        "ticks": 3291,
+        "tilt": 6.802592839824138,
+        "slip": 0.012126238888549024,
+        "excess": 0.0,
+        "over_ticks": 0,
+        "peak_displacement": 10.016481439863183,
+        "final_x": 10.013437397807245,
+        "final_y": -0.15758149927646628,
+        "final_yaw": 1.3119974619133978,
+        "alternations": 218,
+        "stop": 0.015984113575053558,
+        "travel_s": 62.82,
+        "peak_lateral": 0.18607070181436905,
+        "yaw95": 5.85238698114978,
+        "changes": 220,
+        "hard": [],
+        "errors": [],
+        "success": true,
+        "task": "long",
+        "trajectory": "6d798d585277ebedcbdda4e4b68eaf6f6f9238d6f90ea98e9f8667513524130d",
+        "actuator_ms": 25,
+        "imu_ms": 20,
+        "mass_g": 859.8284,
+        "advanced30": true,
+        "original_errors": []
+      },
+      "archive": {
+        "trajectory": "b5df4f3d8c889e97f80bcbebb1a284bf4da720a07401355ce70ad0f2ac271ed9",
+        "ticks": 3286,
+        "success": true,
+        "final_x": 10.016385638777972,
+        "final_y": -0.3289452176555527,
+        "hard": [],
+        "errors": []
+      }
+    }
+  }
+}

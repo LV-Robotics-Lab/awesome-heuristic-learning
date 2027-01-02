@@ -2,8 +2,8 @@ import {entered,invoke,nested} from '../../calls.js';
 import {solver,world} from '../../vendor/mj315/index.js?v=contacts';
 import {camera,penAxis,sceneBytes} from '../index.js?v=drag1';
 import {plant} from '../inputs.js?v=dex';
-import {interpreter,starts} from './source.js';
-import {plan} from './options.js';
+import {interpreter,starts} from './source.js?v=paired';
+import {plan} from './options.js?v=paired';
 import {describe} from './guide.js';
 
 const numbers=row=>row.map(x=>x.toFixed(3)).join(' ');
@@ -157,7 +157,7 @@ export async function load({zh,signal=new AbortController().signal,options,accel
   const cfg=plan(options.grip);
   if(!cfg)throw Error('Unknown pen comparison');
   const [physics,bytes,release,program]=await Promise.all([solver(signal,accelerate),sceneBytes(signal,cfg.wide),
-    starts(signal),interpreter(signal).then(py=>py.open(cfg))]);
+    starts(signal,cfg.wait),interpreter(signal).then(py=>py.open(cfg))]);
   signal.throwIfAborted();
   return simulation(world(physics,bytes),cfg,program,release,(en,cn)=>zh?cn:en);
 }

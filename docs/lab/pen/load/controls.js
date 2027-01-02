@@ -15,6 +15,7 @@ export function gripMenu(variant,t,svg){
   return '<label class="pen-grip"><select aria-label="'+t('Pen diameter, grip and mass','笔直径、抓握策略与重量')+'">'+
     '<optgroup label="'+t('Diameter and grip','粗细与抓握')+'">'+
     option('standard',t('16 mm · Original grip','16 mm · 原始抓握'))+
+    option('eason',t('Plan each turn','逐轮规划'))+
     option('smooth',t('Smooth catch','平滑接笔'))+
     option('swivel',t('Horizontal spin','水平转笔'))+
     option('whole',t('16 mm · Whole turns','16 mm · 整圈检查'))+
@@ -78,7 +79,7 @@ export function destination(variant,mode,seed){
     if(seed)u.searchParams.set('seed',seed);
   }else{
     if(variant!=='standard')u.searchParams.set('grip',variant);
-    if(/^(smooth|swivel|fingers|reach|rulf|rehearse|whole|seven|noesis|catch995|settle|look)/.test(variant)&&seed)u.searchParams.set('seed',seed);
+    if(/^(eason|smooth|swivel|fingers|reach|rulf|rehearse|whole|seven|noesis|catch995|settle|look)/.test(variant)&&seed)u.searchParams.set('seed',seed);
     u.hash='pen';
   }
   return u;

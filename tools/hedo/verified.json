@@ -1,0 +1,111 @@
+{
+  "sha": "cb88cce524efeb30e4745c81e8b0b16449cbf0de",
+  "hang": {
+    "numpy": "2.4.6",
+    "checkpoints": [
+      {
+        "report": "0.10 s   lowest point -0.051 m   residual left 1.2e-02",
+        "xyz_f32": "cd92fc015d0309cf147c8596423816b2e0b35da68d2239b1eb22e3c71f9672db",
+        "lowest": -0.050685665441054704
+      },
+      {
+        "report": "0.20 s   lowest point -0.199 m   residual left 8.2e-03",
+        "xyz_f32": "3e78c13fed6a6e264e297282f134aa31a694af529b2fd304a5c88372e5f1ba7f",
+        "lowest": -0.19949329711083835
+      },
+      {
+        "report": "0.30 s   lowest point -0.412 m   residual left 2.7e-02",
+        "xyz_f32": "ef47cbcb19a2624f5ee9a32fb8640e007fbd878c54087ceac0a93ccf7ce30386",
+        "lowest": -0.41152665694975415
+      },
+      {
+        "report": "0.40 s   lowest point -0.301 m   residual left 1.9e-02",
+        "xyz_f32": "9b07993aa8eb14d77376cb5aaa3e25e6fda45d2cd4ea12b47458e489fff8185f",
+        "lowest": -0.3013550504711414
+      },
+      {
+        "report": "0.50 s   lowest point -0.179 m   residual left 8.3e-03",
+        "xyz_f32": "7f2e6a2b296de3a57ddea97b0d874aee55a97d0e3b03c3b5a9dc8a5dbba30dd9",
+        "lowest": -0.1790494520759122
+      }
+    ],
+    "ops": 9455,
+    "updates": 1500
+  },
+  "sphere": {
+    "checkpoints": [
+      {
+        "step": 30,
+        "iterations": 2,
+        "contacts": 0,
+        "residual": 0.5570752130916957,
+        "lowest": 0.22369319004213734,
+        "xyz_f32": "6d83c4b927028245bf62c115908455d119e14ae20af29594215d304d9995f40c"
+      },
+      {
+        "step": 60,
+        "iterations": 15,
+        "contacts": 116,
+        "residual": 0.009200680780545083,
+        "lowest": 0.09801402636435325,
+        "xyz_f32": "f123d152d4e484ee6536a7a35ff1c606201309292a6c5026f386c27138445613"
+      },
+      {
+        "step": 90,
+        "iterations": 16,
+        "contacts": 450,
+        "residual": 0.00827299953782431,
+        "lowest": 0.0017447392869084644,
+        "xyz_f32": "ebdf9e49f73217a8b79a77719ac3342c2c8cd64face2c29a35f1b89b538b6462"
+      },
+      {
+        "step": 120,
+        "iterations": 14,
+        "contacts": 243,
+        "residual": 0.008954484228496984,
+        "lowest": 0.002835431668599897,
+        "xyz_f32": "77c0e68c7357e99b68934803c7d417a7867279b1e537bcad96f74cf52a4fca55"
+      },
+      {
+        "step": 150,
+        "iterations": 14,
+        "contacts": 218,
+        "residual": 0.009738648831025086,
+        "lowest": 0.0026375321904864024,
+        "xyz_f32": "07fa09d88d4501203e93f1b14f79286b7c08968251042f12ab1eb95a0ce48f26"
+      }
+    ],
+    "ops": 4438,
+    "updates": 1769
+  },
+  "native": {
+    "numpy": "2.3.5",
+    "checkpoints": [
+      {
+        "report": "0.10 s   lowest point -0.051 m   residual left 7.9e-03",
+        "xyz_f32": "260fe1cab543a3bdb143c4b954fc7c50966135adb06f3d78f28422445d845ace",
+        "lowest": -0.05068560957237201
+      },
+      {
+        "report": "0.20 s   lowest point -0.200 m   residual left 8.4e-03",
+        "xyz_f32": "b391dd4b9174706b0bd476f59833691b35e98bbb462ec64ee3b53b66c0b7e995",
+        "lowest": -0.20042300628079526
+      },
+      {
+        "report": "0.30 s   lowest point -0.412 m   residual left 1.4e-02",
+        "xyz_f32": "60c1f6afc27fc1bda9e6970267d4298831f185668f3b0f6b88f7abbecfde1a0c",
+        "lowest": -0.4115514886984992
+      },
+      {
+        "report": "0.40 s   lowest point -0.301 m   residual left 1.6e-02",
+        "xyz_f32": "75f73774af133a61dedf9691e41bccc8e7dab620c8060bef116147ca77486787",
+        "lowest": -0.30128663639931935
+      },
+      {
+        "report": "0.50 s   lowest point -0.177 m   residual left 6.2e-03",
+        "xyz_f32": "62a6bb28fa06943b088910d8cc1ac8dbe714b9c179def112be7229a6637acefc",
+        "lowest": -0.17721166342313693
+      }
+    ]
+  }
+}

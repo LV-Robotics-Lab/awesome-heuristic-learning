@@ -1,0 +1,22 @@
+.stage-head:has(.eason-start) .eason-start select{width:17ch}
+.eason-pool:not([hidden]){
+  position:absolute;left:50%;transform:translateX(-50%);bottom:66px;min-width:146px;pointer-events:none;
+  font:12px/1.25 var(--mono);color:#daefe2;background:#171a18ee;
+  padding:7px 10px;border-radius:7px;text-align:center;white-space:nowrap
+}
+.eason-pool div{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;margin-top:6px}
+.eason-pool i{height:8px;background:#454c47;border-radius:1px}
+.eason-pool .tried{background:#85b7a0}
+.eason-pool .best{background:#ff793e}
+.eason-joint{display:grid;gap:6px;font:12px/1.6 var(--mono);background:#181a19;color:#addbc8;padding:10px;border-radius:6px}
+.eason-joint div{white-space:pre-wrap}
+.eason-joint label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.eason-joint select{font:inherit;color:#eee;background:#272d2b;border:1px solid #555e58;border-radius:5px;padding:4px}
+@container stage (max-width:540px){
+  .stage-head:has(.eason-start) strong,.eason-start span{display:none}
+  .stage:has(.eason-start) .stage-head{justify-content:space-between;gap:4px;padding-inline:8px}
+  .stage:has(.eason-start) .measure{gap:8px;padding-inline:8px;justify-content:space-between}
+  .stage:has(.eason-start) .pen-grip select{max-width:132px}
+  .stage-head:has(.eason-start) .eason-start select{width:17ch}
+  .eason-pool:not([hidden]){min-width:110px;font-size:11px;padding:7px}
+}

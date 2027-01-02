@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>HeDO solver checks</title>
+<h1>HeDO solver checks</h1>
+<pre id="status">Loading the original simulations…</pre>
+<script type="module">
+const box=document.querySelector('#status');
+const w=new Worker('./verify.js',{type:'module'});
+w.onmessage=({data:d})=>{
+  if(d.status){box.textContent+=d.status+'\n';return}
+  box.dataset.state=d.why?'fail':'pass';
+  box.textContent=d.why||JSON.stringify(d.result,null,2);w.terminate();
+};
+w.onerror=e=>{box.dataset.state='fail';box.textContent=e.message;w.terminate()};
+</script>
+</html>

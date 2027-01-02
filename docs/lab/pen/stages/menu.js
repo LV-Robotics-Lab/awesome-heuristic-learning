@@ -1,4 +1,4 @@
-import {plan,batches,startIndex,readings} from './options.js';
+import {plan,batches,startIndex,readings} from './options.js?v=paired';
 
 const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const write=(el,s)=>{if(el.textContent!==s)el.textContent=s};
@@ -19,8 +19,8 @@ export function stageControls(search,t,svg){
   const group=(name,rows)=>'<optgroup label="'+name+'">'+rows+'</optgroup>';
   const option=i=>'<option'+(i===seed?' selected':'')+'>'+i+'</option>';
   const examples=look?[1845240,1845257,1845627,845239,845241]:spread?[2010001,2010023,2010044]:wide?[845241,845230,845346,2000005,2000160]:
-    wait?[845241,845239,845230,845231]:[845239,845241,2000012,2000160];
-  const labels={public:t('Public','公开开局'),new:t('Josephi · New','Josephi · 新开局'),
+    wait?[845241,845239,845230,845231,88000000]:[845239,845241,2000012,2000160];
+  const labels={paired:t('Same 1,024 drops · 16 mm','配对 1,024 次 · 16 毫米'),public:t('Public','公开开局'),new:t('Josephi · New','Josephi · 新开局'),
     validation:t('Gallery validation','本站独立开局'),wider:t('1.5× spread','1.5 倍散布')};
   const variants=[['-base','365 B','Jiayi Weng · 365b.py']];
   if(wide)variants.push(['-thick',t('Thick','粗笔版'),'Jiayi Weng · 365b-thick.py']);

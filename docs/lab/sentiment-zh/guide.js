@@ -1,0 +1,30 @@
+export function guide(t){
+  return [
+    [107,t('Read word weights','读取权重'),t('The program uses 9,997 character sequences. Training reviews supplied the counts from which their weights were estimated. Open Weights to inspect every entry.','程序使用 9,997 个字串。作者从训练评论中统计出现次数，据此估计每项权重。点开权重可查看所有条目。')],
+    [69,t('Cache the table','缓存查找表'),t('The first call parses one tab-separated table into a Map. Later calls reuse it and skip this assignment.','首次运行把制表符分隔的词表解析成 Map，之后复用并跳过这行。')],
+    [79,t('Clean the review','清理评论'),t('A small character map converts selected traditional characters to simplified ones. The return expression removes reply prefixes and trims the text.','小型字表把部分繁体字转成简体。返回时去掉回复标记及首尾空白。')],
+    [108,t('Read cleaned text','取出清理后的文本'),t('All matches use this exact string. The English gloss stays outside the classifier.','后续匹配使用此字符串。英文释义不进入分类器。')],
+    [109,t('Split the clauses','切分分句'),t('Punctuation separates clauses. Empty strings disappear. Later punctuation checks still use the full review.','按标点分句并略去空串。后续标点规则仍然读取完整评论。')],
+    [111,t('Set the starting score','设定初始分数'),t('Every review starts with a bias of −1.50. Evidence must raise the total to zero for a positive binary decision.','每条评论的初始分数都是 −1.50。二分类需要把总分提高到零才能判正面。')],
+    [117,t('Open a clause','开始新分句'),t('Start this clause at full strength. Its opening words can change the multiplier for every match in the clause.','新分句先设为一倍。句首词可以改变整句的权重倍率。')],
+    [124,t('Emphasize a contrast','加重转折'),t('A contrast such as 但是 multiplies the clause by 1.35 and turns on the after-contrast flag.','遇到“但是”等转折，分句乘 1.35，并记录已发生转折。')],
+    [127,t('Keep some emphasis','延续转折'),t('Later clauses still get a smaller boost of 1.10 while the flag is set.','保持转折标志时，后续分句乘 1.10。')],
+    [132,t('Downweight a concession','减轻让步'),t('A concession such as 虽然 sets the multiplier to 0.75 and clears the flag.','遇到“虽然”等让步词，倍率改为 0.75，并清除转折标志。')],
+    [138,t('Emphasize a summary','加重总结'),t('A summary phrase sets the multiplier to 1.45, overriding earlier adjustments.','总结词将倍率改为 1.45，替换此前设置。')],
+    [150,t('Find a phrase','匹配字串'),t('Check runs of four, three, two and one character in that order. A match is a candidate. Its weight has yet to change the score.','依次查找四字、三字、两字和单字。当前只记录候选匹配，总分暂时不变。')],
+    [166,t('Check overlap','检查重叠'),t('A fully covered phrase keeps 70% of its weight. A single character already covered by a phrase is skipped. Repeated phrases only count once.','已被覆盖的词组保留七成权重。已覆盖的单字直接跳过。相同字串只计一次。')],
+    [174,t('Scale the weight','缩放权重'),t('Multiply the table weight by the overlap factor and the clause multiplier. The result can still change sign.','将原始权重乘以重叠系数和分句倍率。之后仍可能翻转符号。')],
+    [183,t('Flip a positive phrase','翻转正面词'),t('For a short positive match, a nearby negation can reverse its sign and keep 85% of the scaled value. There are explicit exceptions.','短正面词前出现某些否定词时，按已缩放权重的 85% 取反。程序另有例外表。')],
+    [188,t('Add the phrase','累加字串'),t('Only now does the running total change. Select a contribution to return to this exact addition and inspect its factors.','到这里才把字串分数计入总分。点选下方一项即可回看这次加法和乘数。')],
+    [194,t('Count emphatic punctuation','检查强烈标点'),t('One of the listed question and exclamation patterns subtracts 1.20 once from the review.','命中指定的问号或感叹号组合时，整条评论减 1.20 一次。')],
+    [91,t('Count ellipses','统计省略号'),t('Count nonoverlapping occurrences of each three-dot pattern. A match on the first test short-circuits the second call.','分别统计两种连续三个点的无重叠次数。第一个条件满足时会短路，跳过第二次调用。')],
+    [199,t('Apply the punctuation rule','应用标点规则'),t('Two or more runs of either pattern subtract 0.80.','任一模式出现至少两次，减去 0.80。')],
+    [203,t('Check the sign','判断符号'),t('At zero or above the tentative label is positive. Below zero it is negative. The abstention test follows.','总分非负时初判正面，负分时初判负面。之后还会检查是否需要拒判。')],
+    [97,t('Receive the binary label','取回二分类结果'),t('The caller gets the label, score and list of contributions.','调用方取回标签、分数和全部贡献项。')],
+    [98,t('Require a label','强制二选一'),t('When abstention is off, the binary decision is final even if no term matched.','关闭拒判后直接采用二分类结果，即使没有匹配到任何词。')],
+    [100,t('Check for evidence','检查证据'),t('With no hits the bias alone would decide the result. In this mode the classifier abstains.','没有命中项时只剩初始偏置。允许拒判时不会给出正负面结论。')],
+    [101,t('Test the margin','检查分数余量'),t('With evidence, a score strictly between −1 and +1 is too close to call.','有命中项但分数严格介于 −1 和 +1 之间时，无法可靠判断。')],
+    [102,t('Return the label','返回判断'),t('There is enough evidence and the margin is large enough to keep the binary decision.','有命中项且分数离零足够远，保留二分类判断。')],
+    [103,t('Abstain','拒绝判断'),t('The returned label is −1. This is a decision to abstain. It does not assert that the writer was neutral.','返回 −1 表示证据不足，不能据此认定评论者的态度中立。')]
+  ];
+}

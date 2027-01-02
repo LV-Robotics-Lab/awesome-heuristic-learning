@@ -1,0 +1,48 @@
+Microduck HL — HD1910 locomotion and simulation
+Copyright (c) 2026-2027 DesertsP and Microduck HL contributors
+
+Original material is distributed under MIT + NO CLAUDE License (MITNC-1.0).
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
+The original license template is from The Shop, revision ae1b101db4b537710ae8634c95a265a903932d22.
+https://github.com/the-shop/mitnc/blob/ae1b101db4b537710ae8634c95a265a903932d22/versions/MITNC-1.0/LICENSE
+Only the copyright line has been personalized. This is a source-available
+license with an exclusion, not a standard MIT or Apache-2.0 grant.
+
+The following components retain their respective terms. No additional
+restriction is asserted over separately licensed upstream material.
+
+* The robot under sim/robot is based on the Microduck model by Pollen
+  Robotics, via fanhao375/microduck-replica at f5580d52964ac5ea716a5486422b6d19205a75d1.
+  https://github.com/pollen-robotics/microduck_rl
+  https://github.com/fanhao375/microduck-replica/tree/f5580d52964ac5ea716a5486422b6d19205a75d1/software/training
+  Upstream geometry and meshes are distributed under CC BY-NC-SA 4.0.
+  https://creativecommons.org/licenses/by-nc-sa/4.0/
+  This distribution includes the walking scene, robot XML and referenced
+  geometry, with XML newlines normalized to LF. See sim/robot/UPSTREAM-LICENSE,
+  UPSTREAM-NOTICE.md and TRAINING-LICENSE for the upstream scope and credits.
+  Those documents also describe upstream files outside this distribution.
+  Relative links in UPSTREAM-NOTICE.md now point to that upstream revision.
+* docs/walk.gif and docs/sim/*.gif are new MuJoCo renderings of nominal
+  trials and archived cases r004096, r004852 and r023296, using the robot
+  geometry credited above. The renderings are distributed under CC BY-NC-SA
+  4.0 with the same attribution.
+* The M6 drive equations in lab/world.py and experiment01/engine.c are adapted
+  from Rhoban BAM via the local Microduck simulation, with changes to the
+  actuator dynamics, stepping loop and evaluation. See third_party/BAM-LICENSE.txt
+  (Apache-2.0), https://github.com/Rhoban/bam/tree/62bd8ce and docs/references.md.
+* Numerical settings in sim/physics.json are selected simulation values
+  from the recorded HD1910 contract. The manufacturer's full deployment
+  package, credentials, original neural networks and SDK are not bundled.
+  The project does not grant any rights to third-party policies or hardware.
+* Python, MuJoCo, NumPy, Zig, TinyCC and other dependencies are installed
+  separately under their respective licenses. Optional video output uses
+  Pillow and imageio-ffmpeg with its own FFmpeg distribution. See sim/uv.lock.
+
+* real/runtime69/ contains an adapter patch against Microduck control.69 at
+  https://github.com/fanhao375/microduck/tree/4d60c300c6d271feaafe75aa9b342cae42b4b9fe.
+  The upstream portions retain Apache-2.0 (real/runtime69/UPSTREAM-LICENSE).
+  Local changes integrate the native controller, add validation and interlocks,
+  and omit embedded audio in the private motion build. Device bindings, original
+  calibration and model packages are not distributed here.
+
+This independent research project is not endorsed by the upstream authors.

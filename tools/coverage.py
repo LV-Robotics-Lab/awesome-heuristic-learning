@@ -22,7 +22,7 @@ else:
     from lbg.resize_panel import measure as resize_panel
 
 ROOT = Path(__file__).resolve().parents[1]
-BNN = '0382396f64ee981b27e630972c56dfb798e2fc53'
+BNN = 'ddc91fccf671defefda8c1cdb3f2c64766b1ec75'
 GO = 'fec97ae6f94a085f1cb5a778f6124891bc632cba'
 EVAL = 'e474aa969ba603e232554e2f2ac97b1f5824fb5d'
 LBG = '35bd097e17a71ee3fcb3ec2ec462ae26204d2bbe'
@@ -326,7 +326,7 @@ def build():
         'go/6.2/lineage.csv', 'go/6.3/lineage.csv',
         'beating-neural-nets.en.md', 'beating-neural-nets.md', 'index.html', 'build.py',
         'site/style.css', 'site/template.html', 'site/demos.js', 'site/comments.js', 'site/comments.css', 'REPRODUCE.md', 'REPRODUCE.zh.md',
-        'unitree/.gitattributes', 'unitree/1000b.csv', 'unitree/1000b.py', 'unitree/README.md',
+        'unitree/.gitattributes', 'unitree/355b.py', 'unitree/355b.csv', 'unitree/1000b.csv', 'unitree/1000b.py', 'unitree/README.md',
         'imagenet/evaluate.py', 'imagenet/6.3/model/model.py', 'imagenet/test_evaluate.py',
         'prompts/imagenet/6.3/mac.md', 'env/mujoco_eval.py', 'env/test_mujoco_eval.py'
     }, changed
@@ -336,8 +336,23 @@ def build():
         raw = subprocess.check_output(['git', '-C', args.bnn, 'show', BNN + ':unitree/' + name])
         assert hashlib.sha256(raw).hexdigest() == reach[name], name
     assert 'oid sha256:' + reach['scene.npz'] in git(args.bnn, 'show', BNN + ':unitree/scene.npz')
+    # The hold controller predates its upstream merge. Check the executable,
+    # drop identities and every count in the paired report before publishing.
+    hold = ROOT / 'docs/lab/pen/stages/hold.bin'
+    assert hold.read_bytes() == subprocess.check_output(
+        ['git', '-C', args.bnn, 'show', BNN + ':unitree/355b.py'])
+    drops = list(csv.DictReader(io.StringIO(bnn.read('unitree/355b.csv'))))
+    assert len(drops) == len({(d['pen_mm'], d['seed']) for d in drops}) == 6656
+    groups = defaultdict(list)
+    for d in drops:
+        groups[d['pen_mm'], 88000000 <= int(d['seed']) < 88001024].append(d)
+    assert {k: (len(g), *(sum(int(d[p+'_pass']) for d in g) for p in ('355b','365b','1000b')))
+            for k,g in groups.items()} == {
+        ('16', True): (1024, 982, 899, 963), ('16', False): (4096, 3890, 3585, 3881),
+        ('14.4', False): (512, 455, 381, 381), ('17.6', False): (512, 486, 434, 489),
+        ('19.2', False): (512, 433, 294, 424)}
     assert '{body}' in lbg.read('site/template.html')
-    all_files={'bnn':names(bnn,1771),'lbg':names(lbg,128)}
+    all_files={'bnn':names(bnn,1773),'lbg':names(lbg,128)}
     for path in [p for p in all_files['lbg'] if p.endswith('.mp4')]:
         assert any(path.rsplit('/',1)[1] in m.get('file','') for m in
                    json.loads((ROOT/'data/media.json').read_text()).values()) or path.endswith('/montezuma_400_render_seed10001.mp4')

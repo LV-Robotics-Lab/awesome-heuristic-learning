@@ -1,0 +1,37 @@
+.rv-bench.pulse-filter{--stage:clamp(399px,32vw,500px)}
+.pulse-filter .stage-head{gap:6px}
+.pulse-filter .stage-head select{font-size:12px;max-width:35%;padding:6px 4px}
+.pulse-filter .pf-record{margin-left:auto;font:12px/1.25 var(--mono)}
+.pf-face{height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;padding:14px var(--rv-inset) 10px}
+.pf-numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;color:var(--rv-muted)}
+.pf-numbers div{display:grid;min-width:0}
+.pf-numbers small{font-size:12px;line-height:1.35;align-self:end}
+.pf-numbers output{font:500 clamp(17px,1.45vw,23px)/1.45 var(--mono);color:#f2f5ec;letter-spacing:-.035em}
+.pf-numbers :is(div:first-child,div:last-child) output{color:#9be2ba}
+.pf-meter{position:relative;min-height:0;min-width:0}
+.pf-meter canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.pf-legend,.pf-nav{display:flex;align-items:center;font-size:12px;gap:14px;color:#c5cfc9}
+.pf-legend span:before{content:"";margin-right:5px;display:inline-block;width:7px;height:7px;background:var(--light);border-radius:6px}
+.pf-legend .gold{--light:#ebc66e}
+.pf-legend .gold:before{width:2px;height:10px}
+.pf-legend .hot{--light:#ff9467}
+.pf-legend .mint{--light:#94dfb7}
+.pf-legend .ink{--light:#edf4ef}
+.pf-legend output{margin-left:auto;font:var(--rv-mono)}
+.pf-nav{justify-content:space-between;gap:3px}
+.pf-nav label{cursor:pointer;display:flex;align-items:center;gap:6px}
+.pf-nav input{margin:0;accent-color:#a5ddb8}
+.pf-nav button{color:#d2f4e1;background:#254034;border:1px solid #3e6752;border-radius:6px;font-weight:550;padding:6px 9px}
+.pf-nav button:disabled{opacity:.5}
+@media (max-width:990px) and (min-width:801px),(max-width:475px){
+ .rv-bench.pulse-filter .stage-head{gap:4px;padding-inline:8px;display:grid;grid-template-columns:1.36fr .95fr 1fr 1.19fr}
+ .pulse-filter .stage-head select{width:100%;max-width:100%;font-size:11px;padding-inline:1px}
+ .pf-face{gap:8px;padding:10px}
+ .pf-legend,.pf-nav,.pf-numbers small{font-size:10.5px}
+ .pf-legend{gap:8px}
+ .pf-numbers output{font-size:15px}
+}
+.pulse-filter .rv-statement small{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
+.pulse-filter .rv-statement output{color:#ace1c1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:11px/1.35 var(--mono);max-width:55%}
+.pulse-filter .on .rv-statement output{color:#ffe0bd}
+@media(max-width:360px){.pulse-filter .pf-record{font-size:10px}}

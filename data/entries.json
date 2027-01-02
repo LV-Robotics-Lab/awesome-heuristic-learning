@@ -121,7 +121,10 @@
       "Report": "https://github.com/geraldpeng6/robot-homework/blob/21f4af9597efe9c5c91ef3aadb678a3f53ba3d5c/README.md",
       "X": "https://x.com/geraldpppppp/status/2138534666034635228",
       "Earlier post": "https://x.com/geraldpppppp/status/2138531147030397229",
-      "Live demo": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=settle&seed=845241#pen"
+      "Live demo": "https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=settle&seed=845241#pen",
+      "Merged policy": "https://github.com/Trinkle23897/beating-neural-nets/blob/ddc91fccf671defefda8c1cdb3f2c64766b1ec75/unitree/355b.py",
+      "Merged results": "https://github.com/Trinkle23897/beating-neural-nets/pull/30",
+      "Merge · X": "https://x.com/geraldpppppp/status/2139283606162063506"
     },
     "detail": [
       "The author tuned Weng’s eight poses and reported 3,890 successes on 4,096 new drops against 3,585 for the original. The revised hand spins more slowly, about 26 effective turns per minute compared with 31.",
@@ -3400,7 +3403,9 @@
       "Simulation follow-up": "https://github.com/DesertsP/microduck_hl/blob/78c1af882118195288264eeee69f6cca209f3969/terrain/README.md#L5-L13",
       "Paired trials": "https://github.com/DesertsP/microduck_hl/blob/78c1af882118195288264eeee69f6cca209f3969/terrain/README.md#L21-L41",
       "Reverse starts": "https://github.com/DesertsP/microduck_hl/blob/78c1af882118195288264eeee69f6cca209f3969/reverse/README.md#L26-L35",
-      "Walk test registry": "https://github.com/DesertsP/microduck_hl/blob/78c1af882118195288264eeee69f6cca209f3969/terrain/EXPERIMENT_REGISTRY.csv"
+      "Walk test registry": "https://github.com/DesertsP/microduck_hl/blob/78c1af882118195288264eeee69f6cca209f3969/terrain/EXPERIMENT_REGISTRY.csv",
+      "Hardware · X": "https://x.com/Deserts2652/status/2139293600651583775",
+      "Randomization · X": "https://x.com/Deserts2652/status/2139294613777289399"
     },
     "scope": {
       "kind": "named",
@@ -12029,7 +12034,8 @@
       "Limits": "https://x.com/WenxinChen06/status/2138929065012744678",
       "Benchmark": "https://univtac.github.io/",
       "Table": "https://github.com/legallchaperone/legallchaperone.github.io/blob/fb2c113407703cf1ecdf2cc43b4f1c8d4ac4d05f/blog/heuristic-learning/index.html#L228-L279",
-      "Budgets": "https://github.com/legallchaperone/legallchaperone.github.io/blob/fb2c113407703cf1ecdf2cc43b4f1c8d4ac4d05f/blog/heuristic-learning/index.html#L106-L158"
+      "Budgets": "https://github.com/legallchaperone/legallchaperone.github.io/blob/fb2c113407703cf1ecdf2cc43b4f1c8d4ac4d05f/blog/heuristic-learning/index.html#L106-L158",
+      "Reply to Weng": "https://x.com/WenxinChen06/status/2139286201697718622"
     },
     "scope": {
       "kind": "named",
@@ -12101,7 +12107,8 @@
       "Original run": "https://github.com/missionhub-oss/zllm/blob/10f2d01cf25f9429ed73275a2faa89aacc8b5723/demos/gait/README.md#L19-L38",
       "Scoring": "https://github.com/missionhub-oss/zllm/blob/10f2d01cf25f9429ed73275a2faa89aacc8b5723/demos/gait/evaluate.py#L440-L469",
       "Fresh draws": "https://github.com/missionhub-oss/zllm/blob/10f2d01cf25f9429ed73275a2faa89aacc8b5723/demos/gait/generalize.py#L18-L58",
-      "Development courses": "https://github.com/missionhub-oss/zllm/blob/10f2d01cf25f9429ed73275a2faa89aacc8b5723/demos/gait/iterations/field10.json"
+      "Development courses": "https://github.com/missionhub-oss/zllm/blob/10f2d01cf25f9429ed73275a2faa89aacc8b5723/demos/gait/iterations/field10.json",
+      "Vision · X": "https://x.com/zevorn86488/status/2139160727198040559"
     },
     "scope": {
       "kind": "named",
@@ -14098,7 +14105,9 @@
       "Hybrid": "https://github.com/louis-ASI/heuristic-learning-lab/blob/6a2cdfea2662ca3a3fc6627dfacd93a38f3b1d04/policies/hl_v2_hybrid.py",
       "Evaluator": "https://github.com/louis-ASI/heuristic-learning-lab/blob/6a2cdfea2662ca3a3fc6627dfacd93a38f3b1d04/bench/pen_spin_env.py",
       "X": "https://x.com/leotechstack/status/2139257967178645981",
-      "Search · X": "https://x.com/leotechstack/status/2139258430045253765"
+      "Search · X": "https://x.com/leotechstack/status/2139258430045253765",
+      "First 16 · X": "https://x.com/leotechstack/status/2139293154905936092",
+      "Holdout · X": "https://x.com/leotechstack/status/2139293298695221321"
     },
     "scope": {
       "kind": "named",
@@ -14164,6 +14173,139 @@
       "why": [
         "The author describes iterative revisions to structured text programs using simulated feedback and separate evaluation conditions.",
         "作者说明了以仿真反馈迭代修改结构化文本程序，并用另一组工况评估的方法。"
+      ]
+    }
+  },
+  {
+    "id": "lsy-safe4",
+    "name": [
+      "Crazyflie · Replanning between gates",
+      "Crazyflie · 飞行中重规划"
+    ],
+    "category": "control",
+    "author": "travisergodic",
+    "year": 2027,
+    "summary": [
+      "The drone sees the true gate positions only within 70 cm. When a gate or pole moves, the controller replans the next three waypoints.",
+      "无人机要靠近到 70 厘米内才能测得赛门真实位置。一旦发现门或障碍柱偏离预期，控制器就重算接下来的三个航点。"
+    ],
+    "detail": [
+      "On the same 400 unseen level 2 courses in simulation, the author reports 298 finishes without replanning, 355 with the faster revision and 378 with the safer one. The last two averaged 4.26 and 4.53 seconds on completed runs.",
+      "作者报告，在同一批未参与调参的 400 次二级赛道仿真中，不重规划的版本完赛 298 次，快速版 355 次，稳健版 378 次。后两版成功完赛的平均用时分别为 4.26 秒和 4.53 秒。"
+    ],
+    "links": {
+      "Code": "https://github.com/travisergodic/isy-drone-heuristic-learning/tree/470fc24df6704c706eb5068b52ca87e7232d36d1",
+      "Policy": "https://github.com/travisergodic/isy-drone-heuristic-learning/blob/470fc24df6704c706eb5068b52ca87e7232d36d1/hl_race/policy.py",
+      "Method": "https://github.com/travisergodic/isy-drone-heuristic-learning/blob/470fc24df6704c706eb5068b52ca87e7232d36d1/docs/iteration_notes.md",
+      "Replanning": "https://github.com/travisergodic/isy-drone-heuristic-learning/blob/470fc24df6704c706eb5068b52ca87e7232d36d1/hl_race/refine.py",
+      "Results": "https://github.com/travisergodic/isy-drone-heuristic-learning/blob/470fc24df6704c706eb5068b52ca87e7232d36d1/results/summary.csv"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/travisergodic/isy-drone-heuristic-learning/blob/470fc24df6704c706eb5068b52ca87e7232d36d1/docs/iteration_notes.md",
+      "why": [
+        "The development notes connect collisions to specific changes in the flight planner. CMA-ES tunes waypoints and tracking gains in simulation.",
+        "迭代记录逐次说明了撞门原因和对应的规划调整。航点与跟踪增益通过 CMA-ES 在仿真中调节。"
+      ]
+    }
+  },
+  {
+    "id": "pywake-steering",
+    "name": [
+      "PyWake · Steering turbine wakes",
+      "PyWake · 风机尾流转向"
+    ],
+    "category": "control",
+    "author": "travisergodic",
+    "year": 2027,
+    "summary": [
+      "Turning an upstream turbine a little out of the wind can move its wake away from another turbine. The program chooses yaw angles to increase total wind farm output.",
+      "让上游风机稍微偏离来风方向，可以让尾流绕开下游风机。程序为各台风机选择偏航角，目标是提高整个风场的发电量。"
+    ],
+    "detail": [
+      "With simulated 10 MW turbines in two real layouts, the author reports annual energy gains of 4.01% at Lillgrund and 0.99% at Horns Rev 1 over pointing each turbine directly into the measured wind.",
+      "作者在两个真实布局中仿真 10 兆瓦风机。与每台风机各自迎风相比，Lillgrund 的模拟年发电量提高了 4.01%，Horns Rev 1 提高了 0.99%。"
+    ],
+    "links": {
+      "Code": "https://github.com/travisergodic/pywake-heuristic-learning/tree/fa663ec448ffd92fb69ff818fd91538db9f8e32e",
+      "Policy": "https://github.com/travisergodic/pywake-heuristic-learning/blob/fa663ec448ffd92fb69ff818fd91538db9f8e32e/wake_hl/policies/v20_restart.py",
+      "Method": "https://github.com/travisergodic/pywake-heuristic-learning/blob/fa663ec448ffd92fb69ff818fd91538db9f8e32e/docs/iteration_notes.md",
+      "Freeze": "https://github.com/travisergodic/pywake-heuristic-learning/blob/fa663ec448ffd92fb69ff818fd91538db9f8e32e/docs/freeze.md",
+      "Results": "https://github.com/travisergodic/pywake-heuristic-learning/blob/fa663ec448ffd92fb69ff818fd91538db9f8e32e/results/summary.csv"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/travisergodic/pywake-heuristic-learning/blob/fa663ec448ffd92fb69ff818fd91538db9f8e32e/docs/iteration_notes.md",
+      "why": [
+        "A coding agent revised the yaw program after testing wake losses and sensor noise. The final rule accounts for the wind speed below which a turbine stops generating.",
+        "编程智能体根据尾流损失和传感器噪声测试修改偏航程序，最终规则还考虑了低风速下的停发阈值。"
+      ]
+    }
+  },
+  {
+    "id": "esd-listener",
+    "name": [
+      "ESD · Recognizing emotion in speech",
+      "ESD · 语音情绪识别"
+    ],
+    "category": "recognition",
+    "author": "travisergodic",
+    "year": 2027,
+    "summary": [
+      "The classifier uses other recordings from a new speaker to adjust how it interprets pitch and other acoustic cues for five emotions.",
+      "分类器先听一位新说话者的其他录音，调整对音高等声学线索的判断，再识别五种情绪。"
+    ],
+    "detail": [
+      "Across 20 English and Mandarin speakers, the author reports 73.5% mean accuracy with five unlabeled reference clips per person and 78.2% with twenty. Version 10 also uses recordings from 126 actors outside ESD during fitting.",
+      "作者报告，在中英文共 20 名说话者上，每人提供五段无标签参考录音时平均准确率为 73.5%，提供二十段时为 78.2%。第十版拟合时还用了 ESD 之外的 126 名演员的录音。"
+    ],
+    "links": {
+      "Code": "https://github.com/travisergodic/esd-heuristic-learning/tree/24e20e62558e97698b4180ee6b325376c483ad34",
+      "Policy": "https://github.com/travisergodic/esd-heuristic-learning/blob/24e20e62558e97698b4180ee6b325376c483ad34/hl_esd/listener.py",
+      "Method": "https://github.com/travisergodic/esd-heuristic-learning/blob/24e20e62558e97698b4180ee6b325376c483ad34/notes/iterations.md",
+      "Features": "https://github.com/travisergodic/esd-heuristic-learning/blob/24e20e62558e97698b4180ee6b325376c483ad34/hl_esd/frontend.py",
+      "Results": "https://github.com/travisergodic/esd-heuristic-learning/blob/24e20e62558e97698b4180ee6b325376c483ad34/results/v10/group0.json"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/travisergodic/esd-heuristic-learning/blob/24e20e62558e97698b4180ee6b325376c483ad34/notes/iterations.md",
+      "why": [
+        "An agent inspected errors across speakers and revised the feature and adaptation code. The resulting program fits statistical parameters, including a ridge readout.",
+        "智能体根据跨说话者错误修改特征和个体适配代码，程序还需要拟合岭回归等统计参数。"
+      ]
+    }
+  },
+  {
+    "id": "mnist-shrink160",
+    "name": [
+      "MNIST · 160 products of edge features",
+      "MNIST · 160 组边缘特征乘积"
+    ],
+    "category": "recognition",
+    "author": "Sai Kham Hein",
+    "year": 2027,
+    "summary": [
+      "The classifier measures the direction of ink edges in 24 regions, then multiplies 160 selected pairs of measurements to help distinguish digits.",
+      "分类器在 24 个区域测量笔画边缘方向，再将选出的 160 对特征相乘，帮助区分数字。"
+    ],
+    "detail": [
+      "The author reports 9,912 correct classifications on 10,000 test images for the integer program selected on validation data. Its packed data occupies 5,576 bytes. A separate candidate reached 99.32% on the test set.",
+      "作者在验证集上选定的整数版程序使用 5,576 字节打包数据，据报告在 10,000 张测试图上认对了 9,912 张。另一个候选程序在测试集上达到 99.32%。"
+    ],
+    "links": {
+      "Code": "https://github.com/saikhamhein/experiment-03-mnist-algorithm-engineering/tree/ee0816dff0c12c7ba115923b4242d9f214018e8e",
+      "Method": "https://github.com/saikhamhein/experiment-03-mnist-algorithm-engineering/blob/ee0816dff0c12c7ba115923b4242d9f214018e8e/investigation_2027-01-01_20-56.md",
+      "Report": "https://github.com/saikhamhein/experiment-03-mnist-algorithm-engineering/blob/ee0816dff0c12c7ba115923b4242d9f214018e8e/REPORT.md",
+      "Inference": "https://github.com/saikhamhein/experiment-03-mnist-algorithm-engineering/blob/ee0816dff0c12c7ba115923b4242d9f214018e8e/demo/inference.cpp",
+      "Demo": "https://saikhamhein.github.io/posts/experiment-03-mnist-algorithm-engineering/",
+      "X": "https://x.com/saikhamhein/status/2139001035926733206"
+    },
+    "scope": {
+      "kind": "loop",
+      "source": "https://github.com/saikhamhein/experiment-03-mnist-algorithm-engineering/blob/ee0816dff0c12c7ba115923b4242d9f214018e8e/investigation_2027-01-01_20-56.md",
+      "why": [
+        "The intervention journal records changes to geometry, feature products and fitting in response to validation errors and inference costs.",
+        "开发记录说明了如何根据验证错误和推理开销逐次调整几何处理、特征乘积和拟合方法。"
       ]
     }
   }

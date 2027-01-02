@@ -1,5 +1,5 @@
 import {mountFrame,view} from '../program-view/view.js?v=line2';
-import {download,validate,link,home,size} from './archive.js';
+import {download,validate,link,home,size} from './archive.js?v=plain1';
 import {scene} from './scene.js';
 import {explain,stops} from './guide.js';
 import {starts} from './starts.js';

@@ -1,5 +1,5 @@
 import {loadPyodide} from '../pybot/python/pyodide.mjs';
-import {hashes,file} from './source.js';
+import {hashes,file} from './source.js?v=plain1';
 import {ending} from './game.js';
 
 let run,config,moves=[],queue=[],reset,session,zh;

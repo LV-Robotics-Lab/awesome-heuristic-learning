@@ -259,6 +259,30 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Each walk seed requires all four tests. Across six faults, walking improved from 0/60 to 18/60. Each fault and skill has its own selected program. Published, native and browser verdicts agreed on 720/720 trials. Native and browser scores differed by up to 1.3064 points.',
       '每个种子须通过四项行走测试。合并六种故障，行走从 0/60 提高到 18/60。每个故障和技能分别选用程序。720 次仿真中公开记录、原生复测和浏览器的通过判定全相同。原生与浏览器最大相差 1.3064 分。'),
     'microduck-repair/README.md','microduck-repair/results.csv');
+  if(id==='swiftbox')return row('SwiftBox · NJU-SOARLAB',
+    t('The original 37,534-byte WebAssembly detector and its 35,822-byte model ran on two example images at four settings. The trace preserves all 93 returned boxes and 46 view sizes in these eight runs.',
+      '两张示例图各运行四档，使用作者 35,822 字节的检测模型。八次运行返回的 93 个框和 46 个视图尺寸均与原版一致。'),
+    t('The frames show the calls to the WebAssembly detector and the returned boxes. Scores describe detections on these images. WebP decoding can vary by browser.',
+      '逐行执行展示 WebAssembly 检测器的调用与返回框。分数对应这些图中的各项检测结果，不同浏览器解码 WebP 可能存在差异。'),
+    'swiftbox/README.md','swiftbox/verified.json');
+  if(id==='mnist-shrink160')return row('Shrink 160 · Sai Kham Hein',
+    t('We ran the author’s integer WebAssembly function on all 10,000 MNIST test images. It classified 9,912 correctly. Test image 321 is the first error, counting from zero.',
+      '作者的整数 WebAssembly 程序在 10,000 张 MNIST 测试图中答对 9,912 张。从零开始编号，第 321 号图是第一处错误。'),
+    t('The 5,576 bytes refer to packed classifier data. The program measures ink directions in 24 regions and combines 160 pairs of measurements. The test score covers the original images, before drawing or editing.',
+      '5,576 字节指压缩后的分类器数据。程序在 24 个区域计算笔画方向，再组合 160 对测量值。测试成绩基于未改动的原始图像。'),
+    'mnist-shrink160/README.md','mnist-shrink160/verified.json');
+  if(id==='simon-wbt')return row('SIMON · Runpei Dong · MuJoCo 3.11.0',
+    t('The C estimator and planner follow a synthetic reference for 500 steps in the author’s minimal example. The base, height and hands are scored separately.',
+      '作者的最小示例中，C 状态估计器和规划器跟随一段公式生成的参考运动，共 500 步。分别评估基座、身高方向和双手误差。'),
+    t('Over ten seconds, mean horizontal base, height and hand errors were 0.394, 0.133 and 0.372 cm in Chrome. Native simulation gave 0.432, 0.126 and 0.390 cm.',
+      '十秒内，Chrome 测得基座水平、基座高度和双手平均误差依次为 0.394、0.133 和 0.372 厘米。原生仿真对应为 0.432、0.126 和 0.390 厘米。'),
+    'simon-wbt/README.md','simon-wbt/checks.json');
+  if(id==='microduck-hl')return row('Microduck HL · DesertsP · MuJoCo 4.2.0',
+    t('A 50 Hz C controller drives the robot in a 200 Hz simulation. The developer fitted some feedback gains to demonstrations from an ONNX policy.',
+      'C 控制器以 50 Hz 驱动机器人，物理仿真频率为 200 Hz。开发者用 ONNX 策略的示范拟合了部分反馈增益。'),
+    t('Chrome passed five of the six example starts. On r004852 the archived run fell at tick 241. The browser walked 4,102 ticks but missed the heading and lateral limits. The original Python scorer agreed on all six browser traces.',
+      'Chrome 通过了六个示例中的五个。在 r004852，作者记录第 241 拍摔倒，浏览器走了 4,102 拍，航向和横向偏差超限。六条浏览器轨迹均经原 Python 评分器复核。'),
+    'microduck-hl/README.md','microduck-hl/checks.json');
   if(id==='microduck-zero')return row('Microduck Zero · Nickle Lyu · MuJoCo 3.4.0',
     t('The sprint crossed 2 m at 6.94 s and stopped upright. Across 717 simulations, Chrome and native MuJoCo agreed on every pass and fall. All 347,840 control ticks matched the native trajectory at the author’s float32 precision. At full precision, tilt differed by up to 1.12 × 10⁻¹⁶ rad.',
       '冲刺版在 6.94 秒越过 2 米线并站稳。Chrome 与原生 MuJoCo 的 717 次仿真通过与跌倒判定全部一致。按作者的单精度记录，347,840 个控制周期的轨迹全部相同。双精度下倾角最大差值为 1.12 × 10⁻¹⁶ 弧度以内。'),
@@ -954,6 +978,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('A pass requires contact and at least ten net effective turns in 60 s without a drop or warning. Chrome matched Python on all 768 command sequences and verdicts. Live sensor uses a new noise draw.',
       '通过需在 60 秒内接触过笔、净转至少十圈且没有落地或仿真警告。浏览器与原生 Python 的 768 组指令和判定全部一致。实时测量使用新噪声。'),
     'pen/load/README.md','pen/load/results.csv');
+  if(id==='pen'&&grip==='eason')return row(t('Eason · Plan each turn','Eason · 逐轮规划'),
+    t('Every 540 ms this program tests 18 two-cycle plans, then executes one cycle. It can read the full simulation state and roll it forward in MuJoCo.',
+      '每 540 毫秒试算 18 个持续两轮的计划，再执行选中的第一轮。程序可读取完整仿真状态，用 MuJoCo 向前推演。'),
+    t('The author reports 54/100 on Windows. With browser phase and friction arithmetic, the CPU rerun passed 1/100. We show that single pass, seed 870035. Chrome reached 10.12 turns, native macOS reached 4.82 and the archived run hit the floor at 57.24 s.',
+      '作者在 Windows 报告 54/100。使用浏览器相位与摩擦计算方式的 CPU 复跑仅通过 1/100。默认展示唯一通过的种子 870035。Chrome 转了 10.12 圈，macOS 原生版本转了 4.82 圈，作者记录在 57.24 秒触地。'),
+    'pen/eason/README.md','pen/eason/checks.json');
   if(id==='pen'&&grip?.startsWith('smooth'))return row(t('Dex5-S · Smooth catch','Dex5-S · 平滑接笔'),
     t('Compare three controllers on the same five releases under six conditions. Python and WebAssembly agreed on the outcome, first contact and floor contact in all 90 runs.',
       '三种控制器使用相同的五个开局，在六种条件下比较。90 次运行中，Python 和 WebAssembly 对成败、首次接触和触地时刻的判断一致。'),
@@ -1354,6 +1384,24 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('These clips are selected from Speech Commands v0.01. The author reports 95.96% class-balanced accuracy on a separate v2 test set of 4,890 examples.',
       '这里的录音选自 Speech Commands v0.01。作者报告在另一份包含 4,890 条样本的 v2 测试集上取得 95.96% 的类别平衡准确率。'),
     'kws/README.md','kws/verification.json');
+  if(id==='hedo')return row(t('HeDO · Cloth dynamics','HeDO · 布料动力学'),
+    t('The 24 × 24 sheet hangs from two pins for 150 steps. At five checkpoints every displayed vertex matched the original in the same runtime. The final low point differed by 1.84 mm between browser and native NumPy.',
+      '双角悬挂的 24 × 24 网格推进 150 步。五个检查点的所有显示顶点在同一运行环境下都与原程序一致。浏览器和本机 NumPy 的最终最低点相差 1.84 毫米。'),
+    t('For the 40 × 40 sheet, all 150 frames matched the original WebAssembly driver. At the last step 218 vertices pressed on the sphere. Trace stops show the calls into WebAssembly.',
+      '球体接触的 40 × 40 网格共 150 帧，均与原版 WebAssembly 驱动一致。最后一步有 218 个顶点对球体施力。逐行执行显示调用 WebAssembly 的位置。'),
+    'hedo/README.md','hedo/verified.json');
+  if(id==='sentiment-zh')return row(t('Chinese reviews · 9,997 weights','中文评论 · 9,997 项权重'),
+    t('The browser runs the original JavaScript with trace hooks. Across 10,525 inputs its decisions, weights and individual contributions agreed with Python. This checks implementation parity.',
+      '浏览器运行带记录点的原版 JavaScript。10,525 条输入的判断、权重及逐项贡献均与 Python 一致。这项测试核对实现是否相符。'),
+    t('On 863 reviews after removing test overlaps with training, the author reports 774 correct binary predictions. Switching on abstention can withhold a prediction.',
+      '排除与训练集重复和近似重复的评论后，作者报告在余下 863 条中二分类答对 774 条。开启拒判时可以不返回正负面判断。'),
+    'sentiment-zh/README.md','sentiment-zh/verified.json');
+  if(id==='pulse-filter')return row(t('Pulse detection and denoising · Python','脉冲检测与降噪 · Python'),
+    t('On 60 streams from unseen devices the detector matched 507 of 515 onsets, with 8 false alarms. Mean delay was 41.9 ms. On 60 shifted streams F1 fell from 0.984 to 0.900.',
+      '在未见设备的 60 段信号里，515 次事件中命中 507 次，误报 8 次，平均延迟 41.9 毫秒。另 60 段偏移信号上 F1 从 0.984 下降到 0.900。'),
+    t('On 24 held-out denoising streams the mean absolute error fell from 11.073 to 5.681 with U. The browser and native Python agreed on all 576,000 detector decisions and to within 7 × 10⁻¹³ on 115,920 filtered readings.',
+      '在 24 段降噪留出信号中，U 把平均绝对误差从 11.073 降到了 5.681。网页与原生 Python 的 576,000 次检测一致，115,920 次滤波输出误差均小于 7 × 10⁻¹³。'),
+    'pulse-filter/README.md','pulse-filter/verified.json');
   if(id==='tinytts')return row(t('tinyTTS · Two languages','tinyTTS · 中英文合成'),
     t('The 98,237-byte Python program synthesizes sound at 16 kHz. It reads the text and builds a waveform locally.',
       '98,237 字节的 Python 程序读取文字，在本机生成 16 kHz 波形。'),

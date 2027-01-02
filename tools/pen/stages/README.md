@@ -4,6 +4,8 @@
 
 All three programs see the pen once. At release the evaluator passes six numbers in the hand’s frame. The first three encode the position as `0.25 tanh(4p)`. The last three give the direction of the long axis. Once the program returns its targets, the physics engine continues to move the hand and pen. A slip changes the contacts but cannot change the remaining commands.
 
+The [merged 355-byte program](https://github.com/Trinkle23897/beating-neural-nets/blob/ddc91fccf671defefda8c1cdb3f2c64766b1ec75/unitree/355b.py) matches the 355 bytes executed here. Compare seeds 88000000–88001023 at 16 mm using [355 B](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=settle&seed=88000000#pen), [365 B](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=settle-base&seed=88000000#pen) and [1,000 B](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?grip=reach&seed=88000000#pen). They read the same initial pose and six observations. The [upstream table](https://github.com/Trinkle23897/beating-neural-nets/blob/ddc91fccf671defefda8c1cdb3f2c64766b1ec75/unitree/355b.csv) gives 982, 899 and 963 successes respectively. These 1,024 public drops are separate from the independent hold comparison below.
+
 ## Three ways to start
 
 - [Jiayi Weng, 365 B](https://github.com/Trinkle23897/beating-neural-nets/tree/bbf62bc062c414a93d293769867ca0a9adfae2ae/unitree) uses height and direction to choose the first of 48 ticks. Each of eight poses lasts six ticks. [Sensor comparisons](../factors/) isolate what each reading contributes.

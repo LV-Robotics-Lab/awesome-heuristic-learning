@@ -1,0 +1,106 @@
+{
+  "source": "28bf4b7198ba553fd94bdabe6a3511553e70a251",
+  "mujoco": "3.11.0",
+  "repeat": true,
+  "tests": [
+    {
+      "force": 0,
+      "time": 10.000000000000163,
+      "cm": [
+        0.3939998778019314,
+        0.13334808876687387,
+        0.37207687442890064
+      ],
+      "counts": {
+        "loop > f": 500,
+        "loop > run": 500,
+        "loop > mj_step": 2000,
+        "loop > Sensors.read": 2000,
+        "run > tick": 1510,
+        "run > advance": 13554,
+        "run > footsteps": 497,
+        "tick > linearize": 2012,
+        "advance > tick": 502,
+        "advance > solve": 54216,
+        "linearize > mj_step": 2012,
+        "f > solve": 5988,
+        "f > mj_step": 1996
+      },
+      "maxPoseErrorM": 3.8997097597795113e-8,
+      "targetsSha256": "22d9e8c654e0cd6ec17202de6ac4e30b308431c0ba2abd86bf1a9b898e2624b2",
+      "nativeCm": [
+        0.4324800422861882,
+        0.1264015859963925,
+        0.39012110078240914
+      ],
+      "maxMeanDeltaCm": 0.038480164484256785,
+      "maxFirstDeltaRad": 0.0000022634693596090827
+    },
+    {
+      "force": 80,
+      "time": 10.000000000000163,
+      "cm": [
+        0.2887626714856904,
+        0.18374247505937927,
+        0.302934086657973
+      ],
+      "counts": {
+        "loop > f": 500,
+        "loop > run": 500,
+        "loop > mj_step": 2000,
+        "loop > Sensors.read": 2000,
+        "run > tick": 1531,
+        "run > advance": 13743,
+        "run > footsteps": 497,
+        "tick > linearize": 2040,
+        "advance > tick": 509,
+        "advance > solve": 54972,
+        "linearize > mj_step": 2040,
+        "f > solve": 5988,
+        "f > mj_step": 1996
+      },
+      "maxPoseErrorM": 4.108311164787576e-8,
+      "targetsSha256": "e6fcf4b1c57659b23ada7eb95fbe1331c2b8d2a512912485771af121b1103c01",
+      "nativeCm": [
+        0.2879698970182639,
+        0.18591991206124253,
+        0.31079621592945217
+      ],
+      "maxMeanDeltaCm": 0.007862129271479168,
+      "maxFirstDeltaRad": 0.0000022634693596090827
+    },
+    {
+      "force": -80,
+      "time": 10.000000000000163,
+      "cm": [
+        0.29552464802873957,
+        0.18672733518062878,
+        0.30664180065390456
+      ],
+      "counts": {
+        "loop > f": 500,
+        "loop > run": 500,
+        "loop > mj_step": 2000,
+        "loop > Sensors.read": 2000,
+        "run > tick": 1522,
+        "run > advance": 13662,
+        "run > footsteps": 497,
+        "tick > linearize": 2028,
+        "advance > tick": 506,
+        "advance > solve": 54648,
+        "linearize > mj_step": 2028,
+        "f > solve": 5988,
+        "f > mj_step": 1996
+      },
+      "maxPoseErrorM": 4.764498668144955e-8,
+      "targetsSha256": "eda750f15c18aa0eb532f75e6c03233b3c5b2d8e91c4e4e37eceb48827bad2f5",
+      "nativeCm": [
+        0.28915554575292035,
+        0.1964235256943254,
+        0.3192197098986795
+      ],
+      "maxMeanDeltaCm": 0.01257790924477492,
+      "maxFirstDeltaRad": 0.0000022634693596090827
+    }
+  ]
+}

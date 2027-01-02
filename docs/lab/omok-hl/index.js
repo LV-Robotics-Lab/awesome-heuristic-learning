@@ -20,7 +20,7 @@ export function mount(context){
     '<button class="om-undo" disabled>'+t('Undo','悔棋')+'</button></div></div></div>';
   view(context,{
     id:'omok-hl',top,html,link:tree,style:new URL('./style.css',import.meta.url),
-    worker:new URL('./worker.js',import.meta.url),boot:{zh:t(false,true)},cycles:true,showInitial:true,
+    worker:new URL('./worker.js?v=plain1',import.meta.url),boot:{zh:t(false,true)},cycles:true,showInitial:true,
     loading:t('Loading Python and verifying the round 5 player…','加载 Python，校验第 5 轮棋手…'),
     note:t('sjjeong94 · Freestyle Gomoku. Choose a color to play. Five or more in a row wins. The default limit is 128 simulations per move. The original player requests 10,000.','sjjeong94 · 自由五子棋。选颜色即可对弈，五连或长连获胜。默认每手最多模拟 128 次，原版请求 10,000 次。'),
     traceNote:t('Each stop records the Python call stack at that line. A move runs in a worker, then plays back with its root statistics. Only selected root updates appear.','每个停点记录该行的 Python 调用栈。后台算完一手后，同步回放局面与根节点统计。只采样部分根节点更新。'),

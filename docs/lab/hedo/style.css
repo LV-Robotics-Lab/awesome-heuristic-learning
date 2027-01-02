@@ -1,0 +1,29 @@
+.hedo .rv-main{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.hedo .stage-head button,.hd-home{font:500 13px/1.4 system-ui;border-radius:6px;padding:5px 10px;color:#d2ddd7;background:#2b312e;border:1px solid #48514b;white-space:nowrap}
+.hedo .stage-head button[aria-pressed=true]{background:#324e46;color:#a3e3c8;border-color:#517368}
+.hedo .hd-picker{margin-right:auto}
+.hd-space{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 80%,#f0f3eb 0,#d1ddde 57%,#acbec3 100%);overflow:hidden}
+.hd-space canvas{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}
+.hd-space canvas:active{cursor:grabbing}
+.hd-time,.hd-patch,.hd-space .hd-home{position:absolute;border-radius:6px;padding:5px 8px;background:#132c39db;color:#fff;font:var(--rv-mono)}
+.hd-time,.hd-patch{left:12px;pointer-events:none}
+.hd-time{top:12px;font-size:13px}
+.hd-space .hd-home{right:12px;top:12px;padding:0;width:31px;height:31px;text-align:center;background:#fff;color:#183743;font-size:21px;border-color:#a2b4b9}
+.hd-patch{bottom:10px}
+.hd-patch:before{content:'';display:inline-block;width:7px;height:7px;background:#ffc048;border-radius:50%;margin-right:6px}
+.hd-stats{display:grid;grid-template-columns:1fr 1fr 1.2fr 1.1fr;gap:6px;padding:10px var(--rv-inset);background:#19211f}
+.hd-stats div{display:grid;gap:4px}
+.hd-stats small{font:12px/1.2 system-ui;color:#a8bcb4}
+.hd-stats output{font:13px/1.3 var(--mono);color:#e2f0e9;white-space:nowrap}
+.hedo .rv-statement small{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.hedo .rv-statement small output{font:var(--rv-mono);color:#a5d8c7;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:525px){
+ .hedo .stage-head button,.hedo.rv-bench .hd-picker{font-size:12px;padding-inline:6px}
+ .hd-stats{gap:4px;padding-inline:9px}
+ .hd-stats small,.hd-stats output{font-size:11px}
+ .hd-patch{bottom:6px;font-size:10px}
+}
+@media(max-width:525px){
+ .hedo.rv-bench .stage-head{gap:4px;padding-inline:7px}
+ .hedo .stage-head button,.hedo.rv-bench .hd-picker{font-size:11px;padding-inline:4px}
+}

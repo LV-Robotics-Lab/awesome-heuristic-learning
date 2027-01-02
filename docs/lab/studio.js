@@ -1,4 +1,4 @@
-import {tables} from './tables.js?v=ride3';
+import {tables} from './tables.js?v=sensor2';
 import {dexObjects} from './code2control/paint.js';
 import {sawyerStage} from './hl15mw/stage.js';
 import {adroitStage} from './adroit/studio.js';

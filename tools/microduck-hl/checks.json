@@ -1,0 +1,224 @@
+{
+  "commit": "6e85f2313d3be7b1d92a9786ed7000d03fadfe3c",
+  "chrome": "159.0.8154.113",
+  "results": {
+    "r004096": {
+      "ticks": 3835,
+      "success": true,
+      "hard": [],
+      "errors": [],
+      "slip": 0.011528377274016899,
+      "peak": 0.04873687334367242,
+      "tilt": 7.444209400297207,
+      "brake": 0.03346228424048994,
+      "steps": 253,
+      "yaw95": 5.939910776113271,
+      "advanced30": true,
+      "final_x": 10.024416061015419,
+      "final_y": -0.020775977302242402,
+      "sha256": "2c11ac8d74bd28d1fbed2f3a83898d350476d658b636656cb4d0ead943514c41",
+      "scorerMatches": true,
+      "regionTicks": 3785
+    },
+    "r004852": {
+      "ticks": 4102,
+      "success": false,
+      "hard": [],
+      "errors": [
+        "heading",
+        "lateral"
+      ],
+      "slip": 0.024031882816046058,
+      "peak": 0.5054992563893967,
+      "tilt": 13.455505481691757,
+      "brake": 0.019477017838169314,
+      "steps": 312,
+      "yaw95": 11.258501712034143,
+      "advanced30": false,
+      "final_x": 10.008143687310206,
+      "final_y": 0.4929220131925989,
+      "sha256": "115cd4670854b3d162da7c957d935a883bff37554a7c200b18e565a5de5f324e",
+      "scorerMatches": true,
+      "regionTicks": 4052
+    },
+    "r000000": {
+      "ticks": 350,
+      "success": true,
+      "hard": [],
+      "errors": [],
+      "slip": 0.0070476671603255225,
+      "peak": 0.029185686579514536,
+      "tilt": 6.258749937264359,
+      "brake": 0.02064174453372318,
+      "steps": 13,
+      "yaw95": null,
+      "advanced30": null,
+      "final_x": 0.4718389282858318,
+      "final_y": -0.008262598891776258,
+      "sha256": "0edc8375fdae7d7ff1f4b77ca5ffb7f5a812de6afc1c16e4e85816aa0b34a1aa",
+      "scorerMatches": true,
+      "regionTicks": 300
+    },
+    "r001024": {
+      "ticks": 350,
+      "success": true,
+      "hard": [],
+      "errors": [],
+      "slip": 0.008080594053744755,
+      "peak": 0.02958009139093119,
+      "tilt": 5.951110672596309,
+      "brake": 0.02575938997360036,
+      "steps": 13,
+      "yaw95": null,
+      "advanced30": null,
+      "final_x": 0.4704031314533376,
+      "final_y": 0.01019491823224951,
+      "sha256": "cb306a012be5a5e2b226e61979de1598afb527953fd3586f8164d59e59da2703",
+      "scorerMatches": true,
+      "regionTicks": 300
+    },
+    "r002048": {
+      "ticks": 350,
+      "success": true,
+      "hard": [],
+      "errors": [],
+      "slip": 0.008177803546383575,
+      "peak": 0.03185083710205577,
+      "tilt": 6.138909347159737,
+      "brake": 0.01489655369379696,
+      "steps": 12,
+      "yaw95": null,
+      "advanced30": null,
+      "final_x": 0.3384663851457431,
+      "final_y": -0.001323914775576501,
+      "sha256": "f391b6f58e1ca449df2dd6ffdc5a3998483a0c49a395c56e0054cc217351c62c",
+      "scorerMatches": true,
+      "regionTicks": 300
+    },
+    "r005120": {
+      "ticks": 3296,
+      "success": true,
+      "hard": [],
+      "errors": [],
+      "slip": 0.012839523187952118,
+      "peak": 0.3807240345415676,
+      "tilt": 6.802592839824085,
+      "brake": 0.030722400755285657,
+      "steps": 219,
+      "yaw95": 7.063217456824345,
+      "advanced30": false,
+      "final_x": 10.028334626368247,
+      "final_y": -0.34556077946366015,
+      "sha256": "6b02405dea1977aa759d8038fcbc59ab27ebba5bcaef12f719ee565d49b2b00b",
+      "scorerMatches": true,
+      "regionTicks": 3246
+    },
+    "r000000/push0.9": {
+      "ticks": 350,
+      "success": true,
+      "hard": [],
+      "errors": [],
+      "slip": 0.0070476671603255225,
+      "peak": 0.03976233190050292,
+      "tilt": 6.258749937264359,
+      "brake": 0.026695845134775395,
+      "steps": 13,
+      "yaw95": null,
+      "advanced30": null,
+      "final_x": 0.48659161540466545,
+      "final_y": -0.013456240652256422,
+      "sha256": "21c042108ba158a192942c432bedd0797740856b7144723d0c0571c64ae609a6",
+      "scorerMatches": true,
+      "regionTicks": 300
+    },
+    "r000000/push-0.9": {
+      "ticks": 350,
+      "success": true,
+      "hard": [],
+      "errors": [],
+      "slip": 0.0070476671603255225,
+      "peak": 0.028306816460938983,
+      "tilt": 6.258749937264359,
+      "brake": 0.017782294938182775,
+      "steps": 13,
+      "yaw95": null,
+      "advanced30": null,
+      "final_x": 0.4751195844451664,
+      "final_y": -0.005278439515477091,
+      "sha256": "bb0428037a34dacb24a5a7ace2873a40baeb909fdac40b6c853fba5e821ca1b4",
+      "scorerMatches": true,
+      "regionTicks": 300
+    }
+  },
+  "tick100": {
+    "regions": [
+      [
+        1,
+        765,
+        800
+      ]
+    ],
+    "calls": [
+      {
+        "path": "rollout › control",
+        "n": 1
+      },
+      {
+        "path": "rollout › control › duck_step",
+        "n": 1
+      },
+      {
+        "path": "rollout › control › duck_step › detect",
+        "n": 1
+      },
+      {
+        "path": "rollout › control › duck_step › detect › check_input",
+        "n": 1
+      },
+      {
+        "path": "rollout › control › duck_step › detect › check_input › valid_number",
+        "n": 61
+      },
+      {
+        "path": "rollout › control › duck_step › straight",
+        "n": 1
+      },
+      {
+        "path": "rollout › control › duck_step › straight › stepper",
+        "n": 1
+      },
+      {
+        "path": "rollout › control › duck_step › straight › stepper › primary",
+        "n": 1
+      },
+      {
+        "path": "rollout › control › duck_step › straight › stepper › primary › estimate",
+        "n": 1
+      },
+      {
+        "path": "rollout › control › duck_step › straight › stepper › primary › linear",
+        "n": 1
+      },
+      {
+        "path": "rollout › control › duck_step › straight › stepper › primary › linear › nearest",
+        "n": 1
+      },
+      {
+        "path": "rollout › control › duck_step › straight › stepper › primary › allocate",
+        "n": 2
+      },
+      {
+        "path": "rollout › control › duck_step › straight › stepper › allocate",
+        "n": 1
+      },
+      {
+        "path": "rollout › control › duck_step › valid_number",
+        "n": 14
+      },
+      {
+        "path": "rollout › control › duck_step › inside",
+        "n": 1
+      }
+    ]
+  }
+}

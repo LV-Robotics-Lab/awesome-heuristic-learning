@@ -1,0 +1,64 @@
+import {start} from '../nero/chrome.mjs';
+import assert from 'node:assert/strict';
+const browser=await start();
+try{
+  const page=await browser.newPage({viewport:{width:1450,height:950}});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,160))});
+  const home=process.env.BASE||'http://127.0.0.1:4325/';
+  const el=s=>page.locator('.simon-wbt '+s).first(),label=s=>el(s).innerText({timeout:2500});
+  await page.goto(home+'?simonTick=151&simonJoint=4#simon-wbt',{waitUntil:'domcontentloaded'});
+  try{
+    await page.waitForFunction(()=>document.querySelector('.swbt-time')?.textContent==='3.02 s',null,{timeout:18000});
+    await el('.stage').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    if(process.env.SHOTS)await page.locator('.simon-wbt').screenshot({path:process.env.SHOTS+'/simon.png'});
+    console.log('start',await label('.swbt-time'),await label('.swbt-a0'),await label('.rv-count'));
+    assert.equal(await el('.swbt-joint').inputValue(),'4');
+    assert.equal(await el('.g1-skill').inputValue(),'24');
+    await el('.exec-button').click();
+    const calls=await label('.exec-list');
+    console.log(calls.slice(0,540));assert.match(calls,/advance/);assert.match(calls,/mj_step/);
+    await el('.exec-button').click();await el('.step').click();
+    await page.waitForTimeout(100);
+    console.log('step',await label('.watch'));
+    assert.match(await label('.watch'),/L58/);
+    await el('.swbt-line input').check();
+    await el('.toggle').click();
+    await page.waitForFunction(()=>document.querySelector('.simon-wbt .watch')?.textContent.includes('L65'));
+    await el('.toggle').click();
+    await el('.swbt-line input').uncheck();
+    await page.locator('.check-toggle').first().click();
+    assert.ok(await page.locator('#run-checks').isVisible());
+    await page.locator('.check-toggle').first().click();
+    await el('.rv-end').click();
+    await page.waitForFunction(()=>document.querySelector('.swbt-time')?.textContent==='10.00 s',null,{timeout:25000});
+    console.log('finished',await label('.swbt-time'),await label('.swbt-e0'));
+    assert.equal(await label('.swbt-e0'),'0.394 cm');
+    await el('.swbt-layout').selectOption('overlay');
+    await el('.swbt-joint').selectOption('27');
+    await el('.swbt-stat').selectOption('errors');
+    await el('.reset').click();
+    await el('.swbt-test').selectOption('80');
+    await page.waitForFunction(()=>document.querySelector('.swbt-time')?.textContent?.startsWith('0.'));
+    await el('.toggle').click();
+    await el('[data-version="raw"]').click();
+    assert.match(await label('.rv-raw pre'),/mj_step/);
+    await el('[data-version="guide"]').click();
+    assert.match(await label('.rv-guide'),/80 N/);
+    await el('[data-version="trace"]').click();
+    await page.setViewportSize({width:390,height:844});
+    await el('.swbt-layout').selectOption('pair');await el('.swbt-test').selectOption('-80');
+    await page.waitForFunction(()=>document.querySelector('.swbt-time')?.textContent?.startsWith('1.'));
+    await el('.toggle').click();
+    if(process.env.SHOTS)await el('.stage').screenshot({path:process.env.SHOTS+'/simon-phone.png'});
+    await el('.swbt-stat').selectOption('average');
+    await el('.rv-end').click();
+    await page.waitForFunction(()=>document.querySelector('.swbt-time')?.textContent==='10.00 s',null,{timeout:30000});
+    console.log('mobile',await label('.swbt-e0'),await label('.swbt-time'));
+    assert.deepEqual(errors,[]);
+  }catch(e){
+    console.warn(await page.locator('.rv-wait').first().textContent({timeout:2000}).catch(()=>''),errors);throw e;
+  }
+}finally{await browser.close()}

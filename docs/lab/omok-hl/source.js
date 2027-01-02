@@ -9,8 +9,8 @@ export const hashes={
   'tables.json':'f3d6fcfc7fd2b6abf00856d781eb6dd29247b953bbe7a9a287fff0d0346a7ad0'
 };
 export async function file(name){
-  const urls=['https://api.github.com/repos/'+repo+'/contents/'+path+'/'+name+'?ref='+sha,
-    'https://raw.githubusercontent.com/'+repo+'/'+sha+'/'+path+'/'+name,
+  const urls=['https://raw.githubusercontent.com/'+repo+'/'+sha+'/'+path+'/'+name,
+    'https://api.github.com/repos/'+repo+'/contents/'+path+'/'+name+'?ref='+sha,
     'https://cdn.jsdelivr.net/gh/'+repo+'@'+sha+'/'+path+'/'+name];
   for(const [i,url] of urls.entries()){
     const control=new AbortController();
@@ -18,7 +18,7 @@ export async function file(name){
     try{
       const resp=await fetch(url,{signal:control.signal,credentials:'omit',referrerPolicy:'no-referrer'});
       if(!resp.ok)continue;
-      const bytes=i===0?Uint8Array.from(atob((await resp.json()).content),s=>s.charCodeAt(0)):new Uint8Array(await resp.arrayBuffer());
+      const bytes=i===1?Uint8Array.from(atob((await resp.json()).content),s=>s.charCodeAt(0)):new Uint8Array(await resp.arrayBuffer());
       await verified(bytes,hashes[name]);
       return [name,{text:new TextDecoder().decode(bytes),link:tree.replace('/tree/','/blob/')+'/'+name}];
     }catch{ /* Try the next source with the same digest. */ }

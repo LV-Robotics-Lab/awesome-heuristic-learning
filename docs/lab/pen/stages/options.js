@@ -8,7 +8,7 @@ const programs={
   thick:[...weng,'unitree/365b-thick.py','856e02999b8ace66e52a9cb970f21fcc03d5f7cbc7e811b0c8d4696e3ff6c19e',365]
 };
 export const batches={
-  public:[845230,128,0],new:[2000000,1024,128],wider:[2010000,512,1152],validation:[1845230,1024,1664],
+  paired:[88000000,1024,2688],public:[845230,128,0],new:[2000000,1024,128],wider:[2010000,512,1152],validation:[1845230,1024,1664],
 };
 // Center height in the evaluator's encoded signal. See tools/pen/factors/METHOD.md.
 const centerHeight=0.2327753274397071;
@@ -23,7 +23,7 @@ export const readings={
 export function plan(grip){
   if(Object.hasOwn(readings,grip)){
     const baseline=plan('settle-base');
-    return {...baseline,menu:'look',wait:false,look:true,id:'pen',sample:1845240,
+    return {...baseline,menu:'look',ranges:['public','validation'],wait:false,look:true,id:'pen',sample:1845240,
       variant:grip,sensor:readings[grip][3],expr:readings[grip][2]};
   }
   if(!/^(catch995(-wide|-spread)?(-base)?|catch995-wide-thick|settle(-base|-skip)?)$/.test(grip))return null;
@@ -34,7 +34,7 @@ export function plan(grip){
   const [repo,sha,path,digest,size]=programs[key],source='https://github.com/'+repo+'/blob/'+sha+'/'+path;
   return {menu,wide,spread,wait,id,variant,key,repo,sha,path,digest,size,source,
     sample:spread?2010001:(wide||wait)?845241:845239,
-    ranges:spread?['wider']:['public',wait?'validation':'new']};
+    ranges:spread?['wider']:wait?['public','validation','paired']:['public','new']};
 }
 export function startIndex(cfg,seed){
   for(const group of cfg.ranges){

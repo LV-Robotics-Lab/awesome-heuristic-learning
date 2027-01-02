@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>SwiftBox fixture check</title>
+<pre>Checking the upstream digests and browser outputs…</pre>
+<script type="module">
+import {load,sample,sha,hashes,samples} from '../../docs/lab/swiftbox/source.js';
+import {decode} from '../../docs/lab/swiftbox/photo.js';
+import {observe} from '../../docs/lab/swiftbox/engine.js';
+
+const report=document.querySelector('pre');
+async function check(){
+  const input=await load();
+  const start=Function(input.code+'\nreturn startEngine;')();
+  const result={sha,hashes,samples,browser:navigator.userAgent.match(/Chrome\/\d+/)?.[0]||'Other',runs:[]};
+  for(const key of ['cyclist','cat']){
+    const {rgba,w,h}=await decode(await sample(key));
+    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',rgba)),n=>n.toString(16).padStart(2,'0')).join('');
+    for(const mode of [3,2,1,0]){
+      const native=await start(input.wasm,input.model);
+      const original=native(rgba,w,h,mode);
+      const run=observe(input,{rgba,w,h,mode});
+      const boxes=[],rasters=[];
+      let labels,steps=0,last=false;
+      for(;;){
+        const {done,value}=await run.next();
+        if(done){
+          if(!last||!value||JSON.stringify([labels,boxes,rasters,value.boxes,value.rasters])!==JSON.stringify(
+            [native.labels,original.boxes,original.rasters,original.boxes,original.rasters]))throw Error(key+' '+mode+' data mismatch');
+          break;
+        }
+        if(value.box)boxes.push(value.box);
+        if(value.raster)rasters.push(value.raster);
+        if(value.labels)labels=value.labels;
+        last=value.last;
+        steps++;
+      }
+      const show=boxes.filter(b=>b.score>=.40).map(b=>[native.labels[b.label],b.score,b.x0,b.y0,b.x1,b.y1]);
+      result.runs.push({key,w,h,rgbaSHA256:digest,mode,steps,views:rasters.length,labels:labels.length,boxes:boxes.length,exact:true,visibleAt040:show});
+    }
+  }
+  report.textContent=JSON.stringify(result,null,2);
+  report.dataset.status='ok';
+}
+check().catch(err=>{report.dataset.status='error';report.textContent=err.stack});
+</script></html>

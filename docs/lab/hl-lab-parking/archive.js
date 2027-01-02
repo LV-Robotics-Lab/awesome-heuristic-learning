@@ -12,8 +12,8 @@ export function validate(bytes){
 }
 export async function download(signal){
   const sources=[
-    ['https://api.github.com/repos/'+repo+'/contents/'+file+'?ref='+rev,{Accept:'application/vnd.github.raw+json'}],
     ['https://raw.githubusercontent.com/'+repo+'/'+rev+'/'+file,{}],
+    ['https://api.github.com/repos/'+repo+'/contents/'+file+'?ref='+rev,{Accept:'application/vnd.github.raw+json'}],
     ['https://cdn.jsdelivr.net/gh/'+repo+'@'+rev+'/'+file,{}]
   ];
   const pending=sources.map(async ([url,headers],index)=>{

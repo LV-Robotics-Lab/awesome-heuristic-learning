@@ -1,0 +1,246 @@
+{
+  "browser": "159.0.8154.113",
+  "revision": "1ef369e8500738d950e950fcf8334e5e3442f512",
+  "scores": {
+    "sensor/policy.py#check": {
+      "samples": 96000,
+      "stops": 750745,
+      "malformed": 0,
+      "sha256": "7b94f8a83ed39133039997d0639fe296a063c237e0639768b3fd81debcbe7d50",
+      "tp": 507,
+      "fp": 8,
+      "fn": 8
+    },
+    "sensor/policy.py#shift": {
+      "samples": 96000,
+      "stops": 754088,
+      "malformed": 0,
+      "sha256": "d8a1ca16885d2ca2afdc721cd8a11b296e0b84eba12368e08b13831256577795",
+      "tp": 498,
+      "fp": 93,
+      "fn": 18
+    },
+    "sensor/policy.py#dev": {
+      "samples": 38400,
+      "stops": 300384,
+      "malformed": 0,
+      "sha256": "07e75cd83acb57fc107cf4cd57db0e1b9f8ff1245cd19d09c90d1f84992aec13",
+      "tp": 195,
+      "fp": 0,
+      "fn": 0
+    },
+    "sensor/policy.py#fit": {
+      "samples": 57600,
+      "stops": 450200,
+      "malformed": 0,
+      "sha256": "a6e53ffa6dfeb16aa20aac135736fafbefc14664eada189b3fdab1fa4976d859",
+      "tp": 299,
+      "fp": 1,
+      "fn": 0
+    },
+    "sensor/baseline.py#check": {
+      "samples": 96000,
+      "stops": 384000,
+      "malformed": 0,
+      "sha256": "c43d3d5d211d82fc0ab31319da03ec52636dfbef7422afdc3ca51eeea483248e",
+      "tp": 237,
+      "fp": 1351,
+      "fn": 278
+    },
+    "sensor/baseline.py#shift": {
+      "samples": 96000,
+      "stops": 384000,
+      "malformed": 0,
+      "sha256": "5f9bf2cceb989bd5d77fc41cfbec0d26b2b6cf496713db78f6b0e6c5495d98d4",
+      "tp": 296,
+      "fp": 1565,
+      "fn": 220
+    },
+    "sensor/baseline.py#dev": {
+      "samples": 38400,
+      "stops": 153600,
+      "malformed": 0,
+      "sha256": "b4cf97daee13746e9af35e1124d0de5056c53de9a88239dd33763d108a3f507a",
+      "tp": 79,
+      "fp": 514,
+      "fn": 116
+    },
+    "sensor/baseline.py#fit": {
+      "samples": 57600,
+      "stops": 230400,
+      "malformed": 0,
+      "sha256": "1b88c89fe7022640e58a9d8650b29cb529db29fbdf87177ce2f8e4e1fbcd7de4",
+      "tp": 139,
+      "fp": 815,
+      "fn": 160
+    },
+    "denoise/seed/policy.py#holdout": {
+      "samples": 11040,
+      "stops": 33120,
+      "malformed": 0,
+      "sha256": "56ab18b3bfa12bdccc27a2394d074cb474556da00c1821e9030329f9b54148dc",
+      "mae": 11.073461254725672,
+      "maxError": 0
+    },
+    "denoise/seed/policy.py#dev": {
+      "samples": 3680,
+      "stops": 11040,
+      "malformed": 0,
+      "sha256": "6773488d9795df2ccf5d8f439e3ac4bb83bd45b15aa2d56a58b3bf004a6a552c",
+      "mae": 10.288023762235323,
+      "maxError": 0
+    },
+    "denoise/seed/policy.py#fit": {
+      "samples": 5520,
+      "stops": 16560,
+      "malformed": 0,
+      "sha256": "2320bdf027e207fb0eec5f944979cdbb054a6a81a3df2f51fe5952e5f7d6f1f5",
+      "mae": 10.931047557785467,
+      "maxError": 0
+    },
+    "denoise/submissions/U.py#holdout": {
+      "samples": 11040,
+      "stops": 282752,
+      "malformed": 0,
+      "sha256": "ebfb8c17dec5e14362c48d42254e9b46da0fb815c1bda623c473ec93c001195e",
+      "mae": 5.680792368089655,
+      "maxError": 1.1368683772161603e-13
+    },
+    "denoise/submissions/U.py#dev": {
+      "samples": 3680,
+      "stops": 94137,
+      "malformed": 0,
+      "sha256": "4140d1d6bb821cbc3ba9901e67733c1a42e33092cbba650b37efde20349da4d0",
+      "mae": 5.3702080160200305,
+      "maxError": 1.1368683772161603e-13
+    },
+    "denoise/submissions/U.py#fit": {
+      "samples": 5520,
+      "stops": 141278,
+      "malformed": 0,
+      "sha256": "42a3e350166117c79f137883ac1470a9717edff41b64391aca1f1c8a82e57b27",
+      "mae": 5.145400359686331,
+      "maxError": 1.1368683772161603e-13
+    },
+    "denoise/submissions/X.py#holdout": {
+      "samples": 11040,
+      "stops": 248567,
+      "malformed": 0,
+      "sha256": "26bab24465aee3e5f3892de4f5e5a74720e4869ebcac3f5f7022d8572115a0ec",
+      "mae": 5.941214144302904,
+      "maxError": 1.1368683772161603e-13
+    },
+    "denoise/submissions/X.py#dev": {
+      "samples": 3680,
+      "stops": 82737,
+      "malformed": 0,
+      "sha256": "1718370d69e4aded8e087425d304f70e4f0e8e6f228cfb1fed1a3e365f0979f4",
+      "mae": 5.7242161898360555,
+      "maxError": 1.1368683772161603e-13
+    },
+    "denoise/submissions/X.py#fit": {
+      "samples": 5520,
+      "stops": 124153,
+      "malformed": 0,
+      "sha256": "fd73de5427394538eedaf9b3fb0540f7bf97c5aca0a28ae791d4712df100dbad",
+      "mae": 5.3071388212447115,
+      "maxError": 1.1368683772161603e-13
+    },
+    "denoise/submissions/R.py#dev": {
+      "samples": 3680,
+      "stops": 111820,
+      "malformed": 0,
+      "sha256": "551633e4f324169c7edb510ed810c2eebc93f8ebf052a1f943de00a974ec6ee1",
+      "mae": 5.3838428732410115,
+      "maxError": 3.979039320256561e-13
+    },
+    "denoise/submissions/R.py#fit": {
+      "samples": 5520,
+      "stops": 167748,
+      "malformed": 0,
+      "sha256": "234e4773c31d014f89e99be6f2ad93d6de98b4a8168c433002e4e04b3f658ba8",
+      "mae": 5.108006958661226,
+      "maxError": 3.410605131648481e-13
+    },
+    "denoise/submissions/S.py#dev": {
+      "samples": 3680,
+      "stops": 82741,
+      "malformed": 0,
+      "sha256": "2310229df32729e5df419597e2cccf8bb70a5b618438482363c3826a6cddbc18",
+      "mae": 5.591302635568328,
+      "maxError": 1.1368683772161603e-13
+    },
+    "denoise/submissions/S.py#fit": {
+      "samples": 5520,
+      "stops": 124156,
+      "malformed": 0,
+      "sha256": "b160c94bf090a9640ecea655d4e928a51c5bb396cf0190c8693f9c973816c382",
+      "mae": 5.317979715331462,
+      "maxError": 1.1368683772161603e-13
+    },
+    "denoise/submissions/T.py#dev": {
+      "samples": 3680,
+      "stops": 86442,
+      "malformed": 0,
+      "sha256": "b70215ff6cd9e544ae5dd6bbc306dbc7cd89030e5736b82e68ec19dd0eb74e5e",
+      "mae": 5.399289177172773,
+      "maxError": 1.1368683772161603e-13
+    },
+    "denoise/submissions/T.py#fit": {
+      "samples": 5520,
+      "stops": 129687,
+      "malformed": 0,
+      "sha256": "7f16911678669e2ce04a91c631dc7980bf38b1ae3ca9cb2cc68a5c7346a6bd7b",
+      "mae": 5.112244904971471,
+      "maxError": 1.1368683772161603e-13
+    },
+    "denoise/submissions/W.py#dev": {
+      "samples": 3680,
+      "stops": 59309,
+      "malformed": 0,
+      "sha256": "5e26333ddfc0e397d7d4afcac95a018c1ebf3af97a78fe4cfe0618bd92d57e00",
+      "mae": 5.890977703794532,
+      "maxError": 1.1368683772161603e-13
+    },
+    "denoise/submissions/W.py#fit": {
+      "samples": 5520,
+      "stops": 88964,
+      "malformed": 0,
+      "sha256": "8f86076c38ecabbf7197392509fc32a07493f0a25fe559884ab980b5883f791b",
+      "mae": 5.6140759712594726,
+      "maxError": 2.2737367544323206e-13
+    },
+    "denoise/submissions/Y.py#dev": {
+      "samples": 3680,
+      "stops": 118107,
+      "malformed": 0,
+      "sha256": "e09c4a08e5179f24f68ebf1fc68a45d5b00e5b3db7c129bb242a2e79ca06f779",
+      "mae": 6.250705316410448,
+      "maxError": 6.821210263296962e-13
+    },
+    "denoise/submissions/Y.py#fit": {
+      "samples": 5520,
+      "stops": 177103,
+      "malformed": 0,
+      "sha256": "67937b81b0048d9dfb63d846f34e0459ff3048612ea45e20f94efbd53904440d",
+      "mae": 5.104291196733071,
+      "maxError": 6.821210263296962e-13
+    },
+    "denoise/submissions/Z.py#dev": {
+      "samples": 3680,
+      "stops": 76445,
+      "malformed": 0,
+      "sha256": "4f020c6062b81581a04b03120e0678a813a8ac7b390046787bf9831e0145872b",
+      "mae": 6.409660276352539,
+      "maxError": 2.2737367544323206e-13
+    },
+    "denoise/submissions/Z.py#fit": {
+      "samples": 5520,
+      "stops": 114445,
+      "malformed": 0,
+      "sha256": "faca5e67b61a4dca9a183ad698ee4c01499ad83c08b2ef1ba512c0b8d44f112e",
+      "mae": 6.351502663585635,
+      "maxError": 3.410605131648481e-13
+    }
+  }
+}

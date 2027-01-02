@@ -1,0 +1,58 @@
+.sentiment-zh .stage-head strong{white-space:nowrap;font-size:15px}
+.sentiment-zh .sen-example{margin-inline-start:auto;max-width:44%}
+.sen-dict,.sen-weights .sen-raw{color:var(--rv-mint);font-size:13px;white-space:nowrap;padding:5px 2px}
+.sen-panel{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(50px,1fr) auto auto auto;gap:9px;padding:var(--rv-inset);color:#e8efec}
+.sen-form,.sen-opts,.sen-footer,.sen-totals,.sen-history,.sen-weights header,.sen-nav,.sen-search{display:flex;align-items:center;min-width:0;gap:10px}
+.sen-panel input:not([type=checkbox]){min-width:0;flex:1;width:1px;border:1px solid #53615c;border-radius:6px;padding:7px 10px;font:15px/1.32 system-ui,sans-serif;color:#f6f8f7;background:#212925}
+.sen-form button,.sen-nav button{padding:8px 12px;background:#303933;border:1px solid #53615c;color:#f9faf9;border-radius:6px;font-size:13px;font-weight:600}
+.sen-form button:hover,.sen-nav button:hover,.sen-chip:hover{border-color:var(--rv-mint)}
+.sen-opts,.sen-footer,.sen-weights header,.sen-search,.sen-nav{justify-content:space-between}
+.sen-opts,.sen-summary,.sen-totals small,.sen-nav,.sen-search span{font:13px/1.42 system-ui,sans-serif;color:#b6c4be}
+.sen-opts label{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:12px;cursor:pointer}
+.sen-opts input{width:15px;height:15px;margin:0;accent-color:var(--rv-mint)}
+.sen-reading{position:relative;display:block;text-align:center;align-content:center;font:560 clamp(22px,2vw,37px)/1.68 system-ui,sans-serif;overflow:auto;overflow-wrap:anywhere;letter-spacing:.045em;padding:5px 0}
+.sen-clause{display:inline-block;overflow-wrap:anywhere;max-width:100%;padding:0 5px;opacity:.5}
+.sen-clause.current{opacity:1}
+.sen-panel [data-tone=pos]{--fg:#94e6bc;--bg:#1d4535;color:var(--fg)}
+.sen-panel [data-tone=neg]{--fg:#ffa47c;--bg:#4c2a1e;color:var(--fg)}
+.sen-reading mark{color:#dadfdb;background:var(--bg,#323934);border-radius:4px;padding:3px 1px;box-decoration-break:clone}
+.sen-reading mark.flipped{text-decoration:dotted underline;text-underline-offset:.15em}
+.sen-totals{padding:11px 0;border-block:1px solid #38413d;align-items:baseline;justify-content:space-between}
+.sen-totals>div:first-child{min-width:0;flex:1}
+.sen-totals>div:last-child{text-align:right}
+.sen-totals small{display:block;margin-bottom:4px}
+.sen-total{font:600 clamp(19px,1.6vw,28px)/1.25 var(--mono)}
+.sen-formula{display:flex;flex-wrap:wrap;gap:3px 9px;font:14px/1.45 var(--mono);align-items:center}
+.sen-formula b{font:600 16px/1.4 system-ui,sans-serif;color:#fff}
+.sen-outcome{font-size:16px;font-weight:600;letter-spacing:-.015em}
+.sen-history{overflow-x:auto;min-height:67px;gap:6px;scrollbar-width:thin;align-items:flex-start}
+.sen-chip{border-radius:7px;border:1px solid #354039;display:grid;gap:4px;padding:6px 9px;min-width:61px;background:#1d2320}
+.sen-chip span{font:14px/1.3 system-ui,sans-serif;white-space:nowrap}
+.sen-chip b{font:13px/1.25 var(--mono)}
+.sen-chip.current{border-color:#f3e7db;background:#303932}
+.sen-weights{position:absolute;inset:0;z-index:1;background:#141916;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:var(--rv-inset);min-height:0}
+.sen-weights .sen-raw{font:12px/1.4 var(--mono);margin-left:auto}
+.sen-close{font-size:25px;color:#b7c6be;line-height:1.1;padding:3px}
+.sen-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));align-content:start;min-height:0;gap:3px 12px;overflow:auto}
+.sen-grid>div{display:flex;align-items:center;justify-content:space-between;gap:2px;padding:5px 0;border-bottom:1px solid #2d3530;font-size:14px}
+.sen-grid b{font:13px/1.35 var(--mono)}
+.sen-grid p{grid-column:1/-1}
+.sen-nav button{font-size:16px;padding:3px 13px}
+@media (max-width:1020px){
+ .sentiment-zh .stage-head strong{font-size:13px}
+ .sen-formula{font-size:12px}
+ .sen-panel{gap:7px}
+}
+@media (max-width:510px){
+ .sentiment-zh .stage-head strong{display:none}
+ .sentiment-zh .sen-example{margin:0 auto 0 0;max-width:67%}
+ .sentiment-zh .sen-panel{padding:11px}
+ .sentiment-zh .sen-form input:not([type=checkbox]),.sen-weights input[type=search]{font-size:16px}
+ .sen-weights header{gap:6px}.sen-weights strong{font-size:14px}
+ .sen-totals{gap:6px;padding:8px 0}
+ .sen-total{font-size:17px}
+ .sen-formula{font-size:11px;gap:2px 5px}
+ .sen-gloss{font-size:12px}
+ .sen-panel .sen-opts{align-items:flex-start}
+ .sen-history{min-height:61px}
+}

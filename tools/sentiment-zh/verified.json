@@ -1,0 +1,241 @@
+{
+  "rows": 10525,
+  "rawComparisons": 21050,
+  "events": 458666,
+  "maxDelta": 0,
+  "positions": [
+    69,
+    79,
+    91,
+    97,
+    98,
+    100,
+    101,
+    102,
+    103,
+    107,
+    108,
+    109,
+    111,
+    117,
+    124,
+    127,
+    132,
+    138,
+    150,
+    166,
+    174,
+    183,
+    188,
+    194,
+    199,
+    203
+  ],
+  "fixtures": [
+    {
+      "input": "这家酒店很干净，前台服务也热情，下次还会来住！",
+      "prediction": "positive",
+      "score": 17.715,
+      "reason": null,
+      "matches": 19
+    },
+    {
+      "input": "本来以为不错，结果隔音太差了，半夜吵得睡不着，不会再住了。",
+      "prediction": "negative",
+      "score": -31.149650000000005,
+      "reason": null,
+      "matches": 21
+    },
+    {
+      "input": "雖然房間不算大，但位置方便，服務態度很好，值得推薦。",
+      "prediction": "positive",
+      "score": 14.950249999999999,
+      "reason": null,
+      "matches": 14
+    },
+    {
+      "input": "书的内容很空洞，错别字还多，完全不推荐，浪费钱。",
+      "prediction": "negative",
+      "score": -14.726,
+      "reason": null,
+      "matches": 10
+    },
+    {
+      "input": "电脑做工很扎实，散热也不错，性价比挺高，总体来说非常满意。",
+      "prediction": "positive",
+      "score": 41.0029,
+      "reason": null,
+      "matches": 28
+    },
+    {
+      "input": "价格实惠，基本还可以 宾馆反馈 2008年4月17日 ： 希望下次再入住本酒店。",
+      "prediction": "positive",
+      "score": 9.782,
+      "reason": null,
+      "matches": 9
+    },
+    {
+      "input": "这是什么服务？！太让人失望了。。。实在无语。。。",
+      "prediction": "negative",
+      "score": -22.895,
+      "reason": null,
+      "matches": 17
+    },
+    {
+      "input": "不仅画面清晰，而且运行非常流畅，爱不释手！",
+      "prediction": "positive",
+      "score": 12.227,
+      "reason": null,
+      "matches": 11
+    },
+    {
+      "input": "一点也不好用，根本不值得买，后悔死了。",
+      "prediction": "negative",
+      "score": -21.212899999999994,
+      "reason": null,
+      "matches": 13
+    },
+    {
+      "input": "",
+      "prediction": "abstain",
+      "score": -1.5,
+      "reason": "no_evidence",
+      "matches": 0
+    },
+    {
+      "input": "   ",
+      "prediction": "abstain",
+      "score": -1.5,
+      "reason": "no_evidence",
+      "matches": 0
+    },
+    {
+      "input": "这家店",
+      "prediction": "abstain",
+      "score": -1.5,
+      "reason": "no_evidence",
+      "matches": 0
+    },
+    {
+      "input": "123",
+      "prediction": "abstain",
+      "score": -1.5,
+      "reason": "no_evidence",
+      "matches": 0
+    },
+    {
+      "input": "一般般吧，说不上好也说不上差。",
+      "prediction": "negative",
+      "score": -6.3279999999999985,
+      "reason": null,
+      "matches": 5
+    },
+    {
+      "input": "物流很快，包装完好，但是商品有划痕，客服处理很慢，比较遗憾。",
+      "prediction": "negative",
+      "score": -1.6170000000000007,
+      "reason": null,
+      "matches": 7
+    },
+    {
+      "input": "虽然价格有点贵，不过质量确实过硬，物有所值！",
+      "prediction": "positive",
+      "score": 8.905700000000001,
+      "reason": null,
+      "matches": 7
+    },
+    {
+      "input": "真是太棒了，等了三个小时才上菜。",
+      "prediction": "negative",
+      "score": -7.491,
+      "reason": null,
+      "matches": 8
+    },
+    {
+      "input": "不是不好，而是没有想象中那么好。",
+      "prediction": "negative",
+      "score": -2.2,
+      "reason": null,
+      "matches": 4
+    },
+    {
+      "input": "以前很好，现在一点也不好。",
+      "prediction": "negative",
+      "score": -3.6910000000000003,
+      "reason": null,
+      "matches": 3
+    },
+    {
+      "input": "好是好，就是价格贵得离谱。",
+      "prediction": "negative",
+      "score": -1.35,
+      "reason": null,
+      "matches": 2
+    },
+    {
+      "input": "差点以为这次又要踩雷，结果意外满意。",
+      "prediction": "abstain",
+      "score": 0.6605000000000003,
+      "reason": "low_margin",
+      "matches": 4
+    },
+    {
+      "input": "这家店可太刑了。",
+      "prediction": "negative",
+      "score": -1.92,
+      "reason": null,
+      "matches": 1
+    },
+    {
+      "input": "这次我不满意。",
+      "prediction": "negative",
+      "score": -4.1246,
+      "reason": null,
+      "matches": 3
+    },
+    {
+      "input": "这次我很满意。",
+      "prediction": "positive",
+      "score": 6.439,
+      "reason": null,
+      "matches": 6
+    },
+    {
+      "input": "还行",
+      "prediction": "abstain",
+      "score": -0.55,
+      "reason": "low_margin",
+      "matches": 1
+    },
+    {
+      "input": "房间没那么干净，服务也不好",
+      "prediction": "negative",
+      "score": -2.4499999999999997,
+      "reason": null,
+      "matches": 10
+    },
+    {
+      "input": "房间很干净，服务也不错。",
+      "prediction": "positive",
+      "score": 23.513,
+      "reason": null,
+      "matches": 13
+    },
+    {
+      "input": "服务太差了？！。。。真的。。。",
+      "prediction": "negative",
+      "score": -14.763,
+      "reason": null,
+      "matches": 9
+    }
+  ],
+  "upstream": "ff18cba2ac385da68b6020f4844de269d6f954de",
+  "sha256": {
+    "docs/classifier.js": "a3de05fd7413c494f203c4bdbe62d37d2c0983408652a24b2c328cdd21a97877",
+    "docs/rules_data.js": "a053e221fa6f8892441a549c8d8d9e614b3a7330035ab59401b1f1f5856b8cb4",
+    "src/heuristic_sentiment_zh/classifier.py": "c18afd60492b0c1d4872fea7157114f2d7489e8dbfcae90c65e8bd13d155ac79",
+    "src/heuristic_sentiment_zh/rules_data.py": "d4d3b7574b176244aa3d2d0ef767629e1d094fb1608b6e9d10ec89cf24f438e2",
+    "tests/test_js_parity.py": "43d39e0ee4bbba140717f16e956f2a00c4fe507ca001dd76f09b1d305e10c5ad",
+    "experiments/stress_cases.json": "705dccdaf68a608feecc2d876044f2da872280f21e1fa962ef6a2f6f8e529094"
+  }
+}

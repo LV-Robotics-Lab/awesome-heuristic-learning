@@ -5,7 +5,7 @@ import {existsSync} from 'node:fs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
-const tasks=['pen','ball','go63','morue','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','evolved-nir','table-grid','ocr','maskless','codefield','langid','commands','tinytts','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','flow','battery53','patch-antenna','tanks','envpool','anonymous-cube','star-ferry','rps'];
+const tasks=['pen','ball','go63','morue','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','evolved-nir','table-grid','ocr','maskless','codefield','langid','sentiment-zh','commands','tinytts','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','pulse-filter','flow','battery53','patch-antenna','hedo','tanks','envpool','anonymous-cube','star-ferry','rps'];
 const choices=[
   ['?chess=king&chessAt=last#morue','7,866'],['?chess=dev&chessN=53&chessAt=last#chess-sense','10,000'],
   ['#eight-arms','14,584'],['?eaPlan=proposal&eaArm=2&eaTarget=0&eaAt=6&eaMesh=1&eaView=touch#eight-arms','14,584'],
@@ -23,6 +23,9 @@ const choices=[
   ['#frontier-program','5,952'],['?frontierPair=18&frontierStep=1627#frontier-program','5,952'],
   ['?frontierVersion=feedback&frontierStep=5#frontier-program','5,952'],
   ['#drone-race-lab','7.602'],['?fishMode=blind#drone-race-lab','4.101'],
+  ['#hedo','24 × 24'],['?cloth=sphere#hedo','40 × 40'],
+  ['#sentiment-zh','10,525'],
+  ['#pulse-filter','507'],['?signal=clean#pulse-filter','5.681'],
   ['#tinytts','13,696'],['#tts993','15,250'],['#hl-lab-parking','5.38'],['?parkRun=80000&parkRound=first#hl-lab-parking','27.2'],
   ['?omokBudget=512#omok-hl','40'],['?wiring=3#anonymous-cube','1,565'],['?sfRoute=997&sfTurn=25#star-ferry','600,000'],['?fashionIndex=12#fmnist-hl-reg','191'],
   ['?lidarCourse=corridor_3box&lidarSeed=813701#go2-lidar','211/220'],
@@ -53,6 +56,10 @@ const choices=[
   ['?cue=fit#novak-jepa','2,808'],['?seed=101&cue=split#novak-jepa','331'],
   ['#microduck-boogie','23.04'],['?beatMode=blind&beatSeed=200000&beatAt=125#microduck-boogie','23.04'],
   ['#microduck-repair','0.1882'],['?drCase=env_03.heldout.1002#microduck-repair','18/60'],
+  ['#swiftbox','35,822'],['?boxSample=cat#swiftbox','35,822'],
+  ['#mnist-shrink160','9,912'],['?shrinkIndex=321#mnist-shrink160','5,576'],
+  ['#simon-wbt','500'],['?simonTick=245#simon-wbt','500'],
+  ['#microduck-hl','4,102'],['?mhCase=r004852&mhTick=241#microduck-hl','4,102'],
   ['#microduck-zero','347,840'],['?duck=push320-251-back-3&duckTick=163#microduck-zero','133/168'],
   ['#microduck-kaiwen','1,836'],['?kwFit=after&kwPose=live22#microduck-kaiwen','414'],
   ['#s10piper','39,200'],['?lesson=ascent&version=initial#s10piper','39,200'],
@@ -81,12 +88,13 @@ const choices=[
   ['#myo-reach','252'],['?myoSeed=15970037#myo-reach','56'],['?myoGoal=fixed#myo-reach','252'],
   ['#sharpa-walk','2,145'],['?gait=B0#sharpa-walk','2,145'],
   ['#sharpa-general','250'],['?sgSlot=D10&sgPose=25#sharpa-general','250'],
+  ['?grip=eason&seed=870035#pen','540'],
   ['?grip=smooth&seed=200000#pen','90'],['?grip=smooth-hybrid-poke&seed=845230#pen','90'],
   ['?grip=swivel&seed=1861891138#pen','235'],['?grip=swivel-base&seed=1861891138#pen','235'],
   ['#sharpa-lift','457'],['?wave=201#sharpa-lift','0.184'],
   ['?grip=look-direction&seed=1845240#pen','879'],['?grip=look&seed=1845257#pen','895'],
   ['?grip=catch995&seed=845239#pen','845346'],['?grip=catch995-wide-thick&seed=845346#pen','995'],
-  ['?grip=catch995-spread&seed=2010001#pen','512'],['?grip=settle&seed=845241#pen','3,890'],
+  ['?grip=catch995-spread&seed=2010001#pen','512'],['?grip=settle&seed=845241#pen','3,890'],['?grip=settle&seed=88000000#pen','3,890'],
   ['?grip=settle-skip&seed=845241#pen','620'],['?grip=rehearse&seed=845241#pen','384'],
   ['?grip=rehearse-base&seed=845241#pen','384'],
   ['#pen','6,144'],['#ball','210,000'],['?ballPolicy=card#ball','112,176'],['?ballPolicy=card&cardItem=halo#ball','112,176'],

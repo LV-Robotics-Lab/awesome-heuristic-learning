@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>Shrink 160 verification</title>
+<pre>Verifying the MNIST test set, source files and original binary…</pre>
+<script type="module">
+import {load,sha,demoSHA} from '../../docs/lab/mnist-shrink160/source.js';
+import {classifier,modelHash} from '../../docs/lab/mnist-shrink160/engine.js';
+import {dataset} from '../../docs/lab/mnist/test-set.js';
+
+async function hash(data){
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),v=>v.toString(16).padStart(2,'0')).join('');
+}
+const report=document.querySelector('pre');
+async function verify(){
+  const [source,{images,labels}]=await Promise.all([load(),dataset(new AbortController().signal)]);
+  const model=await classifier(source.wasm);
+  const predictions=new Uint8Array(10000),early=new Uint8Array(7168*10000),late=new Uint8Array(1512*10000);
+  const misses=[];
+  let a=0,b=0;
+  for(let i=0;i<labels.length;i++){
+    const {row,part,bins,z,scores,result}=model.inspect(images.subarray(i*784,(i+1)*784));
+    for(const x of [row,part]){early.set(new Uint8Array(x.buffer),a);a+=x.byteLength}
+    for(const x of [bins,z,scores]){late.set(new Uint8Array(x.buffer),b);b+=x.byteLength}
+    predictions[i]=result;
+    if(result!==labels[i])misses.push(i);
+    if(i%1000===999){report.textContent=(i+1)+' / 10000';await new Promise(resolve=>setTimeout(resolve,0))}
+  }
+  const expected=await (await fetch('./native.json')).json();
+  const observed={predictions:await hash(predictions),row_part:await hash(early),bins_z_scores:await hash(late)};
+  for(const key in observed)if(expected[key]!==observed[key])throw Error('Native mismatch: '+key);
+  report.textContent=JSON.stringify({sha,demoSHA,browser:navigator.userAgent.match(/Chrome\/\d+/)?.[0]||'Other',
+    wasm:await hash(source.wasm),model:modelHash,testImages:await hash(images),testLabels:await hash(labels),
+    samples:labels.length,correct:labels.length-misses.length,observed,nativeMatch:true,misses},null,2);
+  report.dataset.status='ok';
+}
+verify().catch(err=>{report.dataset.status='error';report.textContent=err.stack});
+</script></html>
