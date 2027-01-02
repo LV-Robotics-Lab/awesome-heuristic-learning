@@ -1,0 +1,98 @@
+"""The test device. Only goal, read() and the press callback reach a policy."""
+from dataclasses import dataclass
+from operator import itemgetter
+
+FACES = "URFDLB"
+HOME = tuple(face for face in FACES for _ in range(9))
+BUTTONS = [face + suffix for face in FACES for suffix in ("", "'")]
+EXAMPLE = "L D' L2 D F B2 R B' D F2 U L2 F2 U2 R2 L2 B' U F"
+PORTS = (11, 2, 35, 9, 0, 48, 43, 30, 18, 23, 41, 45, 53, 28, 38, 52, 7, 24,
+         49, 47, 12, 31, 5, 16, 14, 19, 1, 42, 17, 6, 15, 21, 13, 10, 22, 46,
+         3, 32, 33, 39, 44, 36, 4, 50, 27, 34, 37, 8, 51, 25, 29, 26, 20, 40)
+LABELS = "U' F B U L' L R' D' F' D B' R".split()
+
+
+def rotations():
+    """Derive every sticker permutation geometrically. Axes point right, up, front."""
+    stickers = []
+    for face in FACES:
+        for row in (-1, 0, 1):
+            for col in (-1, 0, 1):
+                point = {
+                    "U": (col, 1, row), "R": (1, -row, -col), "F": (col, -row, 1),
+                    "D": (col, -1, -row), "L": (-1, -row, col), "B": (-col, -row, -1),
+                }[face]
+                stickers.append((point, face))
+    normals = {face: stickers[i * 9 + 4][0] for i, face in enumerate(FACES)}
+    index = {(point, normals[face]): i for i, (point, face) in enumerate(stickers)}
+
+    def dot(u, v):
+        return sum(a * b for a, b in zip(u, v))
+
+    def clockwise(vector, axis):
+        # A clockwise quarter turn is the projection plus vector cross axis.
+        x, y, z = vector
+        a, b, c = axis
+        d = dot(vector, axis)
+        return a*d + y*c - z*b, b*d + z*a - x*c, c*d + x*b - y*a
+
+    moves = {}
+    for face, axis in normals.items():
+        perm = list(range(54))
+        for (point, normal), source in index.items():
+            if dot(point, axis) == 1:
+                dest = index[clockwise(point, axis), clockwise(normal, axis)]
+                perm[dest] = source
+        moves[face] = perm
+        moves[face + "'"] = [perm.index(i) for i in range(54)]
+        moves[face + "2"] = [perm[i] for i in perm]
+    return moves
+
+
+MOVES = rotations()
+TURN = {name: itemgetter(*perm) for name, perm in MOVES.items()}
+
+
+def scrambled(sequence):
+    state = HOME
+    for name in sequence.split():
+        state = TURN[name](state)
+    return state
+
+
+@dataclass
+class Device:
+    ports: tuple
+    labels: list
+    colors: str
+    state: tuple = HOME
+
+    def read(self):
+        readings = "".join(self.state[i] for i in self.ports)
+        return readings.translate(str.maketrans(FACES, self.colors))
+
+    def press(self, button):
+        self.state = TURN[self.labels[button]](self.state)
+        return self.read()
+
+    def truth(self):
+        # Oracle used only by the evaluator after learning.
+        return [[self.ports.index(MOVES[name][i]) for i in self.ports] for name in self.labels]
+
+
+def device(trial=None):
+    if trial is None:
+        return Device(PORTS, LABELS, FACES)
+
+    seed = (trial + 1) * 20261231
+
+    def shuffle(values):
+        nonlocal seed
+        pool = list(values)
+        result = []
+        while pool:
+            seed = (1664525 * seed + 1013904223) % (2**32)
+            result.append(pool.pop(len(pool) * seed // (2**32)))
+        return result
+
+    return Device(tuple(shuffle(range(54))), shuffle(BUTTONS), "".join(shuffle("012345")))

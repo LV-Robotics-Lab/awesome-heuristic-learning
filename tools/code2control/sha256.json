@@ -28,5 +28,19 @@
   "tasks/pen/lookahead.py": "25769395b534cfbe5b622cdfbafb39c4dfe49f2effc3faa2c387f05739321fa1",
   "tasks/pen/estimate.py": "45e2c1221b01138b7eb44f4e248f313b99f74637aaf527f21f900c9dca0611e5",
   "tasks/pen/open_plan.py": "d29741efda20f436c0d807cef63f06182ed175b6a5e3bee5c3ac3f3e890d3a35",
-  "tasks/scenes/base.mjb": "c8e7f83c2552225a2f46370e9b04e6d736e67bd8f725d709502a6dcf58fbcc7b"
+  "tasks/scenes/base.mjb": "c8e7f83c2552225a2f46370e9b04e6d736e67bd8f725d709502a6dcf58fbcc7b",
+  "tasks/cube/__init__.py": "fc2b49679bdbd5b32e14c489993fabd54ef6f422237618e5c51694d61299f9ce",
+  "tasks/cube/closed_loop.py": "f9a370ecce1eb578a6f728aad1d37dee9dab521f46315d104cae8f227744d4cf",
+  "tasks/cube/cores.py": "e63b68d85101e2ec1cb19cd12f55845b6df9b1891b23dedc686c0bb484f2f4a4",
+  "tasks/cube/estimate.py": "c0d98f33f0b998d992efdd7ee7b8695b45b88da670749630e4107c0ff1bf3487",
+  "tasks/cube/geometry.py": "185744005cf09a40349c69e53c5e02c0955e4025f950ca03d12de7ba2e1040eb",
+  "tasks/cube/skills.npz": "6f9e64a473cd395151d896edd07312d3992bd1260e7d885a053bcb32132ab7b5",
+  "tasks/cube/solver.py": "e2e5d572536535e30e632d5d8d141a490f1d0e881cdf5859ad1af41278edd319",
+  "tasks/cube/stickers.py": "c12a2844406a3cd0ef2e805d25043d0d86b6299954ca22b434e7b033fdcac3d7",
+  "tasks/cube/tables.npz": "81f9584423382845d49b8176911641f12681c61fed168a652c1c5984ebbebfdf",
+  "tasks/cube/task.py": "c8f3edeafd190219da38156f155efeb83197e590efff4212475fbb0c45654494",
+  "tasks/bulb/__init__.py": "fc2b49679bdbd5b32e14c489993fabd54ef6f422237618e5c51694d61299f9ce",
+  "tasks/bulb/closed_loop.py": "a01e3410469fe7006bceb181d7151c76c129b4620b6c3fa986633b0526d53b84",
+  "tasks/bulb/open_loop.py": "37852bcbea35ea4a33309f7bf440f749644f9defdd838b0dc3ee8aea40a1bef4",
+  "tasks/bulb/task.py": "2b0e5ea3f53d7a4a6960b1cdd28a6a84959f98467855d1ba1701d187c9773294"
 }

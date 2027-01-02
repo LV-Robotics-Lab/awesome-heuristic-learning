@@ -1,4 +1,5 @@
-export function trace(t,spec,pen,feedback){
+import {extraRows} from './more.js';
+export function trace(t,spec,pen,feedback,bulb,cube){
   const rad=v=>v.toFixed(4)+' rad',mm=v=>(1000*v).toFixed(1)+' mm';
   const duration=v=>v+' ms',integer=v=>String(v);
   const format={
@@ -31,7 +32,7 @@ export function trace(t,spec,pen,feedback){
     23:t('Read the zero-based command index. The controller ignores both ball poses.','读取从零开始的指令编号。这套控制器忽略两个球的位姿。'),
     24:t('Advance one step. After the approach, repeat 43 commands every 0.86 seconds.','推进一步，入场动作结束后每 0.86 秒重复 43 条指令。')
   };
-  const rows=[
+  const rows=bulb||cube?extraRows(t,spec,cube,feedback):[
     ['observe','q, = errors.see(w.q.copy())',mm,
       t('Input is a vector of 22 joint angles followed by position and quaternion for each object. The readout shows the first object’s observed height.','输入向量先给出 22 个关节角，再给出每个物体的位置和四元数。读数为第一个物体的观测高度。')],
     ...spec.lines.map(([i,line])=>[i,line,format[i],notes[i]]),

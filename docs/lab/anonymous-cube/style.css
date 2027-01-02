@@ -1,0 +1,49 @@
+.anonymous-cube .stage-head{display:flex;align-items:center}
+.anonymous-cube .ac-phase{margin-left:auto;color:#a5e8cb;font:13px var(--mono);white-space:nowrap}
+.anonymous-cube .ac-plan,.anonymous-cube .ac-home{color:#cad8ce;background:#212c27;border:1px solid #43534a;border-radius:6px;font:500 12px system-ui;padding:5px 8px}
+.anonymous-cube .ac-plan:hover,.anonymous-cube .ac-home:hover{border-color:#9fcab4;color:#fbfffa}
+.anonymous-cube .rv-main{
+  display:grid;grid-template-columns:minmax(0,1.52fr) minmax(176px,1fr);
+  background:radial-gradient(ellipse at 30% 30%,#293832 0,#151c19 63%,#121713);
+}
+.ac-space{min-width:0;min-height:0;position:relative}
+.ac-space canvas{position:absolute;inset:6% 0 9%;width:100%;height:85%;touch-action:none;cursor:grab;outline:none}
+.ac-space canvas:active{cursor:grabbing}
+.ac-space .ac-home{position:absolute;top:11px;left:13px;font-size:11px}
+.ac-space .ac-tag{position:absolute;bottom:5%;left:0;width:100%;text-align:center;color:#fee2ca;font:14px var(--mono);white-space:pre}
+.ac-port{display:grid;align-content:center;gap:8px;min-width:0;max-width:330px;width:100%;padding:8px clamp(12px,1.3vw,22px) 14px 2px;justify-self:center}
+.ac-k{font:500 13px/1.3 system-ui;color:#e5ede6;display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap}
+.ac-k output{font:11px var(--mono);color:#a9c7b9}
+.ac-now,.ac-goal{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;padding-bottom:6px}
+.ac-now i,.ac-goal i{height:clamp(8px,1vw,14px);background:#2b3732;border-radius:2px}
+.ac-changed{outline:1px solid #fbfffc;outline-offset:1px}
+.ac-buttons{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.ac-buttons>div{border-radius:4px;background:#25332d;position:relative;overflow:hidden;color:#e5ece5;text-align:center;font:12px/24px var(--mono)}
+.ac-buttons i{position:absolute;bottom:0;left:0;height:2px;background:#90afaa}
+.ac-buttons .ac-done i{background:#71dca9}
+.ac-buttons .ac-current{background:#fc8b54;color:#171510;font-weight:700}
+.ac-buttons .ac-current i{background:#ffdfba}
+.anonymous-cube .rv-row .statement code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@container stage (max-width:460px){
+  .anonymous-cube .rv-main{grid-template-columns:minmax(0,1fr) 148px}
+  .anonymous-cube .ac-phase{font-size:11px}
+  .anonymous-cube .stage-head select{font-size:11px;padding-inline:5px}
+  .anonymous-cube .ac-plan{font-size:11px;padding-inline:6px}
+  .ac-space .ac-tag{font-size:11px;bottom:12%}
+  .ac-port{gap:7px;padding:8px 10px 10px 2px}
+  .ac-k{font-size:11px}
+  .ac-k output{font-size:10px}
+  .ac-buttons{gap:3px}
+  .ac-buttons>div{font-size:11px}
+  .ac-now i,.ac-goal i{height:11px}
+}
+@container stage (max-width:330px){
+  .anonymous-cube .rv-main{grid-template-columns:minmax(0,1fr) 134px}
+  .ac-k output{font-size:9px}
+  .ac-space .ac-tag{font-size:10px}
+}
+.anonymous-cube .rv-row .rv-statement small{
+  display:flex;align-items:center;gap:8px;justify-content:space-between;min-width:0
+}
+.anonymous-cube .rv-row .rv-statement output{font:11px/1.35 var(--mono);color:#aee2c7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.anonymous-cube .rv-row.on .rv-statement output{color:#ffe6ce}

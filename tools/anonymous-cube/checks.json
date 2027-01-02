@@ -1,0 +1,106 @@
+{
+  "commit": "def58a55827b4f164a43f873cc81789b8b82a093",
+  "pyodide": "314.0.8",
+  "matched": 11,
+  "cases": [
+    {
+      "wiring": -1,
+      "probes": 31,
+      "turns": 106,
+      "events": 209,
+      "sha256": "8b7a0ff50b7ecd63fc1fd1c0bb48ed121f2b67d75b836840567ef103dbe05e71",
+      "solved": true,
+      "mappings": 648
+    },
+    {
+      "wiring": 0,
+      "probes": 31,
+      "turns": 76,
+      "events": 179,
+      "sha256": "d84bbac0cfb82d3fc58677bb986ea6e89f6d3937ff34b76416af032f84639b65",
+      "solved": true,
+      "mappings": 648
+    },
+    {
+      "wiring": 1,
+      "probes": 32,
+      "turns": 135,
+      "events": 241,
+      "sha256": "6fb4d06b00eb0a5cdbfd96fe1625066a30661b48c38a1cc93af74e2181941ad6",
+      "solved": true,
+      "mappings": 648
+    },
+    {
+      "wiring": 2,
+      "probes": 26,
+      "turns": 105,
+      "events": 193,
+      "sha256": "be35e46faad9643dc90ed2de4d1feb72963f30720692f5efd8fae778b6d29ee6",
+      "solved": true,
+      "mappings": 648
+    },
+    {
+      "wiring": 3,
+      "probes": 27,
+      "turns": 162,
+      "events": 253,
+      "sha256": "312852f1cebcb784cd456d16ff979eebea333a2b1dfa19ad0a9a04beca549e57",
+      "solved": true,
+      "mappings": 648
+    },
+    {
+      "wiring": 4,
+      "probes": 28,
+      "turns": 115,
+      "events": 209,
+      "sha256": "46656b06af6aa69b8db1270cf41eb463b61d31691cc1d96fbf3e44af366a8aaa",
+      "solved": true,
+      "mappings": 648
+    },
+    {
+      "wiring": 5,
+      "probes": 30,
+      "turns": 103,
+      "events": 203,
+      "sha256": "efd71ac32341ee98b86b6fe4e2550aae1e0a289b1048abe5397922ae6d600738",
+      "solved": true,
+      "mappings": 648
+    },
+    {
+      "wiring": 6,
+      "probes": 27,
+      "turns": 102,
+      "events": 193,
+      "sha256": "cf95fb2f62426e6a0495460883360d68cbcca825c30e0b89d35de5ef3c8eb72a",
+      "solved": true,
+      "mappings": 648
+    },
+    {
+      "wiring": 7,
+      "probes": 30,
+      "turns": 109,
+      "events": 209,
+      "sha256": "53aa1b9574ef9def02c95cc5071cc86c2a63091b032875a25b293caa932dffd7",
+      "solved": true,
+      "mappings": 648
+    },
+    {
+      "wiring": 8,
+      "probes": 33,
+      "turns": 112,
+      "events": 221,
+      "sha256": "e5ae74c3554958a488683d7111c51a289498cd292a29c6a0d55e5a4c73c9ce8d",
+      "solved": true,
+      "mappings": 648
+    },
+    {
+      "wiring": 9,
+      "probes": 28,
+      "turns": 117,
+      "events": 211,
+      "sha256": "4b7b43e26738fa6b8fdba6810de3850fc578d21112539bbd717d7180743fbe57",
+      "solved": true,
+      "mappings": 648
+    }
+  ]
+}

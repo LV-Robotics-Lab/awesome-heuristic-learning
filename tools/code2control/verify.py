@@ -12,7 +12,7 @@ TICKS = [1, 2, 4, 10, 20]
 
 def reference(skill, policy, world, seed):
     from code2control.play import trial, find, program
-    name = 'pen' if skill == 'pen' else 'balls'
+    name = skill.split('_')[0]
     frames = []
 
     def record(w, task):
@@ -46,13 +46,16 @@ def main():
             native = reference(skill, policy, world, int(seed))
         result = native['result']
         assert result['seed'] == int(seed)
-        for field in ['success', 'fell', 'seconds']:
+        # The cube's job scheduler includes actual solver wall time.
+        for field in (['success', 'fell'] if skill=='cube' else ['success', 'fell', 'seconds']):
             assert browser['score'][field] == result[field], (key, field)
         delta = np.zeros(3)
         for k in TICKS:
             n = next(item for item in native['frames'] if item['k'] == k)
             b = next(item for item in browser['frames'] if item['k'] == k)
-            nq = n['q'][:25] + n['q'][29:32]
+            q = n['q']
+            nq = q[:22] + q[24:27] if skill.startswith('bulb') else q[:25]
+            if skill.startswith('balls'):nq += q[29:32]
             dq = np.abs(np.asarray(b['q']) - nq)
             du = np.abs(np.asarray(b['u']) - n['u'])
             delta = np.maximum(delta, [max(dq[:22]), max(dq[22:]), max(du)])

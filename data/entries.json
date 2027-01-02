@@ -12167,8 +12167,8 @@
       "22 关节灵巧手在仿真中转笔、盘双球、拧下灯泡和还原魔方。改变关节偏差和摩擦后，作者报告自家固定转笔程序的成功率为 1%，加入反馈的版本为 97%。"
     ],
     "detail": [
-      "The gallery runs both sizes of ball and the pen. The controllers read joint angles and object poses from MuJoCo at 50 Hz. In a separate test with delayed, noisy observations and missed commands, the pen reached 82%, the 40 mm and 34 mm balls 70% and 63%, the bulb 99% and the cube 91%.",
-      "网页可运行两种球径的双球和转笔。控制器每秒从 MuJoCo 读取 50 次关节角度和物体位姿。另一组测试模拟了观测延迟、噪声和指令丢失，转笔成功率为 82%，40 毫米和 34 毫米双球分别为 70% 和 63%，拧灯泡为 99%，还原魔方为 91%。"
+      "The controller reads joint angles and object poses at 50 Hz. Try two ball sizes, a pen, four bulb settings and one-handed cube solving. In a separate test with delayed, noisy observations and missed commands, the pen reached 82%, the 40 mm and 34 mm balls 70% and 63%, the bulb 99% and the cube 91%.",
+      "可试两种球径的双球、转笔、四种灯泡和单手还原魔方。控制器每秒从 MuJoCo 读取 50 次关节角度和物体位姿。另一组测试模拟了观测延迟、噪声和指令丢失，转笔成功率为 82%，40 毫米和 34 毫米双球分别为 70% 和 63%，拧灯泡为 99%，还原魔方为 91%。"
     ],
     "note": [
       "Ropeway reports 128 trials per condition for the pen and each ball size, 512 for the bulb and 96 for the cube. All tests used simulated state. A separate comparison put Weng’s 365-byte pen routine at 86% in the nominal model and 24% with mismatch.",
@@ -13932,6 +13932,146 @@
       "why": [
         "The author calls the Rust search heuristic learning. It keeps high-scoring programs after games. The description does not document a coding agent rewriting the rules.",
         "作者将 Rust 程序搜索称为启发式学习。搜索根据游戏得分保留表现好的程序，公开说明未记录编程智能体重写规则的过程。"
+      ]
+    }
+  },
+  {
+    "id": "sponge-rotation",
+    "category": "control",
+    "name": [
+      "In-hand sponge rotation",
+      "掌心向下翻海绵"
+    ],
+    "author": "Hongyu Xia and Pengkun Wei",
+    "year": 2027,
+    "summary": [
+      "After a half-turn, the fingers must reposition without turning the sponge back. The controller checks fresh camera observations before shifting its grip.",
+      "海绵翻过半圈后，手指要重新找支点，还得避免把海绵翻回去。换指前，控制器先检查相机是否给出了新的观测。"
+    ],
+    "links": {
+      "Code": "https://github.com/xiahy23/hl-sponge-rotation/tree/ea6f03dceb4619f072c975819fea7c4d6e895c6c",
+      "Controller": "https://github.com/xiahy23/hl-sponge-rotation/blob/ea6f03dceb4619f072c975819fea7c4d6e895c6c/policy.py",
+      "Simulator": "https://github.com/xiahy23/hl-sponge-rotation/blob/ea6f03dceb4619f072c975819fea7c4d6e895c6c/simulator.py",
+      "Scoring": "https://github.com/xiahy23/hl-sponge-rotation/blob/ea6f03dceb4619f072c975819fea7c4d6e895c6c/evaluate.py",
+      "Trials": "https://github.com/xiahy23/hl-sponge-rotation/blob/ea6f03dceb4619f072c975819fea7c4d6e895c6c/data/proxy.jsonl",
+      "Revisions": "https://github.com/xiahy23/hl-sponge-rotation/blob/ea6f03dceb4619f072c975819fea7c4d6e895c6c/docs/participation.zh.md",
+      "Evidence": "https://github.com/xiahy23/hl-sponge-rotation/blob/ea6f03dceb4619f072c975819fea7c4d6e895c6c/docs/evidence.md",
+      "Field notes": "https://xiahy23.github.io/blog/hl-sponge/",
+      "中文": "https://xiahy23.github.io/blog/hl-sponge/zh.html"
+    },
+    "detail": [
+      "In four hardware development runs, R60 accepted 0, 3, 1 and 2 consecutive handoffs. The three-handoff run left the workspace. Earlier sessions included human assistance. With the supplied simulation geometry, R60 achieved one verified half-turn in 1/10 trials and ten full turns in 0/10. The hardware perception stack used learned models.",
+      "R60 的四次真机开发试验中，控制器依次判定连续换指成功 0、3、1 和 2 次。完成三次的那局随后越出工作区。早期试验有人工协助。用公开的简化几何仿真，R60 在 10 局中有 1 局经独立判定翻过半圈，没有一局达到十整圈。真机感知环节使用了学习模型。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/xiahy23/hl-sponge-rotation/tree/ea6f03dceb4619f072c975819fea7c4d6e895c6c",
+      "why": [
+        "Xia and Codex changed timing and finger support after failed hardware handoffs. Prior reinforcement learning runs and offline queries to learned policies also informed development.",
+        "Xia 与 Codex 根据真机换指失败的情况调整时序和各指支撑方式。开发过程也参考了之前的强化学习试验和对已训练策略的离线查询。"
+      ]
+    }
+  },
+  {
+    "id": "omok-hl",
+    "category": "games",
+    "name": [
+      "Omok · Five in a row",
+      "Omok 自由规则五子棋"
+    ],
+    "author": "sjjeong94",
+    "year": 2027,
+    "summary": [
+      "On a 15×15 board, the player searches for forced wins and uses patterns learned from self-play to evaluate quieter positions.",
+      "在 15×15 棋盘上，程序搜索强制获胜的着法，再用自对弈中学到的棋形评估威胁较少的局面。"
+    ],
+    "links": {
+      "Code": "https://github.com/sjjeong94/omok-hl/tree/cbdf3e07d179933817f3ad0f45649bf78c205257",
+      "Pilot": "https://github.com/sjjeong94/omok-hl/blob/cbdf3e07d179933817f3ad0f45649bf78c205257/docs/stage1-pilot/README.md",
+      "Revisions": "https://github.com/sjjeong94/omok-hl/blob/cbdf3e07d179933817f3ad0f45649bf78c205257/docs/stage1-pilot/rounds.md",
+      "Player": "https://github.com/sjjeong94/omok-hl/blob/cbdf3e07d179933817f3ad0f45649bf78c205257/players/pilot/round-005/engine.py",
+      "Tables": "https://github.com/sjjeong94/omok-hl/blob/cbdf3e07d179933817f3ad0f45649bf78c205257/players/pilot/round-005/tables.json",
+      "Results": "https://github.com/sjjeong94/omok-hl/blob/cbdf3e07d179933817f3ad0f45649bf78c205257/results/pilot/round-005-vs-round-000.json"
+    },
+    "detail": [
+      "In a 200-game match against round 0, the round 5 Python player won 161, drew 4 and lost 35. Counting each draw as half a point gives 81.5%. The pilot ended after six rounds. These results apply to the pilot and its starting opponent.",
+      "第 5 轮 Python 程序与第 0 轮对弈 200 局，取得 161 胜、4 和、35 负。和棋按半分计，得分率为 81.5%。试验完成六轮后结束，这组结果只比较试验版与其初版。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/sjjeong94/omok-hl/blob/cbdf3e07d179933817f3ad0f45649bf78c205257/docs/stage1-pilot/README.md",
+      "why": [
+        "A coding agent revised search and position evaluation after reviewing local games and aggregate opponent scores. Neural players served as opponents during development.",
+        "编程智能体根据本地棋局和对手评测汇总分数修改搜索和局面评估。开发期间有神经网络棋手充当对手。"
+      ]
+    }
+  },
+  {
+    "id": "photo-gate",
+    "category": "recognition",
+    "name": [
+      "Cat or dog under changing light",
+      "光照变化下的猫狗识别"
+    ],
+    "author": "shohuku",
+    "year": 2027,
+    "summary": [
+      "Each edit faces the same photos as the previous version. An evening classifier raised overall accuracy but lost too many cats, so the previous version stayed in use.",
+      "新旧程序在同一批照片上比较。有次修改提高了黄昏照片的总体准确率，却漏掉了太多猫，因此保留了上一版。"
+    ],
+    "links": {
+      "Code": "https://github.com/shohuku/heuristic-learning-as-code/tree/cf47a2281a2ebc461b1af6183706e18b46a1f937",
+      "Experiment": "https://github.com/shohuku/heuristic-learning-as-code/blob/cf47a2281a2ebc461b1af6183706e18b46a1f937/examples/photos/README.md",
+      "Classifier": "https://github.com/shohuku/heuristic-learning-as-code/blob/cf47a2281a2ebc461b1af6183706e18b46a1f937/examples/photos/ledger/champion/policy.py",
+      "Trials": "https://github.com/shohuku/heuristic-learning-as-code/blob/cf47a2281a2ebc461b1af6183706e18b46a1f937/examples/photos/ledger/trials.jsonl",
+      "Test": "https://github.com/shohuku/heuristic-learning-as-code/blob/cf47a2281a2ebc461b1af6183706e18b46a1f937/examples/photos/ledger/holdout_games.csv",
+      "Image shifts": "https://github.com/shohuku/heuristic-learning-as-code/blob/cf47a2281a2ebc461b1af6183706e18b46a1f937/examples/photos/world.py"
+    },
+    "detail": [
+      "The program fits 8,000 clear photos. Of 14 proposed edits, 10 passed. The author reports final accuracy of 86% in clear light, 82% at dusk, 79% at night and 82% with a rotated view. The changed conditions are synthetic. The comparison step uses labels and reuses photos across rounds. Training image descriptors occupy 461 MB.",
+      "程序用 8,000 张明亮照片拟合，14 次修改有 10 次通过。作者报告最终版在明亮、黄昏、夜间和相机侧翻条件下准确率分别为 86%、82%、79% 和 82%。后三种条件由程序合成。版本比较会使用标签，且不同轮次会复用照片。训练图像描述符占 461 MB。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/shohuku/heuristic-learning-as-code/blob/cf47a2281a2ebc461b1af6183706e18b46a1f937/examples/photos/README.md",
+      "why": [
+        "The language model revised a Python classifier, testing changes to patch features, contrast and orientation against previous versions. It also wrote the image transformations used in evaluation.",
+        "语言模型修改 Python 分类程序，把局部特征、对比度和方向处理的改动同旧版对照测试。评测使用的图像变换也由它编写。"
+      ]
+    }
+  },
+  {
+    "id": "tinyvision-walker",
+    "category": "recognition",
+    "name": [
+      "TinyVision · Walker",
+      "TinyVision 行人跟踪"
+    ],
+    "author": "DongquanZheng",
+    "year": 2027,
+    "summary": [
+      "Walker keeps a pedestrian’s identity across video frames by combining a HOG detector, a linear SVM and motion estimates from the torso.",
+      "Walker 结合方向梯度直方图、线性支持向量机和躯干光流，在连续画面中维持行人身份。"
+    ],
+    "links": {
+      "Code": "https://github.com/DongquanZheng/TinyVision/tree/d28706039c3ca143624af91d963565328a83852e",
+      "Tracker": "https://github.com/DongquanZheng/TinyVision/blob/d28706039c3ca143624af91d963565328a83852e/tinyvision_walk/walker.py",
+      "Changes": "https://github.com/DongquanZheng/TinyVision/blob/d28706039c3ca143624af91d963565328a83852e/tinyvision_walk/learn.py",
+      "Development": "https://github.com/DongquanZheng/TinyVision/blob/d28706039c3ca143624af91d963565328a83852e/experiments/walk/development/learn.json",
+      "Scores": "https://github.com/DongquanZheng/TinyVision/blob/d28706039c3ca143624af91d963565328a83852e/experiments/walk/scores.json",
+      "Protocol": "https://github.com/DongquanZheng/TinyVision/blob/d28706039c3ca143624af91d963565328a83852e/experiments/walk/protocol.md",
+      "Project": "https://dongquanzheng.github.io/TinyVision/"
+    },
+    "detail": [
+      "The developer retained 16 of 44 changes on five MOT15 clips. With the code frozen, Walker scored 31.32% IDF1 and 26.94% HOTA on clips from seven other videos in the labeled MOT17 and MOT20 training sets. The comparison uses the same detections for each tracker. The reported 24 KB includes Python and SVM weights, excluding libraries.",
+      "作者在 5 段 MOT15 视频上测试 44 项改动，保留了 16 项。冻结程序后，从带标注的 MOT17 和 MOT20 训练集中另取 7 个视频的片段，IDF1 为 31.32%，HOTA 为 26.94%。各跟踪器使用相同的检测结果。约 24 KB 包含 Python 代码与支持向量机权重，不含依赖库。"
+    ],
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/DongquanZheng/TinyVision/tree/d28706039c3ca143624af91d963565328a83852e",
+      "why": [
+        "The author describes heuristic learning and publishes paired tests of candidate changes. The released script enumerates the changes and logs gains and regressions by frame. It does not establish who proposed each edit.",
+        "作者称此为启发式学习，公开了候选修改的对照实验。脚本列出待测改动并逐帧记录改善和退步，未说明每项修改由谁提出。"
       ]
     }
   }

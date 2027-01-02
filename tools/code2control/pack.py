@@ -28,6 +28,9 @@ def main(src):
                   ['__init__.py','task.py','open_loop.py','closed_loop.py','motions.npz']]
     files += ['tasks/balls/open_motion.npy']
     files += ['tasks/pen/'+n+'.py' for n in ['cores','poses','lookahead','estimate','open_plan']]
+    files += ['tasks/bulb/'+n+'.py' for n in ['__init__','task','open_loop','closed_loop']]
+    files += ['tasks/cube/'+n+'.py' for n in ['__init__','task','closed_loop','stickers','estimate','geometry','solver','cores']]
+    files += ['tasks/cube/skills.npz','tasks/cube/tables.npz']
     hashes = {p:stamp((src/p).read_bytes())[1] for p in files + ['tasks/scenes/base.mjb']}
     assert hashes == json.loads((HERE/'sha256.json').read_text())
     sys.path.insert(0,str(src))
@@ -42,8 +45,8 @@ def main(src):
         base=None
         fixtures={'rev':REV,'scenes':{}}
         inputs={}
-        for variant in ['pen','balls_40','balls_34']:
-            name='pen' if variant=='pen' else 'balls'
+        for variant in ['pen','balls_40','balls_34','bulb','bulb_thin','bulb_thick','bulb_stiff','cube']:
+            name=variant.split('_')[0]
             task=find(name)
             w=task.Plant(variant)
             m=w.m
@@ -54,18 +57,22 @@ def main(src):
                 fixtures['base']=save('pen.bin',base)
             else:
                 offsets=[]
-                for mask in [m.geom_contype,m.geom_conaffinity]:
+                for mask in ([m.geom_contype,m.geom_conaffinity] if name=='balls' else []):
                     raw=mask.tobytes()
                     assert data.count(raw)==1
                     offsets.append(data.index(raw))
                 fixtures['scenes'][variant]={'binary':stamp(data),'delta':save(variant+'.bin',delta(base,data)), 'offsets':offsets}
             starts={}
-            for policy in ['closed_loop','open_loop']:
+            scrambles=[]
+            for policy in (['closed_loop'] if name=='cube' else ['closed_loop','open_loop']):
                 q=[]
                 for seed in range(8):
                     p=make(program(name,policy),seed,variant)
                     pose=torch.tensor(waiting_pose(p,w.joints),dtype=torch.float32)[None]
                     g=torch.Generator().manual_seed(seed)
+                    if name=='cube':
+                        task(w,g)  # consumes the scramble draws before sampling the pose
+                        scrambles.append(w.extra()[0].tolist())
                     q.append(task.start(w,pose,g)[0].numpy().tolist())
                 starts[policy]=q
             inputs[variant]=dict(starts=starts,nq=m.nq,nv=m.nv,ngeom=m.ngeom,free=w.free,free_v=w.free_v,
@@ -73,9 +80,19 @@ def main(src):
                 names=[m.body(i).name for i in range(m.nbody)],
                 **{k:getattr(m,k).tolist() for k in ['geom_bodyid','geom_contype','geom_conaffinity',
                     'geom_friction','geom_size','jnt_range']})
+            if name=='bulb':
+                inputs[variant].update(qpos0=m.qpos0.tolist(),body_pos=m.body_pos.tolist(),
+                    geoms={m.geom(i).name:i for i in range(m.ngeom) if m.geom(i).name})
+            if name=='cube':
+                from tasks.cube import stickers
+                inputs[variant]['scrambles']=scrambles
+                inputs[variant]['book']={n:getattr(stickers,n).tolist() for n in ['NAME','FRAME','TURN','QUAT']}
+                for key in ['skills','tables']:
+                    fixtures[key]=save(key+'.bin',(src/('tasks/cube/'+key+'.npz')).read_bytes())
         b=io.BytesIO()
         with zipfile.ZipFile(b,'w') as out:
             for p in files:
+                if p.startswith('tasks/cube/') and p.endswith('.npz'):continue
                 out.writestr(zipfile.ZipInfo(p), (src/p).read_bytes())
             out.writestr(zipfile.ZipInfo('inputs.json'),json.dumps(inputs,separators=(',',':')))
         fixtures['pack']=save('controllers.bin',b.getvalue())

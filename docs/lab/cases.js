@@ -32,7 +32,8 @@ window.labCases = {
   dexcuber:['DexCuber','双手魔方','Wuji × 2','CFOP','physics'],
   'myo-reach':['MyoSuite','肌肉控制','MyoHand','39 muscles','physics'],
   ball:['In-hand skills','掌内操作','BrainCo Revo3','103 B','physics'],
-  go63:['19×19 Go','围棋','19×19 Go','6.3 final','match'],
+  'omok-hl':['Gomoku','五子棋','Omok','15×15','omok-hl'],
+  go63:['Go & Gomoku','围棋与五子棋','19×19 Go','6.3 final','match'],
   morue:['Chess','国际象棋','Morue','Rust','chess'],
   'chess-sense':['ChessSense','ChessSense','ChessSense','C++','chess'],
   'microduck-boogie':['Microduck · Dance','Microduck · 跳舞','Itay Kadosh','244 B · 50 Hz','microduck-boogie'],
@@ -163,6 +164,7 @@ window.labCases = {
   skydio:['Skydio X2 flips','Skydio X2 连续前翻','Skydio X2','236 B','skydio'],
   promptpo:['PromptPO','PromptPO','Hatgis-Kessell & Brunskill','Gymnasium v5','promptpo'],
   envpool:['MuJoCo','MuJoCo','MuJoCo','EnvPool 1.4','physics'],
+  'anonymous-cube':['Anonymous Cube','匿名魔方','the0cp','997 B','anonymous-cube'],
   'star-ferry':['Star Ferry','星际摆渡','ai2x','8 B','star-ferry'],
   rps:['Rock paper scissors','石头剪刀布','muto404','19 B','rps'],
 };

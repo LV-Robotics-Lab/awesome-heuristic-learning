@@ -1,0 +1,64 @@
+"""Learn one device in place and solve the cube left by exploration."""
+import argparse
+from dataclasses import dataclass
+from typing import Callable
+
+import cube
+import small
+
+
+@dataclass
+class Run:
+    probes: list[int]
+    frames: list[str]
+    plan: list[int]
+    solve: Callable[[str], list[int]]
+
+
+def run(scramble=cube.EXAMPLE, trial=None, controller=small.f):
+    machine = cube.device(trial)
+    goal = machine.read()
+    machine.state = cube.scrambled(scramble)
+    probes = []
+    frames = [machine.read()]
+
+    def press(button):
+        if len(probes) == 500:
+            raise RuntimeError(f"Probe budget exceeded on trial {trial}")
+        probes.append(button)
+        frames.append(machine.press(button))
+        return frames[-1]
+
+    solve = controller(goal, frames[0], press)
+    plan = solve(frames[-1])
+    for button in plan:
+        machine.press(button)
+    if machine.state != cube.HOME or solve(goal) != []:
+        raise AssertionError(f"Failed to solve trial {trial}")
+
+    # Reconstruct the compact learner's 12 x 54 predictions from the live transcript.
+    history = [[(" " * 54,) * 2] for _ in cube.BUTTONS]
+    for i, button in enumerate(probes):
+        history[button].append((frames[i], frames[i + 1]))
+    if [perm for _, perm in small.h(history, frames[-1])] != machine.truth():
+        raise AssertionError(f"Wrong learned permutations on trial {trial}")
+    return Run(probes, frames, plan, solve)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("scramble", nargs="?", default=cube.EXAMPLE, help="Quoted 3x3 move sequence")
+    parser.add_argument("--trial", type=int, help="Generate a different wiring using this index")
+    args = parser.parse_args()
+    unknown = [name for name in args.scramble.split() if name not in cube.MOVES]
+    if unknown:
+        parser.error(f"Unknown move {unknown[0]!r}. Use URFDLB with optional ' or 2.")
+    session = run(args.scramble, args.trial)
+    print(f"Probes {len(session.probes)}  Solution {len(session.plan)}  Solved True")
+    print("Learned 648/648 sticker mappings")
+    print("Probes  ", *session.probes)
+    print("Solution", *session.plan)
+
+
+if __name__ == "__main__":
+    main()

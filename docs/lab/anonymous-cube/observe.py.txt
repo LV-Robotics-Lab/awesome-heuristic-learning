@@ -1,0 +1,103 @@
+"""Pause the upstream generators at statements and record their actual function calls."""
+import ast, json, sys, types
+
+class Stops(ast.NodeTransformer):
+    def __init__(self, name):
+        self.name = name
+        self.stops = {'demo': {23,33,35,43}, 'small': {11,13,14,15,18,27,30}}.get(name,set())
+
+    def visit_Assign(self, node):
+        if self.name == 'demo' and node.lineno == 32:
+            # The controller can now pause between two calls to press.
+            assert isinstance(node.value, ast.Call) and node.value.func.id == 'controller'
+            node.value = ast.YieldFrom(node.value)
+        return self.generic_visit(node)
+
+    def visit_FunctionDef(self, node):
+        self.generic_visit(node)
+        if node.name in ('run','press','read','scrambled','device','truth','S','h','f'):
+            node.body.insert(0,ast.parse('_entered()').body[0])
+        return node
+
+    def visit(self,node):
+        out = super().visit(node)
+        if isinstance(node, ast.stmt) and node.lineno in self.stops and not (node.lineno==27 and isinstance(node,ast.Expr)):
+            return [out, ast.parse('yield _checkpoint(%d)'%node.lineno).body[0]]
+        return out
+
+def _stack(frame):
+    path = []
+    while frame and frame.f_code.co_filename in ('demo.py','small.py','cube.py'):
+        name = frame.f_code.co_name
+        if frame.f_code.co_filename=='cube.py' and 'self' in frame.f_locals:
+            name = 'Device.'+name
+        path.insert(0,name)
+        frame=frame.f_back
+    return ' › '.join(path)
+
+def _entered():
+    f = sys._getframe(1)
+    # S is called for large batches of adjacent pairs. Reuse the path when
+    # the caller and function match, without enumerating hundreds of thousands of strings.
+    key = (f.f_code,f.f_back.f_code)
+    if _calls and _calls[-1][0]==key:
+        _calls[-1][2]+=1
+    else:
+        _calls.append([key,_stack(f),1])
+
+def _checkpoint(line):
+    f = sys._getframe(1)
+    outer = f.f_code.co_filename == 'demo.py'
+    run = f if outer else f.f_back
+    d = run.f_locals
+    m = d['machine']
+    if line==23:
+        _state.update(goal=d['goal'],lights=d['frames'][0],probe=0,turn=0,entries=0,
+                      counts=[0]*12,cycle=0)
+    if not outer:
+        x = f.f_locals
+        if line==11:
+            counts = [len(set(p)) for p in x['G']]
+            _state.update(counts=counts,chosen=None,cycle=len(d['probes'])+1,priorities=list(x['Q']))
+        if line==13:
+            _state['chosen']=x['k']
+        if line==14:
+            _state.update(lights=x['s'],probe=len(d['probes']))
+        if line==15:
+            _state['groups']=len(set(map(tuple,x['M'])))
+        if line in (27,30):
+            _state['entries']=len(x['T'])
+    if line==33:
+        _state.update(total=len(d['plan']),chosen=None)
+    if line==35:
+        # Reading the lights here is for the display, outside the controller.
+        _state.update(turn=_state['turn']+1,chosen=d['button'],cycle=_state['cycle']+1)
+        _state['lights']=''.join(m.state[i] for i in m.ports).translate(str.maketrans(cube.FACES,m.colors))
+    row = dict(_state, pos=line+40 if outer else (31 if line==30 else line), owner=_stack(f),
+               state=''.join(m.state).translate(str.maketrans(cube.FACES,m.colors)),
+               calls=[dict(path=k,n=v) for _,k,v in _calls], last=line==43)
+    if line in (14,35):
+        row['motion']=m.labels[row['chosen']]
+        row['changed']=sum(x!=y for x,y in zip(_state['lights'],_state['previous']))
+    if line in (14,35,23):
+        _state['previous']=_state['lights']
+    _calls.clear()
+    return json.dumps(row,separators=(',',':'))
+
+def install(files):
+    global demo, cube
+    for name,text in json.loads(files).items():
+        module = sys.modules[name]=types.ModuleType(name)
+        env=module.__dict__
+        env.update(_entered=_entered,_checkpoint=_checkpoint)
+        tree=ast.fix_missing_locations(Stops(name).visit(ast.parse(text)))
+        exec(compile(tree,name+'.py','exec'),env)
+    demo,cube=sys.modules['demo'],sys.modules['cube']
+
+def start(trial):
+    global _state,_calls,iterator
+    _state,_calls={},[]
+    iterator=demo.run(trial=None if trial<0 else trial)
+
+def step():
+    return next(iterator)

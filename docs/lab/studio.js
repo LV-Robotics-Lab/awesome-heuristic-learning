@@ -1,4 +1,5 @@
-import {tables} from './tables.js?v=twogrips1';
+import {tables} from './tables.js?v=omok1';
+import {dexObjects} from './code2control/paint.js';
 import {sawyerStage} from './hl15mw/stage.js';
 import {adroitStage} from './adroit/studio.js';
 import {paintColor} from './jepa3d/stage.js';
@@ -87,7 +88,7 @@ function shapeOf(o,meshes,id,scene){
     obj.castShadow=obj.receiveShadow=true;
   }
   if(id==='envpool')paintLink(obj,o,scene);
-  if((id==='pen'||id==='code2control')&&o.type===5){
+  if((id==='pen'||(id==='code2control'&&scene!=='c2bulb'))&&o.type===5){
     // Paint bands only. Collision shape and mass come directly from the MJB.
     for(const end of [-1,1])for(const [offset,len,c] of [[.008,.016,end===1?0x28292e:0xfff7e0],[.018,.002,0xffebd1],[.022,.001,0xffebd1]]){
       const ring=new T.Mesh(new T.CylinderGeometry(r*1.005,r*1.005,len+.0001,48).rotateX(PI/2),finish(c));
@@ -158,6 +159,7 @@ export function studio(view,id,initial){
   const targets=id==='motion'?motionTargets(scene,settings.order):
     id==='cyberdex'?cyberTouch(objects,view,()=>renderer.render(scene,camera)):
     id==='dex-keypoints'?handTargets(T,scene,view,()=>renderer.render(scene,camera)):
+    id==='code2control'?dexObjects(T,objects,initial.shapes,settings.scene):
     settings.letterGoals?letterTargets(T,scene,settings.letterGoals):null;
   const pivots=['cheetah','walker','hopper'].includes(settings.scene)?axles(scene,settings.scene):null;
   let followFloor=poolSurface(settings.scene,scene,renderer);

@@ -5,7 +5,7 @@ import {existsSync} from 'node:fs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
-const tasks=['pen','ball','go63','morue','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','evolved-nir','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','flow','battery53','patch-antenna','tanks','envpool','star-ferry','rps'];
+const tasks=['pen','ball','go63','morue','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','evolved-nir','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','flow','battery53','patch-antenna','tanks','envpool','anonymous-cube','star-ferry','rps'];
 const choices=[
   ['?chess=king&chessAt=last#morue','7,866'],['?chess=dev&chessN=53&chessAt=last#chess-sense','10,000'],
   ['#eight-arms','14,584'],['?eaPlan=proposal&eaArm=2&eaTarget=0&eaAt=6&eaMesh=1&eaView=touch#eight-arms','14,584'],
@@ -23,7 +23,7 @@ const choices=[
   ['#frontier-program','5,952'],['?frontierPair=18&frontierStep=1627#frontier-program','5,952'],
   ['?frontierVersion=feedback&frontierStep=5#frontier-program','5,952'],
   ['#drone-race-lab','7.602'],['?fishMode=blind#drone-race-lab','4.101'],
-  ['?sfRoute=997&sfTurn=25#star-ferry','600,000'],['?fashionIndex=12#fmnist-hl-reg','191'],
+  ['?omokBudget=512#omok-hl','40'],['?wiring=3#anonymous-cube','1,565'],['?sfRoute=997&sfTurn=25#star-ferry','600,000'],['?fashionIndex=12#fmnist-hl-reg','191'],
   ['?lidarCourse=corridor_3box&lidarSeed=813701#go2-lidar','211/220'],
   ['?task=fault&layout=21#tiny-hl','22/22'],['?task=cube&condition=shifted&layout=1#five3887','0.081°'],
   ['?task=reserve-47#nerogolf','23/24'],
@@ -88,7 +88,7 @@ const choices=[
   ['?grip=settle-skip&seed=845241#pen','620'],['?grip=rehearse&seed=845241#pen','384'],
   ['?grip=rehearse-base&seed=845241#pen','384'],
   ['#pen','6,144'],['#ball','210,000'],['?ballPolicy=card#ball','112,176'],['?ballPolicy=card&cardItem=halo#ball','112,176'],
-  ['?control=chairs&seed=74#envpool','349,468'],['#code2control','3.42'],['?c2Skill=pen&c2World=mismatch_late#code2control','3.42'],['#dex5s-pair','740.50'],['?slip=2&orbit=clock#dex5s-pair','740.50'],['?ballPolicy=91#ball','130,000'],['#dexcuber','1,944'],['#cyberdex','124'],['?dexMove=roll#cyberdex','124'],['#go63','105,412'],
+  ['?control=chairs&seed=74#envpool','349,468'],['#code2control','3.42'],['?c2Skill=bulb_stiff#code2control','31'],['?c2Skill=cube#code2control','31'],['?c2Skill=pen&c2World=mismatch_late#code2control','3.42'],['#dex5s-pair','740.50'],['?slip=2&orbit=clock#dex5s-pair','740.50'],['?ballPolicy=91#ball','130,000'],['#dexcuber','1,944'],['#cyberdex','124'],['?dexMove=roll#cyberdex','124'],['#go63','105,412'],
   ['?goRound=9&goCompare=8&goPly=8#go63','1,116'],['?player=62-selected&goRound=149&goCompare=148&goPly=8#go63','1,116'],['#rps','321,040'],['#g1walk','551,000'],['#g1-snowboard','5,166'],['#boneseed','8,700'],['#g1nav','270,652'],['?course=turn&navSeed=42#g1nav','67,663'],['#g1-996','93/96'],['#g1flip','2,016'],['#zero-nn-g1','355'],['#agendex','962'],['?graspScene=belt#agendex','219'],['?graspScene=bowl&seed=20001#agendex','219'],['#fivedemos','3,072'],
   ['#codefield','621'],['#backflip','400,000'],['#cifar100','72.07'],['#bottle-line-counter','104'],['#jepa-copula','128,536'],['?task=shuffle&layout=27#jepa-copula','54'],
   ['?task=stack#jepa-copula','496,860'],['?task=stack&revision=single&layout=28#jepa-copula','19.370'],

@@ -295,6 +295,18 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Over 20 seconds with no push or 0.5 m/s pushes, native MuJoCo and Chrome agree on 14 of 14 fall checks. Only Go1 with pushes fell, at 15.814 s. G1 trajectories diverged. Its final X with pushes was 6.543 m in Python and 6.366 m in Chrome.',
       '20 秒无横推和 0.5 m/s 横推两组共 14 例，原生 MuJoCo 和 Chrome 对跌倒的判断全部相同，仅受推的 Go1 在 15.814 秒跌倒。G1 轨迹有分叉，受推时原生和网页终点 X 为 6.543 米和 6.366 米。'),
     'walk977/README.md','walk977/browser.json');
+  if(id==='omok-hl')return row(t('Omok · 15×15 freestyle','五子棋 · 15×15 自由规则'),
+    t('The Python player checks immediate threats and searches the resulting positions. A line of five or more wins. Choose a side to play against it.',
+      'Python 棋手先检查迫近的威胁，再搜索后续局面。连成五子或更多就获胜。可选执黑或执白与它对弈。'),
+    t('At budgets of 128 and 512, browser self-play matched all 40 moves and search counts in two complete native Python games.',
+      '分别使用 128 和 512 的搜索预算，两盘完整自弈共 40 手，浏览器与原生 Python 的落点和搜索次数逐手一致。'),
+    'omok-hl/README.md','omok-hl/verified.json',t('Game records','对局记录'));
+  if(id==='anonymous-cube')return row(t('Anonymous Cube · 997 B','匿名魔方 · 997 B'),
+    t('Every press changes the cube. The solver sees only the solved and current sensor strips, plus the readings after each press.',
+      '每次按键都实际转动魔方。求解器只能读取目标、当前及按键后的颜色序列。'),
+    t('The original example takes 31 probes and 106 turns to restore the cube. Across 11 runs, all 1,565 button presses and their readings match the Python reference.',
+      '原例用了 31 次探测和 106 次还原。11 局共 1,565 次按键及其读数与 Python 参考实现一致。'),
+    'anonymous-cube/README.md','anonymous-cube/checks.json',t('Button checks','按键核对'));
   if(id==='go2-lidar')return row(t('Go2 · LiDAR navigation','Go2 · 激光雷达避障'),
     t('The planner casts 1,713 rays per scan at 10 Hz, filters out ground returns and scores candidate directions. The gait controller runs at 500 Hz.',
       '规划器每秒扫描十次，每次发射 1,713 条射线，滤掉地面回波后给候选方向打分。步态控制器以 500 Hz 运行。'),
@@ -1099,10 +1111,10 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
       '另加一组固定目标与 16 组新开局，逐步判定共 27,300 次，全部一致。同一观察下 39 路动作逐项相同。页面运行公开的控制器和响应表，作者未公开离线搜索过程。'),
     'myo-hand/README.md','myo-hand/episodes.csv',t('273 starts','273 组明细'));
   if(id==='code2control')return row(t('Code2Control · Dex5-S','Code2Control · Dex5-S'),
-    t('The hand has 22 actuated joints. Run Ropeway’s two controllers on the same seed. The feedback version simulates candidate actions from the observed state. The open-loop version follows a plan without further observations.',
-      '这只手有 22 个驱动关节。同一个种子下可切换 Ropeway 的两种控制器。闭环版本从观测到的状态试算候选动作，开环版本按计划运行，途中不再读取观测。'),
-    t('On nominal seed 0 the native and Chrome verdicts agreed for both controllers with both ball sizes and the pen. With 34 mm balls the open-loop hand dropped a ball after 3.42 s. The feedback run lasted 60 s.',
-      '标准环境、种子 0 下，两种控制器分别测试两种球径和转笔，六组原生与 Chrome 运行结论相同。34 毫米双球在开环下 3.42 秒掉球，闭环跑满 60 秒。'),
+    t('The hand has 22 actuated joints. Compare fixed plans and feedback on two ball sizes, a pen and four bulbs. The one-handed cube solver uses feedback.',
+      '这只手有 22 个驱动关节。双球有两种尺寸，灯泡有四种规格，两者和转笔均可对比固定计划与反馈控制。单手还原魔方使用反馈控制。'),
+    t('At seed 0, all 15 nominal verdicts matched native runs. The timed plan for 34 mm balls dropped a ball at 3.42 s. Both cube runs solved in 31 quarter turns. The clock includes planning time, which varies by device.',
+      '标准环境种子 0 的 15 组任务，浏览器和原生运行的判定全部相符。34 毫米双球在开环下 3.42 秒掉球。魔方两端均转动 31 次，每次 90°。用时包含实际规划耗时，随设备而变。'),
     'code2control/README.md','code2control/verification.json');
   if(id==='dex5s-pair')return row(t('Dex5-S · Grip and rotation','Dex5-S · 留球与转圈'),
     t('The published plan turned 747.01° in native MuJoCo and lost a ball at 161.81° in Chrome. Running the same search in WebAssembly gave a new plan that turns 740.50° here.',

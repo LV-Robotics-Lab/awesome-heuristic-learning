@@ -10,8 +10,9 @@ try{
   page.on('pageerror',e=>console.error(e.message));
   const cases=process.argv.slice(2);
   if(!cases.length)for(const policy of ['closed_loop','open_loop']){
-    for(const skill of ['balls_40','balls_34','pen'])cases.push([skill,policy,'nominal',0].join('/'));
+    for(const skill of ["balls_40","balls_34","pen","bulb","bulb_thin","bulb_thick","bulb_stiff"])cases.push([skill,policy,'nominal',0].join('/'));
   }
+  if(!process.argv.slice(2).length)cases.push("cube/closed_loop/nominal/0");
   for(const key of cases){
     const [skill,policy,world,seed]=key.split('/');
     console.log('Running',key);
@@ -44,9 +45,15 @@ try{
         }
         const score=await act('finish');
         if(!score.done||!score.c2.score||score.c2.phase!=='result')throw Error('Trial did not complete');
+        if(options.skill==='cube'){
+          const a=first.c2.stickers,b=score.c2.stickers;
+          if(a.length!==54||new Set(a).size!==6||a.every((v,i)=>v===a[9*Math.floor(i/9)+4]))throw Error('Bad scramble');
+          if(score.c2.score.success&&!b.every((v,i)=>v===b[9*Math.floor(i/9)+4]))throw Error('Unsolved stickers');
+        }
         const reset=await act('reset');
-        if(reset.time!==first.time||reset.c2.phase!==first.c2.phase||reset.c2.steps!==0||
-          JSON.stringify(reset.c2.xyz)!==JSON.stringify(first.c2.xyz))throw Error('Reset not reproducible');
+        if(reset.time!==first.time||reset.c2.phase!==first.c2.phase||reset.c2.steps!==first.c2.steps||
+          JSON.stringify(reset.c2.xyz)!==JSON.stringify(first.c2.xyz)||
+          JSON.stringify(reset.c2.stickers)!==JSON.stringify(first.c2.stickers))throw Error('Reset not reproducible');
         if(![...calls].some(k=>k.includes('mj_step'))||!calls.has('tick › Policy.act'))
           throw Error('Missing real command or solver calls');
         return {score:score.c2.score,plans:score.c2.plans,steps:score.c2.steps,frames,

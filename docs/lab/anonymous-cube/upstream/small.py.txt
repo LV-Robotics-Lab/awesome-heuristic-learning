@@ -1,0 +1,33 @@
+D=lambda a:len(set(a))
+Z=lambda a:[*zip(*a)]
+def h(L,s):
+ for a in L:
+  T=[(x,y)for b in L if a is not b for x,y in[map(Z,Z(a+[t[::-1]for t in b]))]if sorted(x)==sorted(y)]
+  x,y=T[0]if len(T)==1 else map(Z,Z(a))
+  yield D(zip(x,s))-D(x)+60*(len(a)==1),[*map(x.index,y)]
+def f(g,s,p):
+ R=range(12);I=range(54);L=[[(' '*54,)*2]for _ in R];k=0
+ while 1:
+  Q,G=zip(*h(L,s))
+  if min(map(D,G))==54:break
+  k=max(R,key=lambda i:Q[i]*12+(k-i)%12)
+  L[k]+=[(s,s:=p(k))]
+ M=[[p[i]!=i for p in G]for i in I]
+ O=sorted(I,key=M.__getitem__);T={}
+ K=lambda x:[(x[i],sorted(x[j]for j in I if M[i]==M[j]))for i in I]
+ H=K(g)
+ def S(a,w):
+  for i in O:
+   if i!=a[i]:
+    k=i,a[i];j=i,a.index(i)
+    if L and(k not in T or len(T[k][1])>len(w)):T[k]=a,w
+    if j not in T or L and len(w)>15:return
+    b,v=T[j];a=[a[t]for t in b];w=w+v
+  return w
+ for i in R:S(G[i],[i])
+ while len(T)<238:
+  L=[*T.values()]
+  for a,w in L:
+   for b,v in L:S([a[t]for t in b],w+v)
+ L=0
+ return lambda s:S([*map(H.index,K(s))],[])

@@ -1,0 +1,53 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Verify round 5 Gomoku</title>
+<h1>Round 5 Gomoku</h1>
+<p>This compares browser moves and simulation counts to the native reference. The pinned GitHub release must be accessible.</p>
+<button>Verify</button>
+<pre id="status"></pre>
+<script type="module">
+const button=document.querySelector('button');
+const output=document.querySelector('#status');
+const log=s=>{output.textContent+=s+'\n'};
+button.onclick=async()=>{
+  button.disabled=true;
+  output.textContent='';
+  const worker=new Worker('../../docs/lab/omok-hl/worker.js',{type:'module'});
+  function request(message){
+    return new Promise((resolve,reject)=>{
+      worker.onerror=e=>reject(Error(e.message));
+      worker.onmessage=({data})=>data.type==='error'?reject(Error(data.why)):resolve(data);
+      worker.postMessage(message);
+    });
+  }
+  let seq=0;
+  async function test(moves,budget,expected,human=-1){
+    const payload={moves,budget,human,match:++seq};
+    for(const [i,[point,used]] of expected.entries()){
+      const {batch}=await request({type:i?'next':'start',seq,payload,count:64});
+      const end=batch.at(-1);
+      if(end.pos!==901||end.point!==point||end.used!==used||end.last!==(i===expected.length-1)){
+        throw Error('Mismatch in trial '+seq+' at move '+(i+1)+' · '+JSON.stringify([end.point,end.used]));
+      }
+    }
+  }
+  try{
+    const reference=await (await fetch('./verified.json')).json();
+    log(reference.sha);
+    await request({type:'boot',payload:{zh:false}});
+    for(const [limit,expected] of Object.entries(reference.selfPlay)){
+      await test([],Number(limit),expected);
+      log(limit+' · matched '+expected.length+' plies');
+    }
+    for(const {moves,budget,result} of reference.singlePositions){
+      await test(moves,budget,[result],(moves.length+1)%2);
+      log(budget+' · '+JSON.stringify(moves)+' → '+result.join(' / '));
+    }
+    const won=[105,0,106,2,107,4,108,6,109];
+    const {batch}=await request({type:'start',seq:++seq,count:64,payload:{moves:won,human:0,budget:128,match:seq}});
+    if(batch.length!==1||!batch[0].last||batch[0].outcome?.side!==0||batch[0].pos!==893)throw Error('The player must stop at a human win.');
+    log('Passed');
+  }catch(e){log('Failed · '+e)}
+  finally{worker.terminate();button.disabled=false}
+};
+</script>
