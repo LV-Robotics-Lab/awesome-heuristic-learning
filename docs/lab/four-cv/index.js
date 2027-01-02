@@ -94,7 +94,7 @@ export async function mount({panel,signal,svg,tr:t,pretty,imagePicker}){
       <div class="watch"><span></span><output></output><p></p></div>
     </section>
     <div class="tools">
-      <button class="toggle"></button><button class="step">${svg('step')}${t('Step line','逐行')}</button>
+      <button class="toggle"></button><button class="step">${svg('step')}<span>${t('Step line','逐行')}</span></button>
       <button class="reset">${svg('reset')}${t('Reset','重置')}</button>
       <label class="speed"><select aria-label="${t('Trace speed','执行速度')}"><option value="0">1×</option><option value="80">${t('Slow','慢放')}</option><option value="-1">${t('Fast','快速')}</option></select>${svg('down')}</label>
       <span class="runstate"></span><button class="enlarge" aria-label="${t('Expand demo','放大实验')}">${svg('expand')}</button>

@@ -27,6 +27,7 @@ const programs={
   code2jepa:{label:['Code2JEPA','Code2JEPA'],dir:'code2jepa',physics:'mj42',runtime:'python',custom:true},
   'kori-adroit':{label:['Adroit Hand','Adroit 灵巧手'],dir:'adroit',physics:'mj42',runtime:'python',custom:true,finish:true},
   'kori-transport':{label:['Transport','协作搬箱'],dir:'transport',runtime:'python',custom:true,finish:true},
+  'nerogolf':{label:['NERO · 20 B cost','NERO · 20 字节代价'],dir:'nerogolf',physics:'mj42',runtime:'python',custom:true,finish:true},
   'nerone':{label:['NERO · 24 B score','NERO · 24 字节评分'],dir:'nerone',physics:'mj42',runtime:'python',custom:true,finish:true},
   'nero':{label:['NERO · Depth','NERO · 深度'],dir:'nero',physics:'mj42',runtime:'python',custom:true,finish:true},
   'golf-robot':{label:['Policy Golf','Policy Golf'],dir:'fetch/golf',runtime:'python',custom:true,finish:true},

@@ -11,3 +11,17 @@ python check.py /tmp/scribble-mnist --cache "$DATA" --out /tmp/strokesum-test.js
 ```
 
 [Our output](test.json) matched the author's full prediction digest on macOS arm64 with 9,504 correct predictions in 10,000. The count pertains to the custom language. A Python source contest would need separate rules.
+
+## Browser replay
+
+[Run StrokeSum](https://lv-robotics-lab.github.io/awesome-heuristic-learning/?strokeIndex=0#strokesum) to follow the decoder, six variants of each stroke, the image features and the ten scores. Select a stroke after its prototype is built to inspect all 177 coefficients and its bias. The trace records direct calls inside the browser implementation’s classification loop. Scribble’s synthetic calibration runs once before the trace.
+
+From the gallery repository root with the same MNIST files, run
+
+```sh
+node tools/strokesum/compare.mjs "$DATA"
+```
+
+The command verifies the 13-byte program digest, the complete prediction digest and the 30 stops on each interactive example. It uses the JavaScript implementation in [engine.mjs](../../docs/lab/strokesum/engine.mjs). The full test shares prototype construction across images. The interactive loop rebuilds the same prototypes for each image. Agreement covers class predictions, with no claim of bit-identical floating-point scores.
+
+Use `--write` after the data path to regenerate the gallery inputs from MNIST test indices 0–19 in order. The worker receives the 28 × 28 pixels. The display checks labels separately, after prediction. Images 6 and 18 show two errors on this slice.

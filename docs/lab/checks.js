@@ -22,6 +22,24 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('The pilot gets exact motion state, synthetic pixels and noisy waypoints. Across those runs the largest differences were 6 ms in gate times and 1.03 cm in minimum clearance. Sprint and its speed control are two additional runs. The trace left every camera input and recorded pose unchanged across all 58 runs.',
       '飞行器使用精确运动状态、合成图像和带噪航点。过门时刻最多相差 6 毫秒，最小净距最多相差 1.03 厘米。另测了 Sprint 和同速对照。共 58 次运行，加入追踪前后的每帧相机输入和记录姿态均一致。'),
     'drone-race-lab/README.md','drone-race-lab/results.json');
+  if(id==='omni')return row(t('Omniglot · One example per class','Omniglot · 每类一个样本'),
+    t('The browser fits a classifier from 20 cached examples, each representing a different handwritten character. It computes features from the pixels of each new query. You can try all 20 queries from the first episode.',
+      '浏览器使用 20 个已保存的样本特征拟合分类器，每个样本代表一种不同的手写字符。对新图片现场提取特征，可逐一测试第一组中的 20 张图。'),
+    t('All 20 choices matched Weng’s weighted ridge classifier on run01. Both got 15/20 right. The largest difference in score was 4.60 × 10⁻⁶. Across all 20 episodes the author reported 256/400 for this version (whole_hard).',
+      '第一组的 20 次选择与翁家翌的加权岭回归分类器全部一致，均答对 15/20，分数最大差异为 4.60 × 10⁻⁶。作者的同一版本（whole_hard）在全部 20 组上答对 256/400。'),
+    'omni/README.md','omni/check.json');
+  if(id==='pure-hl-mnist')return row(t('Pure HL · Noisy digits','Pure HL · 带噪数字'),
+    t('Each Python program reads one grayscale image. Switch between the original pixels and four perturbations on the first 20 MNIST test images. The byte counts include all packed weights.',
+      '每个 Python 程序读取一张灰度图，字节数包含全部打包权重。可在前 20 张 MNIST 测试图上切换原图与四种扰动。'),
+    t('The expanded and compact programs agreed on all 150,000 decisions across three sizes, five conditions and 10,000 images. The 577 B program got 9,650 clean images right and 9,483 with combined noise. At 999 B the counts were 9,752 and 9,562.',
+      '三个版本、五种条件、10,000 张图片，展开版与紧凑版共 150,000 次预测全部一致。577 字节版在原图和混合扰动下分别答对 9,650 和 9,483 张，999 字节版分别答对 9,752 和 9,562 张。'),
+    'pure-hl-mnist/README.md','pure-hl-mnist/results.json');
+  if(id==='strokesum')return row('StrokeSum · Scribble',
+    t('Eight stroke IDs fit into 13 bytes. Two checksum constraints complete the ten prototypes. The byte count excludes the decoder and the Scribble interpreter that draws and compares the digits.',
+      '13 个字节存下八个笔画编号，两条校验和约束补全十个原型。字节数不包含解码器和用来绘制、比较数字的 Scribble 解释器。'),
+    t('The JavaScript port and the reference program made the same choices on all 10,000 MNIST test images, with 9,504 correct. The gallery includes the first 20 images in order.',
+      '在 10,000 张 MNIST 测试图上，JavaScript 移植版与原程序选择一致，共答对 9,504 张。这里按原顺序提供前 20 张图片。'),
+    'strokesum/README.md','strokesum/test.json');
   if(id==='four-cv')return row('Fashion-MNIST · Jiayi Weng',
     t('The published predictions contain 9,361 correct first choices on 10,000 images (93.61%). The WebAssembly implementation in Node matched the ordered top five on 12 images, including two mistakes.',
       '作者公布的 10,000 张图像有 9,361 张首选正确（93.61%）。在 Node 中复跑 WebAssembly，12 张图的前五名及顺序与原结果一致，含两个错例。'),
@@ -211,6 +229,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('Both engines reject the first attempt because it senses no support, and accept the second. Chrome finishes 16 and 6 ms earlier. At 149 action boundaries, hand contact agrees at all 149 and the support signal agrees at 141. Both official pre-release checks agree.',
       '原生和浏览器都判第一条路线未感到支撑，第二条通过。Chrome 分别早 16 和 6 毫秒结束。149 个动作边界中，夹爪接触全部一致，支撑信号 141 处一致。两次松手前的正式支撑检查都一致。'),
     'mmpga/README.md','mmpga/browser.json');
+  if(id==='nerogolf')return row(t('NERO · 20 B grasp cost','NERO · 20 字节抓取代价'),
+    t('A depth image from the wrist helps NERO estimate the gap for each finger. Compare two Python controllers on the same object. The 20 B expression ranks grips within the 7,940 B program.',
+      'NERO 用腕部深度图估计每根手指可用的间隙。可以在同一个物体上对照两个 Python 控制器。7,940 字节程序中的 20 字节公式负责给抓取姿势打分。'),
+    t('Across 12 selected starts per controller, Chrome and native MuJoCo agreed on delivery and final containment for all 24 runs. First attempts matched in 23/24. The earlier controller differed on the ribbon. These starts cover a subset of the published experiment.',
+      '每个控制器选取 12 个开局，Chrome 与原生 MuJoCo 在 24 次仿真中的交付和最终入箱判定全部一致，首次抓取判定有 23/24 一致。差异出现在旧版控制器抓带子时。这些开局只覆盖原实验的一部分。'),
+    'nerogolf/README.md','nerogolf/verification.json');
   if(id==='nerone')return row(t('NERO · 24 B grip score','NERO · 24 字节夹取评分'),
     t('The 8,717 B Python controller uses wrist depth, joint readings and calibration. Its ranking formula is 24 B. Object labels and pad forces stay in the evaluator. Rule 2 changes just the ranking line.',
       '8,717 字节的 Python 控制器读取腕部深度、关节与标定数据，其中评分公式为 24 字节。物体标签和指垫压力仅用于评测。规则 2 对照只改评分行。'),

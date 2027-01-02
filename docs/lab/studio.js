@@ -1,4 +1,4 @@
-import {tables} from './tables.js?v=panda1';
+import {tables} from './tables.js?v=omni1';
 import {sawyerStage} from './hl15mw/stage.js';
 import {adroitStage} from './adroit/studio.js';
 import {paintColor} from './jepa3d/stage.js';
@@ -113,7 +113,7 @@ export function studio(view,id,initial){
   if(id==='hl3550')return hlStage(view,initial);
   if(id==='kori-adroit')return adroitStage(view,initial);
   if(id==='kori-transport')return transportStage(view,initial);
-  if(id==='nero'||id==='nerone')return neroStage(view,initial);
+  if(id==='nero'||id==='nerone'||id==='nerogolf')return neroStage(view,initial);
   if(id==='airpods499')return podsStage(view,initial);
   if(id==='golf-robot'&&initial.camera.family==='rs-golf')return pandaStage(view,initial);
   if(id==='golf-robot'&&initial.camera.family==='mw-golf')return mwGolfStage(view,initial);

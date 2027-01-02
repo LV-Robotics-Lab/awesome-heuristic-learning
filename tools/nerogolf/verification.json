@@ -1,0 +1,619 @@
+{
+  "upstream": "bde6ded5bc0a2cdc97c6215ded418e6f6e8dee51",
+  "browser_versions": {
+    "Chrome": "159.0.8154.113",
+    "numpy": "2.4.6",
+    "scipy": "1.18.0",
+    "mujoco": "4.2.0"
+  },
+  "matching": {
+    "first": 23,
+    "carried": 24,
+    "inside": 24,
+    "closures": 23,
+    "two_pad_samples": 20,
+    "all_samples": 21
+  },
+  "trials": [
+    {
+      "scene": "reserve-47",
+      "program": "golf.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14080
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14080
+      },
+      "candidate_scores": 547,
+      "first_reach_mm": 16.192,
+      "capped_mm": 10.652
+    },
+    {
+      "scene": "reserve-47",
+      "program": "one.py",
+      "native": {
+        "first": 0,
+        "carried": 1,
+        "inside": 1,
+        "closures": 2,
+        "two_pad_samples": 2540,
+        "all_samples": 5582,
+        "steps": 20320
+      },
+      "browser": {
+        "first": 0,
+        "carried": 1,
+        "inside": 1,
+        "closures": 2,
+        "two_pad_samples": 2540,
+        "all_samples": 5582,
+        "steps": 20320
+      },
+      "candidate_scores": 1101,
+      "first_reach_mm": 6.129,
+      "capped_mm": null
+    },
+    {
+      "scene": "held-92",
+      "program": "golf.py",
+      "native": {
+        "first": 0,
+        "carried": 0,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2977,
+        "all_samples": 3114,
+        "steps": 15480
+      },
+      "browser": {
+        "first": 0,
+        "carried": 0,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2976,
+        "all_samples": 3114,
+        "steps": 15480
+      },
+      "candidate_scores": 491,
+      "first_reach_mm": 15.15,
+      "capped_mm": 9.967
+    },
+    {
+      "scene": "held-92",
+      "program": "one.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 3178,
+        "all_samples": 3178,
+        "steps": 15480
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 3178,
+        "all_samples": 3178,
+        "steps": 15480
+      },
+      "candidate_scores": 491,
+      "first_reach_mm": 7.601,
+      "capped_mm": null
+    },
+    {
+      "scene": "held-142",
+      "program": "golf.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14320
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14420
+      },
+      "candidate_scores": 825,
+      "first_reach_mm": 7.281,
+      "capped_mm": 7.281
+    },
+    {
+      "scene": "held-142",
+      "program": "one.py",
+      "native": {
+        "first": 0,
+        "carried": 1,
+        "inside": 1,
+        "closures": 2,
+        "two_pad_samples": 2615,
+        "all_samples": 5781,
+        "steps": 21000
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14420
+      },
+      "candidate_scores": 825,
+      "first_reach_mm": 7.281,
+      "capped_mm": null
+    },
+    {
+      "scene": "held-115",
+      "program": "golf.py",
+      "native": {
+        "first": 0,
+        "carried": 1,
+        "inside": 1,
+        "closures": 2,
+        "two_pad_samples": 2780,
+        "all_samples": 5857,
+        "steps": 21400
+      },
+      "browser": {
+        "first": 0,
+        "carried": 1,
+        "inside": 1,
+        "closures": 2,
+        "two_pad_samples": 2780,
+        "all_samples": 5857,
+        "steps": 21400
+      },
+      "candidate_scores": 690,
+      "first_reach_mm": 5.046,
+      "capped_mm": 5.046
+    },
+    {
+      "scene": "held-115",
+      "program": "one.py",
+      "native": {
+        "first": 0,
+        "carried": 0,
+        "inside": 0,
+        "closures": 4,
+        "two_pad_samples": 0,
+        "all_samples": 13394,
+        "steps": 30980
+      },
+      "browser": {
+        "first": 0,
+        "carried": 0,
+        "inside": 0,
+        "closures": 4,
+        "two_pad_samples": 0,
+        "all_samples": 13394,
+        "steps": 30980
+      },
+      "candidate_scores": 1448,
+      "first_reach_mm": 5.046,
+      "capped_mm": null
+    },
+    {
+      "scene": "held-0",
+      "program": "golf.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14420
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14420
+      },
+      "candidate_scores": 317,
+      "first_reach_mm": 9.493,
+      "capped_mm": 6.246
+    },
+    {
+      "scene": "held-0",
+      "program": "one.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14420
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14420
+      },
+      "candidate_scores": 317,
+      "first_reach_mm": 9.493,
+      "capped_mm": null
+    },
+    {
+      "scene": "held-1",
+      "program": "golf.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2871,
+        "all_samples": 2871,
+        "steps": 15040
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2871,
+        "all_samples": 2871,
+        "steps": 15040
+      },
+      "candidate_scores": 459,
+      "first_reach_mm": 9.193,
+      "capped_mm": 6.048
+    },
+    {
+      "scene": "held-1",
+      "program": "one.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2871,
+        "all_samples": 2871,
+        "steps": 15040
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2871,
+        "all_samples": 2871,
+        "steps": 15040
+      },
+      "candidate_scores": 459,
+      "first_reach_mm": 9.193,
+      "capped_mm": null
+    },
+    {
+      "scene": "held-2",
+      "program": "golf.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14100
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14100
+      },
+      "candidate_scores": 437,
+      "first_reach_mm": 10.959,
+      "capped_mm": 7.21
+    },
+    {
+      "scene": "held-2",
+      "program": "one.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14100
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14100
+      },
+      "candidate_scores": 437,
+      "first_reach_mm": 10.959,
+      "capped_mm": null
+    },
+    {
+      "scene": "held-3",
+      "program": "golf.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2897,
+        "all_samples": 2897,
+        "steps": 15140
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2898,
+        "all_samples": 2898,
+        "steps": 15140
+      },
+      "candidate_scores": 419,
+      "first_reach_mm": 9.599,
+      "capped_mm": 6.315
+    },
+    {
+      "scene": "held-3",
+      "program": "one.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2897,
+        "all_samples": 2897,
+        "steps": 15140
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2898,
+        "all_samples": 2898,
+        "steps": 15140
+      },
+      "candidate_scores": 419,
+      "first_reach_mm": 9.599,
+      "capped_mm": null
+    },
+    {
+      "scene": "held-4",
+      "program": "golf.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14420
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14420
+      },
+      "candidate_scores": 456,
+      "first_reach_mm": 4.353,
+      "capped_mm": 4.353
+    },
+    {
+      "scene": "held-4",
+      "program": "one.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14420
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14420
+      },
+      "candidate_scores": 456,
+      "first_reach_mm": 4.353,
+      "capped_mm": null
+    },
+    {
+      "scene": "held-5",
+      "program": "golf.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 3347,
+        "all_samples": 3347,
+        "steps": 15580
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 3347,
+        "all_samples": 3347,
+        "steps": 15580
+      },
+      "candidate_scores": 396,
+      "first_reach_mm": 11.905,
+      "capped_mm": 7.832
+    },
+    {
+      "scene": "held-5",
+      "program": "one.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 3347,
+        "all_samples": 3347,
+        "steps": 15580
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 3347,
+        "all_samples": 3347,
+        "steps": 15580
+      },
+      "candidate_scores": 396,
+      "first_reach_mm": 11.905,
+      "capped_mm": null
+    },
+    {
+      "scene": "held-6",
+      "program": "golf.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14840
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14840
+      },
+      "candidate_scores": 393,
+      "first_reach_mm": 3.523,
+      "capped_mm": 3.523
+    },
+    {
+      "scene": "held-6",
+      "program": "one.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14840
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 2540,
+        "all_samples": 2540,
+        "steps": 14840
+      },
+      "candidate_scores": 393,
+      "first_reach_mm": 3.523,
+      "capped_mm": null
+    },
+    {
+      "scene": "held-7",
+      "program": "golf.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 3308,
+        "all_samples": 3308,
+        "steps": 15420
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 3308,
+        "all_samples": 3308,
+        "steps": 15420
+      },
+      "candidate_scores": 505,
+      "first_reach_mm": 11.101,
+      "capped_mm": 7.304
+    },
+    {
+      "scene": "held-7",
+      "program": "one.py",
+      "native": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 3308,
+        "all_samples": 3308,
+        "steps": 15420
+      },
+      "browser": {
+        "first": 1,
+        "carried": 1,
+        "inside": 1,
+        "closures": 1,
+        "two_pad_samples": 3308,
+        "all_samples": 3308,
+        "steps": 15420
+      },
+      "candidate_scores": 505,
+      "first_reach_mm": 11.101,
+      "capped_mm": null
+    }
+  ]
+}
