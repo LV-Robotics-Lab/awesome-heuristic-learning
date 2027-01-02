@@ -1,5 +1,6 @@
 // Stable fragments connect the collection and both READMEs to these runners.
 window.labCases = {
+  g1trail:['G1 mountain ride','G1 山路骑行','requiemk0612','500 Hz','g1trail'],
   g1bike:['G1 cycling','G1 骑行','Sam Padilla · By Crux','20 Hz','g1bike'],
   'g1-wbc':['G1 whole-body control','G1 全身控制','Mornight Lab','50 Hz','g1-wbc'],
   pace17:['G1 terrain','G1 地形行走','Srinivas Kantha Reddy et al.','50 Hz','pace17'],
@@ -111,6 +112,7 @@ window.labCases = {
   'g1-tennis':['G1 tennis','G1 网球','Chenxu Bai','50 Hz','g1-tennis'],
   'tiny-return':['Robot sports','机器人球类','Table tennis','864 B · Brotli','tt864'],
   drive:['Driving','自动驾驶','CarRacing-v3','996 B · JS','drive'],
+  'hl-lab-parking':['Parallel parking','侧方停车','Chrono','MPC','hl-lab-parking'],
   mnist:['Handwriting','手写识别','MNIST','78–154 B','mnist'],
   emnist:['EMNIST Letters','EMNIST 字母','Qsing0','650 B','emnist'],
   'pure-hl-mnist':['Pure HL digits','Pure HL 数字识别','DonaldShawnShang','300 / 577 / 999 B','pure-hl-mnist'],
@@ -143,6 +145,8 @@ window.labCases = {
   'wake-score':['Wake words','唤醒词','Micro · 小熊猫','271 B · C99','wake-score'],
   kws:['Speech commands','语音口令','swagshaw · KWS','6.08 MiB','kws'],
   commands:['Speech commands','语音口令','Speech Commands','562 B','commands'],
+  tinytts:['Speech synthesis','语音合成','TinyTTS','98,237 B','tinytts'],
+  tts993:['Speech synthesis','语音合成','TTS','993 B','tts993'],
   emg:['EMG hand','肌电手势','micro-emg2pose','489 B JS','emg'],
   pybot:['PyBot','PyBot 对话','PyBot','Python','chat'],
   classic:['Classic control','经典控制','Gymnasium','MountainCar-v0','classic'],

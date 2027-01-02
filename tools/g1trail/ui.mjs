@@ -1,0 +1,105 @@
+// HP_BROWSER=chrome node tools/g1trail/ui.mjs http://localhost:4322/
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {readFile} from 'node:fs/promises';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const base=process.argv[2]||'http://127.0.0.1:4322/';
+const source=(await readFile(new URL('./ride.c',import.meta.url),'utf8')).split('\n');
+const browser=await chromium.launch({channel:process.env.HP_BROWSER});
+try{
+  const page=await browser.newPage({viewport:{width:1450,height:970},reducedMotion:'reduce'});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(String(e)));
+  const root=page.locator('.g1trail');
+  const find=sel=>root.locator(sel);
+  const click=sel=>find(sel).click();
+  const choose=(sel,value)=>find(sel).selectOption(value);
+  const text=sel=>find(sel).innerText();
+  const data=()=>root.evaluate(el=>({...el.dataset}));
+  const settled=()=>page.waitForSelector('.g1trail[data-ready="true"]:not(.playing)',{timeout:120000});
+  async function checkLine(){
+    const row=find('.listing .rv-row.on button');
+    const n=Number(await row.locator('b').innerText());
+    const line=await row.locator('code').textContent();
+    assert.equal(source[n-1].trim(),line,'active line '+n);
+    assert.equal(await row.locator('output').innerText(),await text('.watch output'));
+    assert.equal(await text('.rv-location'),'L'+n);
+    const d=await data();
+    assert.equal(Number(d.tick)>>1,Number(d.cursor));
+    return n;
+  }
+  async function finish(expected){
+    if((await data()).done!=='true')await click('.rv-end');
+    await settled();
+    const d=await data();
+    assert.equal(d.done,'true');
+    assert.equal(d.proof,'true');
+    assert.match((await text('.gt-info')).replace(/\s+/g,' '),expected);
+    console.log(await text('.gt-action'),(await text('.gt-info')).replace(/\s+/g,' '));
+  }
+  await page.goto(base+'#g1trail',{waitUntil:'domcontentloaded'});
+  await settled();
+  assert.equal(await find('.g1-skill').inputValue(),'23');
+  assert.equal(await find('.gt-route option').count(),100);
+  assert.equal(await find('.gt-route').inputValue(),'t11');
+  const ids=[];
+  for(let i=0;i<45;i++){
+    const d=await data();
+    if(Number(d.cursor)>0)break;
+    ids.push(Number(d.op));
+    assert.equal(+d.visit,i);
+    assert.equal(await find('.listing .statement').count(),i+1);
+    await checkLine();
+    await click('.step');
+  }
+  assert.equal(ids.filter(i=>i===21).length,2);
+  assert.equal(ids.filter(i=>i===22).length,2);
+  assert.equal(ids.filter(i=>i===29).length,2);
+  assert.equal(ids.filter(i=>i===5).length,1);
+  assert.equal(+((await data()).tick),2);
+  await click('.rv-prev');assert.equal(+(await data()).tick,1);
+  await click('.reset');await settled();
+  assert.equal((await data()).op,'1');
+  await choose('.gt-jump','gate');await settled();
+  assert.equal((await data()).op,'11');
+  assert.equal(await checkLine(),300);
+  await click('.rv-location');
+  assert.equal(await text('.rv-raw mark'),source[299]);
+  await click('.rv-location');
+  await click('.gt-motors');
+  assert.equal(await find('.gt-grid output').count(),29);
+  await page.keyboard.press('Escape');assert.equal(await find('.gt-grid').isHidden(),true);
+  await click('.enlarge');assert(await root.evaluate(e=>e.classList.contains('expanded')));
+  await page.keyboard.press('Escape');
+  await choose('.gt-jump','trick');await settled();
+  assert.equal((await data()).op,'16');await checkLine();
+  await finish(/Pass.*Pass.*12 \/ 12/);
+  await choose('.gt-route','t02');await settled();
+  await finish(/Pass.*Lost contact/);
+  await choose('.gt-group','a');await settled();
+  assert.equal(await find('.gt-camera').inputValue(),'chase');
+  assert.equal(await find('.gt-route option').count(),2);
+  await choose('.gt-jump','gate');await settled();
+  assert.equal(await text('.gt-secondary'),'-0.894 m');
+  const before=await data();
+  await choose('.gt-route','a01');await settled();
+  assert.equal((await data()).cursor,before.cursor);
+  assert.equal(await text('.gt-secondary'),'-1.525 m');
+  await finish(/-1.525 m.*-1.537 m.*-1.515 m/);
+  await choose('.gt-route','a00');await settled();
+  await finish(/-0.894 m.*-0.848 m.*-0.842 m/);
+  await page.setViewportSize({width:375,height:812});
+  await page.waitForTimeout(200);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  const box=await find('.gt-stage canvas').boundingBox();
+  assert(box.width>280&&box.height>135,JSON.stringify(box));
+  await choose('.gt-group','s');await settled();
+  assert.equal(await find('.gt-route').inputValue(),'s11');
+  assert.equal(await find('.gt-route option').count(),100);
+  await choose('.gt-camera','top');
+  await choose('.g1-skill','0');
+  await page.waitForURL(url=>url.hash!=='#g1trail',{timeout:10000});
+  assert(!new URL(page.url()).searchParams.has('trail'));
+  assert.deepEqual(errors,[]);
+  console.log('G1 trail passed at '+base);
+}finally{await browser.close()}

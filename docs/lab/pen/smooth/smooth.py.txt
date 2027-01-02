@@ -1,0 +1,6 @@
+from math import*
+def play(e):
+ P=[[((ord(c)+26)%226-127)*.014 for c in'Æ«x¤sUɡų|Ŧ®kbLYrZ2S<ûS>9:.=^QU78nŬng%UJYC<7/827;4KtŤ`_dEţ4);X-1F3+IPCVA@ÇżƀŻ|gwų|šbjw[bL^ 55PG7V,"D?=`HbŲ~`Ű£ƁŸbfFgeq}ŧpO=ÛE?[?8K.5IL@K<%4$ý%EÔá/c]";AI8ɡŬqŹuq¢ŰR0viX?![ìfohq#Èä'[m::8]]for m in range(8)];p=(-15.2789*atan2(e[4],e[3])-139.94*e[2]+18.3)%48;w=max(25,int(123*e[2]-9));R=[]
+ for i in range(w+92):
+  u=(p-3)%48/6;k=int(u);f=u-k;g=.25*(2*f+1-cos(pi*f));b=min(1,max(0,i-w+1)/20);R+=[[s+b*(x+g*(y-x)-s)for s,x,y in zip(P[int(p/6)%8],P[k],P[k-7])]];p+=1-(i>=w)/3
+ return R[:-72],R[-72:]

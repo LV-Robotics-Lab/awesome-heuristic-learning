@@ -1,0 +1,42 @@
+diff --git a/src/chrono/physics/ChLinkLock.cpp b/src/chrono/physics/ChLinkLock.cpp
+index be8fd95..e5401a9 100644
+--- a/src/chrono/physics/ChLinkLock.cpp
++++ b/src/chrono/physics/ChLinkLock.cpp
+@@ -1961,11 +1961,21 @@ void ChLinkLock::ArchiveIn(ChArchiveIn& archive_in) {
+ 
+ // =======================================================================================
+ 
+-void ChLinkLockRevolute::Lock(bool lock) {
+-    BuildLink(true, true, true, false, true, true, lock);
+-    if (system) {
++void ChLinkLock::RebuildLink(bool x, bool y, bool z, bool e0, bool e1, bool e2, bool e3) {
++    const auto& g_X_m1 = marker1->GetAbsFrame();
++    ChFramed b2_X_g = m_body2->GetInverse();
++    ChFramed b2_X_m2 = b2_X_g * g_X_m1;
++
++    BuildLink(x, y, z, e0, e1, e2, e3);
++
++    marker2->ImposeRelativeTransform(b2_X_m2);
++
++    if (system)
+         system->ForceUpdate();
+-    }
++}
++
++void ChLinkLockRevolute::Lock(bool lock) {
++    RebuildLink(true, true, true, false, true, true, lock);
+ }
+ 
+ void ChLinkLockSpherical::Lock(bool lock) {
+diff --git a/src/chrono/physics/ChLinkLock.h b/src/chrono/physics/ChLinkLock.h
+index 2b066ec..b421ea6 100644
+--- a/src/chrono/physics/ChLinkLock.h
++++ b/src/chrono/physics/ChLinkLock.h
+@@ -248,6 +248,7 @@ class ChApi ChLinkLock : public ChLinkMarkers {
+ 
+     /// Set the mask and then resize matrices.
+     void BuildLinkType(Type link_type);
++    void RebuildLink(bool x, bool y, bool z, bool e0, bool e1, bool e2, bool e3);
+     void BuildLink(bool x, bool y, bool z, bool e0, bool e1, bool e2, bool e3);
+ 
+     void ChangeType(Type new_link_type);

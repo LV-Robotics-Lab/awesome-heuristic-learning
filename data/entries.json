@@ -14074,5 +14074,97 @@
         "作者称此为启发式学习，公开了候选修改的对照实验。脚本列出待测改动并逐帧记录改善和退步，未说明每项修改由谁提出。"
       ]
     }
+  },
+  {
+    "id": "pen-smooth",
+    "name": [
+      "Dex5-S · Spinning with less friction",
+      "Dex5-S · 低摩擦转笔"
+    ],
+    "category": "control",
+    "author": "Leo (@leotechstack)",
+    "year": 2027,
+    "summary": [
+      "When the fingers slip, moving more slowly between eight hand poses helps. The 598-byte program sets its timing at release. A second version watches the falling pen to decide when to switch from catching to spinning.",
+      "手指打滑时，放慢八个手势之间的切换有助于稳住笔。598 字节版在松笔时定好节奏，混合版会观测笔的下落过程，决定何时从接笔转入旋转。"
+    ],
+    "detail": [
+      "Leo reports 80 of 128 low-friction trials passed for each revision, compared with one for the original 365-byte program. At standard friction the 598-byte version passed 110 and the hybrid passed 122. Each trial requires contact, a full minute off the floor and at least ten effective turns.",
+      "据 Leo 的仿真记录，128 次低摩擦测试中两个新版均通过 80 次，原版 365 字节程序仅通过 1 次。标准条件下，598 字节版通过 110 次，混合版通过 122 次。通过要求包括手笔接触、整分钟不落地并完成至少十个有效圈。"
+    ],
+    "links": {
+      "Code": "https://github.com/louis-ASI/heuristic-learning-lab/tree/6a2cdfea2662ca3a3fc6627dfacd93a38f3b1d04",
+      "598 B": "https://github.com/louis-ASI/heuristic-learning-lab/blob/6a2cdfea2662ca3a3fc6627dfacd93a38f3b1d04/policies/hl_smooth_sub600b.py",
+      "Hybrid": "https://github.com/louis-ASI/heuristic-learning-lab/blob/6a2cdfea2662ca3a3fc6627dfacd93a38f3b1d04/policies/hl_v2_hybrid.py",
+      "Evaluator": "https://github.com/louis-ASI/heuristic-learning-lab/blob/6a2cdfea2662ca3a3fc6627dfacd93a38f3b1d04/bench/pen_spin_env.py",
+      "X": "https://x.com/leotechstack/status/2139257967178645981",
+      "Search · X": "https://x.com/leotechstack/status/2139258430045253765"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/louis-ASI/heuristic-learning-lab/blob/6a2cdfea2662ca3a3fc6627dfacd93a38f3b1d04/README.md",
+      "why": [
+        "Leo traced slipping to abrupt target changes and compared smoother transitions across six test conditions. The repository also documents five rounds of agent edits driven by simulator diagnostics.",
+        "Leo 发现目标角突变会引发打滑，在六种条件下比较了更平滑的过渡。仓库还记录了智能体依据仿真诊断修改代码的五轮实验。"
+      ]
+    }
+  },
+  {
+    "id": "myo-balance",
+    "name": [
+      "MyoFullBody · Balancing twice on one leg",
+      "MyoFullBody · 连续两次单脚站立"
+    ],
+    "category": "control",
+    "author": "C. Minos Niu",
+    "year": 2027,
+    "summary": [
+      "With the upper body locked, a simulated human controls 80 lower-body muscles. Before lifting a foot again, the program checks that body weight has shifted back to center and the pelvis has steadied.",
+      "仿真人体锁住上半身，用下肢 80 块肌肉控制平衡。再次抬脚前，程序检查重心是否回中、骨盆是否稳定。"
+    ],
+    "detail": [
+      "Niu reports that simply repeating the first lift failed on all 20 trials. The revised program added a recovery phase and passed 40 trials. The article describes the changes but does not include the controller.",
+      "据作者记录，直接重复第一次抬脚动作，20 次都摔倒。增加回中阶段后通过 40 次。文章介绍了修改过程，未附控制程序。"
+    ],
+    "links": {
+      "X": "https://x.com/cminosniu/status/2139275883043229714"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/cminosniu/status/2139275883043229714",
+      "why": [
+        "Niu describes how observations of pelvis tilt and stance width guided an agent to revise the controller.",
+        "作者描述了如何根据骨盆歪斜和站距过窄等观察指导智能体修改控制器。"
+      ]
+    }
+  },
+  {
+    "id": "plc-drift",
+    "name": [
+      "Industrial control under timing drift",
+      "工业控制程序的时序扰动测试"
+    ],
+    "category": "control",
+    "author": "Calcium (@kaihuCalcium)",
+    "year": 2027,
+    "summary": [
+      "Can an industrial controller still finish its cycle when a motor slows or a bus message arrives late? An agent revised control code after seeing simulated failure traces.",
+      "电机减速或总线消息晚到时，工业控制程序还能完成动作吗？智能体根据仿真中的失败轨迹修改控制代码。"
+    ],
+    "detail": [
+      "The author reports that eight of 16 revised programs handled all four development conditions. Four also passed three unseen ones. Wider deadbands and longer timers sometimes masked the original failure.",
+      "作者报告，16 个修改后的程序中，8 个通过四种开发条件，4 个还能通过三种未见条件。扩大死区和延长计时有时只遮住了原来的问题。"
+    ],
+    "links": {
+      "X": "https://x.com/kaihuCalcium/status/2139244473670341050"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://x.com/kaihuCalcium/status/2139244473670341050",
+      "why": [
+        "The author describes iterative revisions to structured text programs using simulated feedback and separate evaluation conditions.",
+        "作者说明了以仿真反馈迭代修改结构化文本程序，并用另一组工况评估的方法。"
+      ]
+    }
   }
 ]

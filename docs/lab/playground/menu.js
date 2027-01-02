@@ -1,3 +1,4 @@
+import {driveMenu} from '../drive/menu.js';
 import {groups,tracks} from './runtime.js';
 
 const names=['Straight','Sweeper','Hairpin','S-bends','Slalom','Changing radius','Late turn','Two bends',
@@ -45,17 +46,7 @@ export function controls(q,t,onchange){
   const pick=[q('.lp-a select'),q('.lp-b select')];
   const extra=q('.lp-math');
   const opt=(el,key,title)=>el.add(new Option(title,key));
-  opt(family,'car',t('CarRacing','赛道'));
-  opt(family,'highway',t('Highway','高速路'));
-  opt(family,'roundabout',t('Roundabout','环岛'));
-  opt(family,'line',t('Line follower','小车循迹'));
-  family.value='line';
-  family.onchange=()=>{
-    const url=new URL(location.href);
-    for(const k of ['traffic','track','pilot','versus','lineMath','line','scenario'])url.searchParams.delete(k);
-    if(family.value!=='car')url.searchParams.set('traffic',family.value);
-    location.assign(url);
-  };
+  driveMenu(family,t,'line');
   opt(example,'custom',t('My comparison','自由对照'));
   example.options[0].disabled=true;
   examples.forEach(([id,a,b,,en,cn],i)=>opt(example,i,id+' · '+t(en,cn)));

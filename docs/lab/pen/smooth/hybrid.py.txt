@@ -1,0 +1,125 @@
+"""HL Closed-Loop v2 Hybrid (`hl_v2_hybrid.py`):
+Landing-Point Catch Lean + Post-Catch Smooth 50/50 Linear/Cosine Spin Gait.
+
+Pure heuristic, zero neural networks, zero gradient descent (self-contained).
+
+Architecture:
+1. Pre-Catch Regime (`tick < catch`):
+   Uses smooth landing-point finger pre-leaning + thumb catch pose alignment based on the
+   initial palm-frame pen observation (`eye`), minimizing `MISSED_CATCH` under arbitrary drops.
+2. Post-Catch Transition (`z_palm < 0.11 m` after `tick >= 25`, with physics free-fall fallback):
+   Smoothly blends (over 20 ticks / 0.4 s) into the low-friction-resilient 8-pose spinning gait
+   with phase-centroid compensation (`-3.0` ticks), 50/50 linear + raised-cosine interpolation
+   to eliminate 120 ms actuator step impulses, and 0.68x inertia-damped cadence.
+"""
+
+from __future__ import annotations
+
+import math
+import numpy as np
+
+# Compact pose & catch-lean tables (pure geometry / joint angles, no NN weights)
+_S_LEAN = 'MMUQJQLRPOOURQOVQKRPSQNENS2EgIYA>KM8=NP1>a:F7DLNJZXXIE]LMOcPNPaNRW[TOKWOOMQOOUPSONMQNMKNOKQKOOINPPNPOOOOONNPOOPONKLNMORNNOPOPOONONNOOOQONPOPOONSTSKORKLLONNKOKMTNOOQMOKKNNONRMOOOMPNMRKOOTVSPPRNSOLOMPOPOQMLMUTRPMPLOQJMQQPONSNPOLPNOMWNNQSNNPFIQMQNOPOMSQQMPLMOMNJKQOPPNPNONOOOOOPPONOPNOMMNOSONONOPKPOMUPKNPQOPQKOPOQONQMLOKNOONLNONRPQOUJOQPROOPOONNPOPQMONOPPONKNORM'
+_S_CATCH = 'ƨƍxƆsUſų|ŦƐkbLYrZ2S<ûS>9:.=^QU78nŬng%UJYC<7/827;4KtŤ`_dEţ4);X-1F3+IPCVA@ƩżƀŻ|gwų|šbjw[bL^ 55PG7V,"D?=`HbŲ~`ŰƅƁŸbfFgeq}ŧpO=ƽE?[?8K.5IL@K<%4&ü$CƷǃ1a^"7AI9ŽŭqŸusƅůV2tjV=!Wêeofr!ƫç'
+_S_SPIN = 'Æ«x¤sUɡų|Ŧ®kbLYrZ2S<ûS>9:.=^QU78nŬng%UJYC<7/827;4KtŤ`_dEţ4);X-1F3+IPCVA@ÇżƀŻ|gwų|šbjw[bL^ 55PG7V,"D?=`HbŲ~`Ű£ƁŸbfFgeq}ŧpO=ÛE?[?8K.5IL@K<%4$ý%EÔá/c]";AI8ɡŬqŹuq¢ŰR0viX?![ìfohq#Èä'
+
+POSES_CATCH = np.array(
+    [[((ord(k) + 26) % 226 - 127) * 0.014 for k in _S_CATCH[m::8]] for m in range(8)],
+    dtype=np.float64,
+)
+POSES_SPIN = np.array(
+    [[((ord(k) + 26) % 226 - 127) * 0.014 for k in _S_SPIN[m::8]] for m in range(8)],
+    dtype=np.float64,
+)
+
+
+def _decode_eye(eye: list[float]) -> tuple[np.ndarray, np.ndarray]:
+    clipped = np.clip(np.asarray(eye[:3], dtype=np.float64) * 4.0, -0.9999, 0.9999)
+    pos = np.arctanh(clipped) * 0.25
+    ax = np.asarray(eye[3:6], dtype=np.float64)
+    n = float(np.linalg.norm(ax))
+    if n > 1e-9:
+        ax = ax / n
+    return pos, ax
+
+
+class HybridSmoothController:
+    def __init__(self) -> None:
+        self.phase: float = 0.0
+        self.pos_ema: np.ndarray | None = None
+        self.ax_ema: np.ndarray | None = None
+        self.caught: bool = False
+        self.blend: float = 0.0
+        self.o: np.ndarray = np.zeros(22, dtype=np.float64)
+        self.w: float = 0.0
+        self.c_shift: float = 0.0
+        self.c_applied: bool = False
+
+    def reset(self, eye: list[float]) -> None:
+        y, v, u = [math.atanh(max(-0.9999, min(0.9999, 4.0 * z))) for z in eye[:3]]
+        a = 2.0 * math.atan2(eye[4], eye[3])
+        self.w = 123.0 * eye[2] - 14.8
+        feats = [
+            p * h
+            for h in (1.0, math.cos(a), math.sin(a), math.cos(2.0 * a), math.sin(2.0 * a))
+            for p in (1.0, 10.0 - 24.6 * v - 4.3 * u, 25.0 * y)
+        ]
+        vals = [
+            sum(f * (ord(k) - 79) for f, k in zip(feats, _S_LEAN[j::24]))
+            for j in range(24)
+        ]
+        self.o = np.array(vals[:22], dtype=np.float64)
+        b, c = vals[22], vals[23]
+        self.c_shift = c / 10.0
+        self.c_applied = False
+        self.phase = ((165.0 - 76.394 * a - 1351.0 * eye[2] + b) / 10.0) % 48.0
+        self.pos_ema, self.ax_ema = _decode_eye(eye)
+        self.caught = False
+        self.blend = 0.0
+
+    def act(self, obs: dict) -> np.ndarray:
+        tick = int(obs["tick"])
+        eye = obs.get("eye")
+        if eye is not None:
+            pos, ax = _decode_eye(eye)
+            if float(np.dot(ax, self.ax_ema)) < 0.0:
+                ax = -ax
+            self.pos_ema = 0.7 * self.pos_ema + 0.3 * pos
+            self.ax_ema = 0.7 * self.ax_ema + 0.3 * ax
+            n = float(np.linalg.norm(self.ax_ema))
+            if n > 1e-9:
+                self.ax_ema /= n
+            if not self.caught and tick >= 25 and self.pos_ema[2] < 0.11:
+                self.caught = True
+        elif not self.caught and tick >= int(self.w) + 6:
+            self.caught = True
+
+        if (not self.c_applied) and tick > self.w:
+            self.phase = (self.phase + self.c_shift) % 48.0
+            self.c_applied = True
+
+        lean_scale = min(4.0, max(0.0, self.w - tick)) / 889.0
+        p = self.phase % 48.0
+        t_step = POSES_CATCH[int(p // 6.0)] + self.o * lean_scale
+
+        if self.caught:
+            self.blend = min(1.0, self.blend + 0.05)
+            u = ((p - 3.0) % 48.0) / 6.0
+            i0 = int(u) % 8
+            i1 = (i0 + 1) % 8
+            f_lin = u - int(u)
+            f_cos = 0.5 - 0.5 * math.cos(math.pi * f_lin)
+            f = 0.5 * f_lin + 0.5 * f_cos
+            t_smooth = (1.0 - f) * POSES_SPIN[i0] + f * POSES_SPIN[i1]
+            target = (1.0 - self.blend) * t_step + self.blend * (t_smooth + self.o * lean_scale)
+            step = 0.68
+        else:
+            target = t_step.copy()
+            step = 1.0
+
+        self.phase = (self.phase + step) % 48.0
+        return target
+
+
+def create_controller() -> HybridSmoothController:
+    return HybridSmoothController()

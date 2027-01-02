@@ -1,0 +1,160 @@
+{
+ "engine": "e51d12577a82e7f29e28d323b116975b6d0fc2f0804913690c61939c15b72dff",
+ "files": {
+  "trail/policy.h": "5e1aaf8fc93cbc8c1f2d50d1e940f96b5383160ad14b17110fc1d6b2cc15c18b",
+  "hl/policy.h": "61cd614fa411b81123d36d26dd87deb26a00691c6289b737944e2c2172ad4a36",
+  "trail/sim.cpp": "0dc3e62638fd2ec129a62f19ae92671591b8c10e29d1b6e4968ebd699d6cd6ef",
+  "trail/judge.py": "11fd09ab56e4309a495bc0c072749c6699bb9a0240a53ac3d1d8944f10e069e3",
+  "trail/compare.py": "467b93feab3f6a22b9cfa653e063b35fcc9eb8a1bb68eb425a8419af5dd862c5",
+  "trail_evidence/frozen3.json": "35b52657e33d8e558af46f8aa1045a771d386b4d491c7e0e50209b7ba4be97d2"
+ },
+ "port": "c0ff5aa456dfb16ef56420a47e4e9fa36e8f8a1eadf3875b805ab6e4bfb3a435",
+ "force": [
+  [
+   358,
+   "rider.force=par[1]*par[3]*sat(260*err,205);"
+  ],
+  [
+   358,
+   "rider.force=par[1]*par[3]*sat(260*err,205);"
+  ],
+  [
+   366,
+   "if(rider.mode==ONE_LEG)rider.force=par[16];"
+  ],
+  [
+   358,
+   "rider.force=par[1]*par[3]*sat(260*err,205);"
+  ],
+  [
+   361,
+   "rider.force=sat(remain<1?280*remain-300*speed:320*err-125,235);"
+  ],
+  [
+   358,
+   "rider.force=par[1]*par[3]*sat(260*err,205);"
+  ]
+ ],
+ "ops": [
+  [
+   619,
+   "project();"
+  ],
+  [
+   631,
+   "world->xfrc_applied[97]=headingX*push;"
+  ],
+  [
+   633,
+   "mj_step1(model,world);"
+  ],
+  [
+   637,
+   "look();"
+  ],
+  [
+   638,
+   "act();"
+  ],
+  [
+   415,
+   "transferState(exiting);"
+  ],
+  [
+   195,
+   "p->hip[2]=.765-.095*t;"
+  ],
+  [
+   419,
+   "rider.turn+=sat(sat(target,.19)-rider.turn,.8*STEP);"
+  ],
+  [
+   231,
+   "p->roll-=rider.damping;"
+  ],
+  [
+   293,
+   "rider.lowpass+=.012*(velocity-rider.lowpass);"
+  ],
+  [
+   300,
+   "target=door[1]+g[12]*door[4];"
+  ],
+  [
+   304,
+   "target=door[1]*cos(angle)+door[2]/door[3]*sin(angle);"
+  ],
+  [
+   315,
+   "rider.lateral=sample[1];"
+  ],
+  [
+   325,
+   "rider.turn+=sat(input.law[2]*sat(request,.28)-rider.turn,.8*STEP);"
+  ],
+  [
+   356,
+   "event(SPEED,rider.setV);"
+  ],
+  [
+   368,
+   "double lifted=ramp(rider.off);"
+  ],
+  [
+   349,
+   "rider.stop=PERIOD*round((a+(80-delta)/.564)/PERIOD);"
+  ],
+  [
+   354,
+   "double remain=(rider.stop-a)*.564;"
+  ],
+  [
+   358,
+   "rider.force=par[1]*par[3]*sat(260*err,205);"
+  ],
+  [
+   431,
+   "event(TARGET,p.goal[1][2]);"
+  ],
+  [
+   132,
+   "mj_kinematics(model,solver);"
+  ],
+  [
+   122,
+   "return mju_norm3(errors)*1000;"
+  ],
+  [
+   122,
+   "return mju_norm3(errors)*1000;"
+  ],
+  [
+   122,
+   "return mju_norm3(errors)*1000;"
+  ],
+  [
+   122,
+   "return mju_norm3(errors)*1000;"
+  ],
+  [
+   141,
+   "for(int r=0;r<3;r++)external+=J[c][48*r+i+6]*p->force[c][r];"
+  ],
+  [
+   148,
+   "world->ctrl[i]=sat(pd+world->qfrc_bias[i+6]+external,model->actuator_ctrlrange[2*i+1]);"
+  ],
+  [
+   644,
+   "mj_step2(model,world);"
+  ],
+  [
+   646,
+   "stopped=terminal(phase,rate,speed);"
+  ],
+  [
+   640,
+   "int failed=clearance();"
+  ]
+ ]
+}

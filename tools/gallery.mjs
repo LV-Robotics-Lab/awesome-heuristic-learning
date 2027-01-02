@@ -5,7 +5,7 @@ import {existsSync} from 'node:fs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
-const tasks=['pen','ball','go63','morue','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','evolved-nir','table-grid','ocr','maskless','codefield','langid','commands','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','flow','battery53','patch-antenna','tanks','envpool','anonymous-cube','star-ferry','rps'];
+const tasks=['pen','ball','go63','morue','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','evolved-nir','table-grid','ocr','maskless','codefield','langid','commands','tinytts','emg','pybot','classic','domino','loopback','sketch-4kb','swiftvo','flow','battery53','patch-antenna','tanks','envpool','anonymous-cube','star-ferry','rps'];
 const choices=[
   ['?chess=king&chessAt=last#morue','7,866'],['?chess=dev&chessN=53&chessAt=last#chess-sense','10,000'],
   ['#eight-arms','14,584'],['?eaPlan=proposal&eaArm=2&eaTarget=0&eaAt=6&eaMesh=1&eaView=touch#eight-arms','14,584'],
@@ -23,6 +23,7 @@ const choices=[
   ['#frontier-program','5,952'],['?frontierPair=18&frontierStep=1627#frontier-program','5,952'],
   ['?frontierVersion=feedback&frontierStep=5#frontier-program','5,952'],
   ['#drone-race-lab','7.602'],['?fishMode=blind#drone-race-lab','4.101'],
+  ['#tinytts','13,696'],['#tts993','15,250'],['#hl-lab-parking','5.38'],['?parkRun=80000&parkRound=first#hl-lab-parking','27.2'],
   ['?omokBudget=512#omok-hl','40'],['?wiring=3#anonymous-cube','1,565'],['?sfRoute=997&sfTurn=25#star-ferry','600,000'],['?fashionIndex=12#fmnist-hl-reg','191'],
   ['?lidarCourse=corridor_3box&lidarSeed=813701#go2-lidar','211/220'],
   ['?task=fault&layout=21#tiny-hl','22/22'],['?task=cube&condition=shifted&layout=1#five3887','0.081°'],
@@ -40,7 +41,7 @@ const choices=[
   ['?grip=whole&seed=11937687497#pen','2,048'],['?grip=whole-base&seed=11937687497#pen','2,048'],
   ['#yang-rod','18,000'],['?rodAt=300&rodTC=3&rodModel=none#yang-rod','8.61558'],['?rodHz=1&rodModel=constant#yang-rod','194,400'],
   ['#battery53','14,170'],['?sampleSet=hust#battery53','144,366'],
-  ['#g1bike','415'],['?bike=bolted&rider=1&ride=shove-left-150N-at-5s&bikeAt=post#g1bike','420'],
+  ['#g1trail','34,365,151'],['?trail=a01&trailAt=1000#g1trail','48.443'],['#g1bike','415'],['?bike=bolted&rider=1&ride=shove-left-150N-at-5s&bikeAt=post#g1bike','420'],
   ['?traffic=line#drive','610,310'],['?traffic=line&track=D-007&pilot=V5&versus=V6#drive','1,168'],
   ['#hog979','9,870'],['?hogIndex=320#hog979','10,000'],['?hogIndex=902#hog979','2,880'],
   ['#promptpo','768'],['?control=reach&round=1&seed=0#promptpo','768'],['?control=swim&round=5&seed=63#promptpo','768'],
@@ -80,6 +81,7 @@ const choices=[
   ['#myo-reach','252'],['?myoSeed=15970037#myo-reach','56'],['?myoGoal=fixed#myo-reach','252'],
   ['#sharpa-walk','2,145'],['?gait=B0#sharpa-walk','2,145'],
   ['#sharpa-general','250'],['?sgSlot=D10&sgPose=25#sharpa-general','250'],
+  ['?grip=smooth&seed=200000#pen','90'],['?grip=smooth-hybrid-poke&seed=845230#pen','90'],
   ['?grip=swivel&seed=1861891138#pen','235'],['?grip=swivel-base&seed=1861891138#pen','235'],
   ['#sharpa-lift','457'],['?wave=201#sharpa-lift','0.184'],
   ['?grip=look-direction&seed=1845240#pen','879'],['?grip=look&seed=1845257#pen','895'],

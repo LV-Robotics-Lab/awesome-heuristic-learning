@@ -1,0 +1,2072 @@
+[
+ {
+  "seed": 200000,
+  "policy": "smooth",
+  "suite": "low",
+  "native": {
+   "passed": true,
+   "turns": 20.531,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.531,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "smooth",
+  "suite": "nominal",
+  "native": {
+   "passed": true,
+   "turns": 20.637,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.637,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "smooth",
+  "suite": "sweep",
+  "native": {
+   "passed": true,
+   "turns": 20.635,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.635,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "smooth",
+  "suite": "poke",
+  "native": {
+   "passed": true,
+   "turns": 20.641,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.641,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 9,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "smooth",
+  "suite": "mass",
+  "native": {
+   "passed": true,
+   "turns": 20.674,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.674,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "smooth",
+  "suite": "mixed",
+  "native": {
+   "passed": true,
+   "turns": 20.613,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.613,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 9,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "smooth",
+  "suite": "low",
+  "native": {
+   "passed": true,
+   "turns": 20.572,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.572,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "smooth",
+  "suite": "nominal",
+  "native": {
+   "passed": true,
+   "turns": 20.678,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.678,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "smooth",
+  "suite": "sweep",
+  "native": {
+   "passed": true,
+   "turns": 20.658,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.658,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "smooth",
+  "suite": "poke",
+  "native": {
+   "passed": true,
+   "turns": 20.674,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.674,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 9,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "smooth",
+  "suite": "mass",
+  "native": {
+   "passed": true,
+   "turns": 20.688,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.688,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "smooth",
+  "suite": "mixed",
+  "native": {
+   "passed": true,
+   "turns": 20.612,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.612,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 9,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "smooth",
+  "suite": "low",
+  "native": {
+   "passed": true,
+   "turns": 20.511,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.511,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "smooth",
+  "suite": "nominal",
+  "native": {
+   "passed": true,
+   "turns": 20.634,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.634,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "smooth",
+  "suite": "sweep",
+  "native": {
+   "passed": true,
+   "turns": 20.656,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.656,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "smooth",
+  "suite": "poke",
+  "native": {
+   "passed": true,
+   "turns": 20.633,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.633,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 9,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "smooth",
+  "suite": "mass",
+  "native": {
+   "passed": true,
+   "turns": 20.654,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.654,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "smooth",
+  "suite": "mixed",
+  "native": {
+   "passed": true,
+   "turns": 20.625,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.625,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 9,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "smooth",
+  "suite": "low",
+  "native": {
+   "passed": true,
+   "turns": 20.47,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.461,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": false,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "smooth",
+  "suite": "nominal",
+  "native": {
+   "passed": true,
+   "turns": 20.606,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.606,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "smooth",
+  "suite": "sweep",
+  "native": {
+   "passed": true,
+   "turns": 20.467,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.467,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "smooth",
+  "suite": "poke",
+  "native": {
+   "passed": true,
+   "turns": 20.612,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.612,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 9,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "smooth",
+  "suite": "mass",
+  "native": {
+   "passed": true,
+   "turns": 20.599,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.599,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "smooth",
+  "suite": "mixed",
+  "native": {
+   "passed": false,
+   "turns": 0.001,
+   "survival": 1.07,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": false,
+   "turns": 0.001,
+   "survival": 1.07,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 216,
+  "lines": 9,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "smooth",
+  "suite": "low",
+  "native": {
+   "passed": true,
+   "turns": 20.541,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.541,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "smooth",
+  "suite": "nominal",
+  "native": {
+   "passed": true,
+   "turns": 20.628,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.628,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "smooth",
+  "suite": "sweep",
+  "native": {
+   "passed": true,
+   "turns": 20.65,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.65,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "smooth",
+  "suite": "poke",
+  "native": {
+   "passed": true,
+   "turns": 20.624,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.624,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 9,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "smooth",
+  "suite": "mass",
+  "native": {
+   "passed": true,
+   "turns": 20.661,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.661,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "smooth",
+  "suite": "mixed",
+  "native": {
+   "passed": true,
+   "turns": 20.627,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.627,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 9,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "hybrid",
+  "suite": "low",
+  "native": {
+   "passed": true,
+   "turns": 20.961,
+   "survival": 60,
+   "contact": 0.29,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.961,
+   "survival": 60,
+   "contact": 0.29,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "hybrid",
+  "suite": "nominal",
+  "native": {
+   "passed": true,
+   "turns": 21.068,
+   "survival": 60,
+   "contact": 0.29,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.068,
+   "survival": 60,
+   "contact": 0.29,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "hybrid",
+  "suite": "sweep",
+  "native": {
+   "passed": true,
+   "turns": 20.987,
+   "survival": 60,
+   "contact": 0.29,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.987,
+   "survival": 60,
+   "contact": 0.29,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "hybrid",
+  "suite": "poke",
+  "native": {
+   "passed": true,
+   "turns": 21.044,
+   "survival": 60,
+   "contact": 0.29,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.044,
+   "survival": 60,
+   "contact": 0.29,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 15,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "hybrid",
+  "suite": "mass",
+  "native": {
+   "passed": true,
+   "turns": 21.023,
+   "survival": 60,
+   "contact": 0.29,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.023,
+   "survival": 60,
+   "contact": 0.29,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "hybrid",
+  "suite": "mixed",
+  "native": {
+   "passed": true,
+   "turns": 21.028,
+   "survival": 60,
+   "contact": 0.29,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.028,
+   "survival": 60,
+   "contact": 0.29,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 15,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "hybrid",
+  "suite": "low",
+  "native": {
+   "passed": true,
+   "turns": 20.933,
+   "survival": 60,
+   "contact": 0.235,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.933,
+   "survival": 60,
+   "contact": 0.23500000000000001,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "hybrid",
+  "suite": "nominal",
+  "native": {
+   "passed": true,
+   "turns": 21.03,
+   "survival": 60,
+   "contact": 0.235,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.03,
+   "survival": 60,
+   "contact": 0.23500000000000001,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "hybrid",
+  "suite": "sweep",
+  "native": {
+   "passed": true,
+   "turns": 20.998,
+   "survival": 60,
+   "contact": 0.235,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.998,
+   "survival": 60,
+   "contact": 0.23500000000000001,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "hybrid",
+  "suite": "poke",
+  "native": {
+   "passed": true,
+   "turns": 21.034,
+   "survival": 60,
+   "contact": 0.235,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.034,
+   "survival": 60,
+   "contact": 0.23500000000000001,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 15,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "hybrid",
+  "suite": "mass",
+  "native": {
+   "passed": true,
+   "turns": 21.037,
+   "survival": 60,
+   "contact": 0.235,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.037,
+   "survival": 60,
+   "contact": 0.23500000000000001,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "hybrid",
+  "suite": "mixed",
+  "native": {
+   "passed": true,
+   "turns": 20.975,
+   "survival": 60,
+   "contact": 0.23,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.975,
+   "survival": 60,
+   "contact": 0.23,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 15,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "hybrid",
+  "suite": "low",
+  "native": {
+   "passed": true,
+   "turns": 20.898,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.898,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "hybrid",
+  "suite": "nominal",
+  "native": {
+   "passed": true,
+   "turns": 21.06,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.06,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "hybrid",
+  "suite": "sweep",
+  "native": {
+   "passed": true,
+   "turns": 21.069,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.069,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "hybrid",
+  "suite": "poke",
+  "native": {
+   "passed": true,
+   "turns": 21.027,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.027,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 15,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "hybrid",
+  "suite": "mass",
+  "native": {
+   "passed": true,
+   "turns": 21.082,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.082,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "hybrid",
+  "suite": "mixed",
+  "native": {
+   "passed": true,
+   "turns": 21.04,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.04,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 15,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "hybrid",
+  "suite": "low",
+  "native": {
+   "passed": true,
+   "turns": 20.92,
+   "survival": 60,
+   "contact": 0.32,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.917,
+   "survival": 60,
+   "contact": 0.32,
+   "warning": false
+  },
+  "same": false,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "hybrid",
+  "suite": "nominal",
+  "native": {
+   "passed": true,
+   "turns": 21.058,
+   "survival": 60,
+   "contact": 0.32,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.058,
+   "survival": 60,
+   "contact": 0.32,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "hybrid",
+  "suite": "sweep",
+  "native": {
+   "passed": true,
+   "turns": 20.971,
+   "survival": 60,
+   "contact": 0.32,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.971,
+   "survival": 60,
+   "contact": 0.32,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "hybrid",
+  "suite": "poke",
+  "native": {
+   "passed": true,
+   "turns": 21.057,
+   "survival": 60,
+   "contact": 0.32,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.057,
+   "survival": 60,
+   "contact": 0.32,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 15,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "hybrid",
+  "suite": "mass",
+  "native": {
+   "passed": true,
+   "turns": 21.061,
+   "survival": 60,
+   "contact": 0.32,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.061,
+   "survival": 60,
+   "contact": 0.32,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "hybrid",
+  "suite": "mixed",
+  "native": {
+   "passed": true,
+   "turns": 20.97,
+   "survival": 60,
+   "contact": 0.32,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 20.97,
+   "survival": 60,
+   "contact": 0.32,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 15,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "hybrid",
+  "suite": "low",
+  "native": {
+   "passed": false,
+   "turns": 0.286,
+   "survival": 1.25,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": false,
+   "turns": 0.286,
+   "survival": 1.25,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 252,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "hybrid",
+  "suite": "nominal",
+  "native": {
+   "passed": true,
+   "turns": 21.055,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.055,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "hybrid",
+  "suite": "sweep",
+  "native": {
+   "passed": true,
+   "turns": 21.065,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.065,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "hybrid",
+  "suite": "poke",
+  "native": {
+   "passed": true,
+   "turns": 21.052,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.052,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 15,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "hybrid",
+  "suite": "mass",
+  "native": {
+   "passed": true,
+   "turns": 21.07,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.07,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 14,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "hybrid",
+  "suite": "mixed",
+  "native": {
+   "passed": true,
+   "turns": 21.033,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 21.033,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 15,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "base",
+  "suite": "low",
+  "native": {
+   "passed": false,
+   "turns": 4.79,
+   "survival": 9.82,
+   "contact": 0.295,
+   "warning": false
+  },
+  "wasm": {
+   "passed": false,
+   "turns": 4.79,
+   "survival": 9.82,
+   "contact": 0.295,
+   "warning": false
+  },
+  "same": true,
+  "steps": 1964,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "base",
+  "suite": "nominal",
+  "native": {
+   "passed": true,
+   "turns": 30.742,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.742,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "base",
+  "suite": "sweep",
+  "native": {
+   "passed": false,
+   "turns": 3.121,
+   "survival": 6.73,
+   "contact": 0.295,
+   "warning": false
+  },
+  "wasm": {
+   "passed": false,
+   "turns": 3.121,
+   "survival": 6.73,
+   "contact": 0.295,
+   "warning": false
+  },
+  "same": true,
+  "steps": 1348,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "base",
+  "suite": "poke",
+  "native": {
+   "passed": true,
+   "turns": 30.734,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.739,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "same": false,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "base",
+  "suite": "mass",
+  "native": {
+   "passed": true,
+   "turns": 30.826,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.826,
+   "survival": 60,
+   "contact": 0.295,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 200000,
+  "policy": "base",
+  "suite": "mixed",
+  "native": {
+   "passed": false,
+   "turns": 3.736,
+   "survival": 7.98,
+   "contact": 0.295,
+   "warning": false
+  },
+  "wasm": {
+   "passed": false,
+   "turns": 3.736,
+   "survival": 7.98,
+   "contact": 0.295,
+   "warning": false
+  },
+  "same": true,
+  "steps": 1596,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "base",
+  "suite": "low",
+  "native": {
+   "passed": false,
+   "turns": 2.465,
+   "survival": 5.395,
+   "contact": 0.225,
+   "warning": false
+  },
+  "wasm": {
+   "passed": false,
+   "turns": 2.465,
+   "survival": 5.3950000000000005,
+   "contact": 0.225,
+   "warning": false
+  },
+  "same": true,
+  "steps": 1080,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "base",
+  "suite": "nominal",
+  "native": {
+   "passed": true,
+   "turns": 30.736,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.736,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "base",
+  "suite": "sweep",
+  "native": {
+   "passed": false,
+   "turns": 9.46,
+   "survival": 19.51,
+   "contact": 0.225,
+   "warning": false
+  },
+  "wasm": {
+   "passed": false,
+   "turns": 9.46,
+   "survival": 19.51,
+   "contact": 0.225,
+   "warning": false
+  },
+  "same": true,
+  "steps": 3904,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "base",
+  "suite": "poke",
+  "native": {
+   "passed": true,
+   "turns": 30.742,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.742,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "base",
+  "suite": "mass",
+  "native": {
+   "passed": true,
+   "turns": 30.856,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.856,
+   "survival": 60,
+   "contact": 0.225,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 845230,
+  "policy": "base",
+  "suite": "mixed",
+  "native": {
+   "passed": false,
+   "turns": 10.867,
+   "survival": 21.89,
+   "contact": 0.225,
+   "warning": false
+  },
+  "wasm": {
+   "passed": false,
+   "turns": 10.867,
+   "survival": 21.89,
+   "contact": 0.225,
+   "warning": false
+  },
+  "same": true,
+  "steps": 4380,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "base",
+  "suite": "low",
+  "native": {
+   "passed": false,
+   "turns": 0.796,
+   "survival": 2.63,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": false,
+   "turns": 0.796,
+   "survival": 2.63,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 528,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "base",
+  "suite": "nominal",
+  "native": {
+   "passed": true,
+   "turns": 30.743,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.743,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "base",
+  "suite": "sweep",
+  "native": {
+   "passed": true,
+   "turns": 30.786,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.786,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "base",
+  "suite": "poke",
+  "native": {
+   "passed": true,
+   "turns": 30.764,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.752,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": false,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "base",
+  "suite": "mass",
+  "native": {
+   "passed": true,
+   "turns": 30.822,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.822,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 845231,
+  "policy": "base",
+  "suite": "mixed",
+  "native": {
+   "passed": true,
+   "turns": 30.751,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.751,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "base",
+  "suite": "low",
+  "native": {
+   "passed": false,
+   "turns": 0.606,
+   "survival": 1.775,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": false,
+   "turns": 0.606,
+   "survival": 1.7750000000000001,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 356,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "base",
+  "suite": "nominal",
+  "native": {
+   "passed": true,
+   "turns": 30.771,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.773,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": false,
+  "steps": 12000,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "base",
+  "suite": "sweep",
+  "native": {
+   "passed": false,
+   "turns": 0.573,
+   "survival": 1.205,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": false,
+   "turns": 0.573,
+   "survival": 1.205,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 244,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "base",
+  "suite": "poke",
+  "native": {
+   "passed": true,
+   "turns": 30.776,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.776,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "base",
+  "suite": "mass",
+  "native": {
+   "passed": true,
+   "turns": 30.745,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.745,
+   "survival": 60,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 845232,
+  "policy": "base",
+  "suite": "mixed",
+  "native": {
+   "passed": false,
+   "turns": 0.002,
+   "survival": 0.975,
+   "contact": 0.315,
+   "warning": false
+  },
+  "wasm": {
+   "passed": false,
+   "turns": 0.002,
+   "survival": 0.975,
+   "contact": 0.315,
+   "warning": false
+  },
+  "same": true,
+  "steps": 196,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "base",
+  "suite": "low",
+  "native": {
+   "passed": false,
+   "turns": 0.628,
+   "survival": 1.6,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": false,
+   "turns": 0.628,
+   "survival": 1.6,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 320,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "base",
+  "suite": "nominal",
+  "native": {
+   "passed": true,
+   "turns": 30.796,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.796,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "base",
+  "suite": "sweep",
+  "native": {
+   "passed": true,
+   "turns": 30.81,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.81,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "base",
+  "suite": "poke",
+  "native": {
+   "passed": true,
+   "turns": 30.782,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.782,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "base",
+  "suite": "mass",
+  "native": {
+   "passed": true,
+   "turns": 30.829,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.829,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 7,
+  "fused": true
+ },
+ {
+  "seed": 845233,
+  "policy": "base",
+  "suite": "mixed",
+  "native": {
+   "passed": true,
+   "turns": 30.782,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "wasm": {
+   "passed": true,
+   "turns": 30.782,
+   "survival": 60,
+   "contact": 0.25,
+   "warning": false
+  },
+  "same": true,
+  "steps": 12000,
+  "lines": 8,
+  "fused": true
+ }
+]

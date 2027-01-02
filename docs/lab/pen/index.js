@@ -118,7 +118,7 @@ export function observe(data, drop) {
   ];
 }
 
-export async function load({zh,signal,options,accelerate=true}) {
+export async function load({zh,signal,options,seed,accelerate=true}) {
   if(options?.grip?.startsWith('fingers')){
     const extension=await import('./fingers/index.js?v=length1');
     return extension.load({zh,signal,options,accelerate});
@@ -130,6 +130,10 @@ export async function load({zh,signal,options,accelerate=true}) {
   if(/^(?:seven(?:-base|-early|-third|-hour(?:-base)?)?|noesis(?:-wide)?(?:-base)?)$/.test(options?.grip)){
     const extension=await import('./paired/index.js');
     return extension.load({zh,signal,options,accelerate});
+  }
+  if(options?.grip?.startsWith('smooth')){
+    const extension=await import('./smooth/index.js');
+    return extension.load({zh,signal,options,seed,accelerate});
   }
   if(/^swivel(-base)?$/.test(options?.grip)){
     const extension=await import('./swivel/index.js');

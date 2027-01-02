@@ -1,3 +1,4 @@
+import {driveMenu} from './menu.js';
 import {kernels} from './car.js';
 import {average,experiment,scripts,settings,split,tracks} from './engine.js';
 import {arena} from './arena.js';
@@ -41,19 +42,7 @@ export async function load({view,zh,signal,restart,seekTo}){
   head.querySelector('strong').replaceWith(pickers);
   const family=document.createElement('select');
   family.dataset.dr='task';
-  family.title=family.ariaLabel=t('Driving task','驾驶任务');
-  family.add(new Option(t('CarRacing','赛道'),'car'));
-  family.add(new Option(t('Highway','高速路'),'highway'));
-  family.add(new Option(t('Roundabout','环岛'),'roundabout'));
-  family.add(new Option(t('Line follower','小车循迹'),'line'));
-  family.value=['highway','roundabout'].includes(kind)?kind:'car';
-  pickers.append(family);
-  family.onchange=()=>{
-    const url=new URL(location.href);
-    for(const p of ['traffic','track','scenario','line'])url.searchParams.delete(p);
-    if(family.value!=='car')url.searchParams.set('traffic',family.value);
-    location.assign(url);
-  };
+  pickers.append(driveMenu(family,t,['highway','roundabout'].includes(kind)?kind:'car'));
   if(family.value!=='car'){
     const traffic=await import('./traffic/index.js');
     signal.throwIfAborted();

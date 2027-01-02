@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Speech synthesis worker checks</title>
+<h1>Speech synthesis worker checks</h1>
+<pre id="result"></pre>
+<script type="module">
+const result=document.querySelector('#result');
+try{
+  for(const id of ['tinytts','tts993']){
+    const suite=await (await fetch('../'+id+'/verified.json')).json();
+    const worker=new Worker('../../docs/lab/tinytts/worker.js',{type:'module'});
+    try{
+      const send=message=>new Promise((resolve,reject)=>{
+        worker.onmessage=({data:d})=>d.type==='error'?reject(new Error(d.why)):resolve(d);
+        worker.onerror=e=>reject(new Error(e.message));
+        worker.postMessage(message);
+      });
+      result.textContent+=id+'\n';
+      await send({type:'boot',payload:{id}});
+      for(const c of suite.cases){
+        const {batch}=await send({type:'start',seq:1,count:1000,payload:{text:c.text}});
+        const end=batch.at(-1);
+        const parts=batch.filter(x=>x.add).map(({add:p})=>[p.label,p.start,p.end]);
+        const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+        if(!end.last||end.hash!==c.sha256||end.samples!==c.samples||atob(end.pcm).length!==2*c.samples||
+          !same(parts,c.boundaries)||!same(batch.map(x=>x.pos),c.trace))throw Error(c.text);
+        result.textContent+='  '+c.text+' · '+c.samples+' samples · OK\n';
+      }
+    }finally{worker.terminate()}
+  }
+  result.dataset.state='pass';
+}catch(e){result.dataset.state='fail';result.textContent+=e.message;throw e}
+</script>
+</html>

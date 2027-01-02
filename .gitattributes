@@ -37,3 +37,10 @@ docs/lab/flight-nav/Eigen-MPL2.txt -whitespace linguist-vendored
 docs/lab/flight-nav/Emscripten-LICENSE.txt -whitespace linguist-vendored
 docs/lab/flight-nav/YOPO-LICENSE.txt -whitespace linguist-vendored
 docs/lab/g1-cem-walk/mujoco.js -whitespace linguist-vendored
+
+# Keep Chrono's generated loader and upstream notices intact.
+docs/lab/hl-lab-parking/Chrono-LICENSE.txt -whitespace linguist-vendored
+docs/lab/hl-lab-parking/licenses/*.txt -whitespace linguist-vendored
+docs/lab/hl-lab-parking/chrono.mjs -whitespace linguist-generated
+# The blank context lines in this upstream patch carry a leading space.
+tools/hl-lab-parking/lock.patch whitespace=-blank-at-eol

@@ -355,6 +355,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('One return counts on the first in-bounds landing within 1.5 m of the target in self-play. The eight-serve test uses 2.5 m and can project a ball still in flight. The Compare panel separates stored results from your live run.',
       '双机每次回球要在界内首次落地，且距目标不超过 1.5 米。八球测试的半径为 2.5 米，裁判可对仍在飞行的回球推演落点。对照面板分列记录值和本机这次实跑值。'),
     'g1-tennis/README.md','g1-tennis/compare.csv');
+  if(id==='g1trail')return row(t('G1 · Mountain ride · MuJoCo 4.2.0','G1 · 山路骑行 · MuJoCo 4.2.0'),
+    t('The browser recomputes 29 motor torques at 500 Hz. Across 200 courses and two signal tests, all 34,365,151 pose samples matched the original C++ rider compiled to WebAssembly. The original Python judge scored those runs separately.',
+      '浏览器以 500 Hz 实时重算 29 路力矩。200 条路线与两次信号测试的 34,365,151 份位姿都与编译到 WebAssembly 的原版 C++ 骑手一致。原版 Python 评测器单独对这些运行评分。'),
+    t('Standard and stress results were 95/100 and 92/100 here. The author reported 89/100 and 96/100. Individual verdicts differed on 24 routes. At Light A/B the first differing pose came at 48.443 s.',
+      '标准组和压力组分别通过 95/100、92/100，作者记录为 89/100、96/100。有 24 条路线的判定不同。信号对照中位姿首次不同的时刻为 48.443 秒。'),
+    'g1trail/README.md','g1trail/checks.csv',t('Per-course results','逐路线结果'));
   if(id==='g1bike')return row(t('G1 cycling · MuJoCo 3.16.0','G1 骑行 · MuJoCo 3.16.0'),
     t('15 Python riders × 28 conditions. Native Python matched all 420 published results. Chrome matched 415 finish flags and 378 stop times.',
       '15 套 Python 骑行程序各测 28 种条件。原生 Python 复核与作者 420 局记录一致。Chrome 有 415 局是否完赛一致，378 局结束时刻一致。'),
@@ -948,6 +954,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('A pass requires contact and at least ten net effective turns in 60 s without a drop or warning. Chrome matched Python on all 768 command sequences and verdicts. Live sensor uses a new noise draw.',
       '通过需在 60 秒内接触过笔、净转至少十圈且没有落地或仿真警告。浏览器与原生 Python 的 768 组指令和判定全部一致。实时测量使用新噪声。'),
     'pen/load/README.md','pen/load/results.csv');
+  if(id==='pen'&&grip?.startsWith('smooth'))return row(t('Dex5-S · Smooth catch','Dex5-S · 平滑接笔'),
+    t('Compare three controllers on the same five releases under six conditions. Python and WebAssembly agreed on the outcome, first contact and floor contact in all 90 runs.',
+      '三种控制器使用相同的五个开局，在六种条件下比较。90 次运行中，Python 和 WebAssembly 对成败、首次接触和触地时刻的判断一致。'),
+    t('Effective turns differed by at most 0.012. The five examples in each condition illustrate individual catches. Leo used 128 releases per condition to measure success rates.',
+      '有效圈数最大相差 0.012 圈。每种条件下的五个开局用于观察接笔过程。Leo 的成功率来自每种条件的 128 次开局。'),
+    'pen/smooth/README.md','pen/smooth/checks.json');
   if(id==='pen'&&grip?.startsWith('swivel'))return row(t('Dex5-S · Horizontal spin','Dex5-S · 水平转笔'),
     t('On the same 256 releases, the site’s WebAssembly engine recorded 217 horizontal-spin passes for Swivel and 33 for the baseline. The author reported 214 and 36.',
       '同样的 256 个开局，本站的 WebAssembly 引擎测得 Swivel 通过水平转笔检查 217 次，基线 33 次。作者报告的是 214 次和 36 次。'),
@@ -1342,6 +1354,24 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('These clips are selected from Speech Commands v0.01. The author reports 95.96% class-balanced accuracy on a separate v2 test set of 4,890 examples.',
       '这里的录音选自 Speech Commands v0.01。作者报告在另一份包含 4,890 条样本的 v2 测试集上取得 95.96% 的类别平衡准确率。'),
     'kws/README.md','kws/verification.json');
+  if(id==='tinytts')return row(t('tinyTTS · Two languages','tinyTTS · 中英文合成'),
+    t('The 98,237-byte Python program synthesizes sound at 16 kHz. It reads the text and builds a waveform locally.',
+      '98,237 字节的 Python 程序读取文字，在本机生成 16 kHz 波形。'),
+    t('WAV bytes, unit boundaries and trace order matched native Python for all six phrases. “你好世界” gives 13,696 samples and “Hello” gives 6,912. Intelligibility was not tested.',
+      '六句的 WAV 字节、音段边界和执行顺序均与原生 Python 一致。“你好世界”生成 13,696 个采样点，“Hello”生成 6,912 个。未评估听辨率。'),
+    'tinytts/README.md','tinytts/verified.json');
+  if(id==='tts993')return row(t('Mandarin · Tone-marked pinyin','普通话 · 带声调的拼音'),
+    t('The 993-byte synthesizer reads phonetic symbols. A separate frontend converts numbered pinyin to those symbols.',
+      '993 字节合成器读取音标，独立的前端把数字标调的拼音转换为音标。'),
+    t('With NumPy seed 12, WAV bytes, syllable boundaries and trace order matched native Python for all five phrases. “ni3 hao3 shi4 jie4” produces 15,250 samples at 16 kHz.',
+      '将 NumPy 种子设为 12 后，五句的 WAV 字节、音节边界与执行顺序均与原生 Python 一致。“ni3 hao3 shi4 jie4”生成 15,250 个 16 kHz 采样点。'),
+    'tts993/README.md','tts993/verified.json');
+  if(id==='hl-lab-parking')return row(t('Chrono · Parallel parking','Chrono · 侧方停车'),
+    t('The second controller parked on all 13 archived starts in Chrono WebAssembly. Its final position differed from the author’s records by at most 5.38 cm. Small differences in braking affect the path and score.',
+      '在 Chrono WebAssembly 中，第二版在 13 个存档开局全部泊车成功，终点位置与作者记录最大相差 5.38 厘米。制动差异会影响路径和得分。'),
+    t('Try #80000. Round 1 times out after 180 s. Round 2 first adjusts the approach angle and parks in 27.2 s. These are simulations on selected starts.',
+      '试试 #80000。第一版在 180 秒后超时。第二版先调整入库角度，27.2 秒后成功泊车。结果来自选定的仿真开局。'),
+    'hl-lab-parking/README.md','hl-lab-parking/checks.json');
   if(id==='commands')return row(t('Speech Commands · Test recordings','语音口令 · 测试录音'),
     t('Chrome matched NumPy on all 6,835 listed speech clips. With ten choices, 1,918 of 2,567 target words were correct (74.72%).',
       '清单中的 6,835 段语音，Chrome 与 NumPy 的预测全部一致。在十选一的测试里，2,567 条目标口令答对了 1,918 条（74.72%）。'),

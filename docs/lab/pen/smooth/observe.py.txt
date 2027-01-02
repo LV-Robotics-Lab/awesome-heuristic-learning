@@ -1,0 +1,93 @@
+"""Capture selected values inside the two pinned Python controllers."""
+import ast
+import json
+import sys
+
+calls=[]
+def viewed(fn, *args):
+    # Keep direct calls into the policy and its named helpers, without
+    # instrumenting the NumPy implementation, AST sampler or Python internals.
+    def profile(frame, kind, obj):
+        if kind not in ("call", "c_call") or frame.f_code.co_filename!="leo.py":
+            return
+        name=frame.f_code.co_name
+        if kind=="call" and name in ("play","reset","act","<genexpr>"):
+            return
+        if kind=="c_call" and obj.__name__ not in ("atan2","cos","sin","atanh","ord","copy","append"):
+            return
+        path=[obj.__name__] if kind=="c_call" else []
+        while frame and frame.f_code.co_filename=="leo.py":
+            owner=frame.f_code.co_name
+            if owner=="<genexpr>":return
+            path.append(owner)
+            frame=frame.f_back
+        calls.append(" › ".join(reversed(path)))
+    calls.clear()
+    sys.setprofile(profile)
+    try:
+        return fn(*args)
+    finally:
+        sys.setprofile(None)
+
+
+def instrument(text, hybrid):
+    global env
+    # Insert read-only samples after real operations, including conditional branches.
+    # The compressed program puts several assignments on each source line.
+    markers = {
+        75: 'sample("init",75,self.phase,self.w,self.c_shift)',
+        84: 'sample("camera",84,float(pos[2]))',
+        92: 'sample("gate",92,float(self.pos_ema[2]),self.caught)',
+        99: 'sample("shift",99,self.phase)',
+        103: 'sample("lean",103,p,lean_scale,float(t_step[0]))',
+        113: 'sample("weight",113,i0,i1,f,self.blend)',
+        115: 'sample("blend",114,float(target[0]))',
+        118: 'sample("catch",117,float(target[0]))',
+        120: 'sample("advance",120,self.phase,step)',
+    } if hybrid else {
+        'P': 'sample("decode",3,len(P),len(P[0]))',
+        'w': 'sample("init",3,p,w)',
+        'R': 'samples.append([k,(k+1)%8,g,b])'
+    }
+    class Hook(ast.NodeTransformer):
+        def visit(self, node):
+            node = super().visit(node)
+            if not isinstance(node, (ast.Assign,ast.AugAssign,ast.If)):
+                return node
+            if hybrid:
+                name = node.lineno
+            else:
+                if isinstance(node,ast.If):return node
+                if isinstance(node,ast.Assign):
+                    name = node.targets[0].id
+                    if name == "R":return node
+                else:name=node.target.id
+            if name in markers:
+                return [node, ast.parse(markers[name]).body[0]]
+            return node
+    def sample(*values):
+        records.append([*values,calls.copy()])
+        calls.clear()
+    env = dict(__name__="leo",sample=sample,samples=[])
+    module = ast.fix_missing_locations(Hook().visit(ast.parse(text)))
+    exec(compile(module,"leo.py","exec"),env)
+
+def start(text):
+    global controller, records
+    records=[]
+    eye=json.loads(text)
+    if "play" in env:
+        env["samples"].clear()
+        opening,loop=viewed(env["play"],eye)
+        records.append(["plan",6,len(opening)+len(loop),calls.copy()])
+        return json.dumps([records,opening+loop,env["samples"]])
+    controller=env["create_controller"]()
+    viewed(controller.reset,eye)
+    return json.dumps([records])
+
+def act(tick,text):
+    global records
+    records=[]
+    # The published act() reads exactly these two keys.
+    output=viewed(controller.act,{"tick":tick,"eye":json.loads(text)})
+    return json.dumps([records,output.tolist()])
