@@ -113,6 +113,18 @@
       if(window.labCases['kori-adroit']&&['hammer','relocate'].includes(e.id))
         ref.unshift([local('','kori-adroit','task='+e.id),
           e.id==='hammer'?['Swing the hammer →','挥锤 →']:['Lift the ball →','搬球 →'],'run']);
+      if(window.labCases['kori-digits']&&e.id==='digits')
+        ref.unshift([local('','kori-digits','shiftIndex=167&shiftDir=right'),['Center the ink →','居中笔迹 →'],'run']);
+      if(window.labCases['kori-recommend']&&e.id==='recommend')
+        ref.unshift([local('','kori-recommend','recWorld=hidden'),['Try the feed →','试用推荐系统 →'],'run']);
+      if(window.labCases['kori-cache']&&e.id==='cache')
+        ref.unshift([local('','kori-cache'),['Compare evictions →','对比缓存淘汰 →'],'run']);
+      if(window.labCases['kori-grid']&&e.id==='minigrid')
+        ref.unshift([local('','kori-grid','gridTask=box&gridV=4'),['Fetch the box →','取回箱子 →'],'run']);
+      if(window.labCases['kori-grid']&&e.id==='babyai')
+        ref.unshift([local('','kori-grid','gridTask=blocked&gridV=3'),['Clear the doorway →','移开门前障碍 →'],'run']);
+      if(window.labCases['kori-mapf']&&e.id==='mapf')
+        ref.unshift([local('','kori-mapf','fleet=210&priority=risk'),['Route 210 robots →','规划 210 台机器人 →'],'run']);
       if(e.id==='act')ref.unshift([local('',window.labCases['kori-five']?'kori-five':'notes-kori-five'),['Two pushes →','双次扰动 →'],'run']);
       detail.append(el('p',null,e.detail),links(ref));
       row.append(heading,detail);list.append(row);rows.push(row);

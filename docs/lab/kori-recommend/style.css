@@ -1,0 +1,48 @@
+.kori-recommend{--stage:clamp(425px,34vw,495px);--kr-edge:#414a43}
+.kori-recommend .stage-head{gap:6px;display:flex}
+.kori-recommend .stage-head select:first-child{flex:1}
+.kr-wrap{container-type:inline-size;display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:14px var(--rv-inset);gap:9px;overflow:auto;font-size:13px;color:#c7d0ca}
+.kr-config,.kr-jumps,.kr-feedback,.kr-summary{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.kr-config label{display:flex;gap:5px;align-items:center;white-space:nowrap;cursor:pointer}
+.kr-config input{accent-color:#ff8559;margin:0}
+.kr-num{font:var(--rv-mono);margin-left:auto;white-space:nowrap}
+.kr-forecast{font-size:15px;color:#e5ece6}
+.kr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kr-card{background:#202824;border:2px solid #303b34;overflow:hidden;border-radius:11px;padding:4px 4px 7px;line-height:1.5}
+.kr-card b,.kr-card>div:not(.kr-pic){display:flex;align-items:center;justify-content:space-between;padding-inline:6px}
+.kr-card b{display:block;color:#fff;font-size:14px;margin:6px 0 3px}
+.kr-card output{font:var(--rv-mono);color:#eff4ef}
+.kr-card .kr-changed,.kr-clicks{color:#99e5c8}
+.kr-pic{position:relative}
+.bench.kori-recommend .kr-pic svg{height:auto!important;display:block;width:100%!important;stroke:none!important;border-radius:6px;max-height:108px}
+.kr-pic span:not(:empty){position:absolute;left:5px;bottom:5px;line-height:1.45;background:#16201cee;padding:2px 6px;border-radius:5px;color:white;font-weight:600}
+.kr-shown{border-color:#ff895c;background:#372b23}
+.kr-action{color:#ffac80;font-size:15px}
+.kr-feedback>div{line-height:1.6}
+.kr-feedback button,.kr-jumps button{padding:6px 10px;border:1px solid #546359;border-radius:7px;background:#242d28;color:white;font-size:13px;white-space:nowrap}
+.kr-wrap button:hover{border-color:#98c6ad;background:#334139}
+.kr-wrap button:disabled{opacity:.42;pointer-events:none}
+.kr-summary{border-top:1px solid var(--kr-edge);padding-top:9px;font:14px/1.4 var(--mono);flex-wrap:wrap}
+.kr-jumps{justify-content:flex-start}
+@container (max-width:470px){
+  .kr-card b,.kr-card>div:not(.kr-pic){padding-inline:2px;font-size:12px}
+  .kr-card>div:not(.kr-pic){flex-direction:column;align-items:flex-start}
+  .kr-grid,.kr-jumps,.kr-config{gap:5px}
+  .kr-num{margin:0}
+  .kr-feedback button,.kr-jumps button,.kr-config,.kr-summary,.kr-update,.kr-pic{font-size:12px}
+  .kr-config select,.kr-jumps button,.kr-feedback button{padding-inline:5px}
+  .kr-config{flex-wrap:wrap}
+  .kr-forecast,.kr-action{font-size:13px}
+  .kr-pic span:not(:empty){left:1px;bottom:2px;padding:2px 3px}
+}
+@media(max-width:540px){
+  .bench.kori-recommend{--stage:446px;--rv-inset:9px}
+  .kori-recommend .stage-head{gap:4px;padding-inline:7px}
+  .kori-recommend .stage-head select{font-size:12px;padding-inline:3px}
+  .kori-recommend .stage-head select:first-child{min-width:30%}
+}
+@media(max-width:460px){
+  .kori-recommend .stage-head select:first-child{flex:0 1 24%;min-width:20%}
+  .kori-recommend .stage-head .kr-policy{flex:1 1 43%}
+  .kori-recommend .stage-head .kr-world{flex:1 1 31%}
+}

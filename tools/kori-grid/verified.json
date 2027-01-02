@@ -1,0 +1,215 @@
+{
+  "commit": "1eee18e784b768a96a762386da5f245502f4fa72",
+  "environment": {
+    "minigrid": "3.3.0",
+    "gymnasium": "1.4.0"
+  },
+  "native": {
+    "python": "3.12.15",
+    "numpy": "2.6.0"
+  },
+  "browser": {
+    "python": "3.14.2",
+    "numpy": "2.4.6"
+  },
+  "cases": 2400,
+  "actions": 158533,
+  "successes": 2212,
+  "different_actions": 0,
+  "different_observations": 0,
+  "different_archive_scores": 0,
+  "groups": [
+    {
+      "task": "MiniGrid-ObstructedMaze-Full-v1",
+      "version": 2,
+      "trials": 100,
+      "successes": 84,
+      "actions": 13105,
+      "sha256": "59b5b723fe175b09377f0b5db22b67465b21b2a4f02a79d094399f25fbadc83d"
+    },
+    {
+      "task": "MiniGrid-ObstructedMaze-Full-v1",
+      "version": 4,
+      "trials": 100,
+      "successes": 100,
+      "actions": 12531,
+      "sha256": "48bb5bb4a00ee9542845b4953bc12c959262d931ddd550a060a159f281520b75"
+    },
+    {
+      "task": "MiniGrid-BlockedUnlockPickup-v0",
+      "version": 2,
+      "trials": 100,
+      "successes": 58,
+      "actions": 1982,
+      "sha256": "3f27e54fd98499c44f85177808214657a03c919d696344968ed74a4397c392e0"
+    },
+    {
+      "task": "MiniGrid-BlockedUnlockPickup-v0",
+      "version": 4,
+      "trials": 100,
+      "successes": 100,
+      "actions": 2731,
+      "sha256": "4d367b971233780305bbc9051aec9907f06e01cd7f2e68d1a16fb42320889be1"
+    },
+    {
+      "task": "MiniGrid-KeyCorridorS6R3-v0",
+      "version": 2,
+      "trials": 100,
+      "successes": 100,
+      "actions": 6819,
+      "sha256": "1e4daab61ca12f34018aa6c5d4e2d765ceb112502660a43e8fda7d4a84fa59df"
+    },
+    {
+      "task": "MiniGrid-KeyCorridorS6R3-v0",
+      "version": 4,
+      "trials": 100,
+      "successes": 100,
+      "actions": 6819,
+      "sha256": "1e4daab61ca12f34018aa6c5d4e2d765ceb112502660a43e8fda7d4a84fa59df"
+    },
+    {
+      "task": "BabyAI-BossLevel-v0",
+      "version": 1,
+      "trials": 100,
+      "successes": 82,
+      "actions": 8383,
+      "sha256": "d818a07864c68e8a5cbcfe7027ebd2596b94174cd0a9e91f09bb5393a952fc13"
+    },
+    {
+      "task": "BabyAI-BossLevel-v0",
+      "version": 2,
+      "trials": 100,
+      "successes": 99,
+      "actions": 10086,
+      "sha256": "6fc9da5adabb85b369630d0e549c4889d770314670e5d4e86941a7e95ab25bfb"
+    },
+    {
+      "task": "BabyAI-BossLevel-v0",
+      "version": 3,
+      "trials": 100,
+      "successes": 100,
+      "actions": 10097,
+      "sha256": "6b6da2c79d2cd35efccfed380c5d20ec3750b2ff460d686f416d47e46d4b2560"
+    },
+    {
+      "task": "BabyAI-GoToSeq-v0",
+      "version": 1,
+      "trials": 100,
+      "successes": 100,
+      "actions": 8523,
+      "sha256": "12a56723b7ada3c1a600ca872c50cbf93216fd72fd420ba151cfb3206e8d6e24"
+    },
+    {
+      "task": "BabyAI-GoToSeq-v0",
+      "version": 2,
+      "trials": 100,
+      "successes": 100,
+      "actions": 8523,
+      "sha256": "12a56723b7ada3c1a600ca872c50cbf93216fd72fd420ba151cfb3206e8d6e24"
+    },
+    {
+      "task": "BabyAI-GoToSeq-v0",
+      "version": 3,
+      "trials": 100,
+      "successes": 100,
+      "actions": 8523,
+      "sha256": "12a56723b7ada3c1a600ca872c50cbf93216fd72fd420ba151cfb3206e8d6e24"
+    },
+    {
+      "task": "BabyAI-UnlockToUnlock-v0",
+      "version": 1,
+      "trials": 100,
+      "successes": 92,
+      "actions": 4190,
+      "sha256": "dca751709741b066a013a2bf61567df6830bfbcc4f9dca32effd1c4b2e0e3b0a"
+    },
+    {
+      "task": "BabyAI-UnlockToUnlock-v0",
+      "version": 2,
+      "trials": 100,
+      "successes": 98,
+      "actions": 4467,
+      "sha256": "24f0d8f2b45042bd876bb2b89f865f4f47e04be034d79a8a473c0a4fdb6f9458"
+    },
+    {
+      "task": "BabyAI-UnlockToUnlock-v0",
+      "version": 3,
+      "trials": 100,
+      "successes": 100,
+      "actions": 4579,
+      "sha256": "05c7c546c5e3be73e1c4326c9e1e7c7443c975cf81d524e2cb4f18b2af45be92"
+    },
+    {
+      "task": "BabyAI-BlockedUnlockPickup-v0",
+      "version": 1,
+      "trials": 100,
+      "successes": 0,
+      "actions": 303,
+      "sha256": "73c5f2724a7e882c46b8e5f98f5f33723eb9f1084a7a617add1a7a85d535e755"
+    },
+    {
+      "task": "BabyAI-BlockedUnlockPickup-v0",
+      "version": 2,
+      "trials": 100,
+      "successes": 99,
+      "actions": 2746,
+      "sha256": "725bae1ae7e58b1ffd347a60de49fec47beedd6f7bcc2a93629a8df0c5050664"
+    },
+    {
+      "task": "BabyAI-BlockedUnlockPickup-v0",
+      "version": 3,
+      "trials": 100,
+      "successes": 100,
+      "actions": 2887,
+      "sha256": "73d7f3c2182e2317003fc4fa510ca6e23c0751340e978e7dd98137234804806d"
+    },
+    {
+      "task": "BabyAI-KeyCorridorS6R3-v0",
+      "version": 1,
+      "trials": 100,
+      "successes": 100,
+      "actions": 12399,
+      "sha256": "a09b8aa1ca881aea683c4638e43307dd946cae1de72d5da10970720890b6afcb"
+    },
+    {
+      "task": "BabyAI-KeyCorridorS6R3-v0",
+      "version": 2,
+      "trials": 100,
+      "successes": 100,
+      "actions": 12399,
+      "sha256": "a09b8aa1ca881aea683c4638e43307dd946cae1de72d5da10970720890b6afcb"
+    },
+    {
+      "task": "BabyAI-KeyCorridorS6R3-v0",
+      "version": 3,
+      "trials": 100,
+      "successes": 100,
+      "actions": 12399,
+      "sha256": "da4b25a0778bfbfc0b871f665de659839eda05638f9bc9837011d9f05c2ac08e"
+    },
+    {
+      "task": "BabyAI-PutNextLocal-v0",
+      "version": 1,
+      "trials": 100,
+      "successes": 100,
+      "actions": 1298,
+      "sha256": "20bac2b63271e212abc270ef7b61b1a962da4bf2efa583937368c2e4ea869d12"
+    },
+    {
+      "task": "BabyAI-PutNextLocal-v0",
+      "version": 2,
+      "trials": 100,
+      "successes": 100,
+      "actions": 1372,
+      "sha256": "6cc847ec258ae3875c60b2bf3de4d35f07fcb56f8c6d91594e885622d4b4b505"
+    },
+    {
+      "task": "BabyAI-PutNextLocal-v0",
+      "version": 3,
+      "trials": 100,
+      "successes": 100,
+      "actions": 1372,
+      "sha256": "6cc847ec258ae3875c60b2bf3de4d35f07fcb56f8c6d91594e885622d4b4b505"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "source": "koriyoshi2041/heuristic-learning-experiments@1eee18e784b768a96a762386da5f245502f4fa72/extensions/cache",
+  "data": "cache2k/cache2k-benchmark@738948d580e757377e755f0c3bfa2ac8f818ffcd",
+  "gzipSHA256": "a858230a992256f86462f06cd04d3d709b734e5d3dca65aaf7e60a9ac426606e",
+  "uint32beSHA256": "2d65b34c3352a59779a1ac9604e3f40fd777c5fd182aaca8baf1e64b01eaa2ac",
+  "requests": 6015,
+  "blocks": 2529,
+  "cppSHA256": {
+    "v2.hpp": "92c230298e0a9e215f05ca2c86e128caf9afb55e845acbfa9ef7ee1d30856d6e",
+    "blend.hpp": "3451ae645df86af47e687c436b3e81d8c6d12b77b72fc227fcbe330594705018",
+    "cache.cpp": "a47d8ad78e70837de6560066051b017d6c33290c3a84b9ed883cbdb828eefa67"
+  },
+  "runtime": "v26.15.0",
+  "authorCppMisses": [
+    {
+      "capacity": 500,
+      "MIN": 3954,
+      "LRU": 5958,
+      "ARC": 5932,
+      "SIEVE": 5932,
+      "Reuse": 5776,
+      "Decay": 4944,
+      "Blend": 5102
+    },
+    {
+      "capacity": 1000,
+      "MIN": 2819,
+      "LRU": 5341,
+      "ARC": 4733,
+      "SIEVE": 4130,
+      "Reuse": 3926,
+      "Decay": 3813,
+      "Blend": 3813
+    },
+    {
+      "capacity": 2000,
+      "MIN": 2529,
+      "LRU": 2562,
+      "ARC": 2562,
+      "SIEVE": 2562,
+      "Reuse": 2562,
+      "Decay": 2562,
+      "Blend": 2562
+    }
+  ],
+  "webVsCpp": [
+    {
+      "slots": 500,
+      "rule": "decay",
+      "misses": 4944,
+      "arcMisses": 5932,
+      "hitAndEvictionMatchesBothPolicies": 6015,
+      "disagreeingHitOutcomesAgainstARC": 990,
+      "maxAbsDiff": {
+        "heat": 3.552713678800501e-15,
+        "rank": 1.8189894035458565e-12,
+        "arcTarget": 0.0
+      }
+    },
+    {
+      "slots": 500,
+      "rule": "blend",
+      "misses": 5102,
+      "arcMisses": 5932,
+      "hitAndEvictionMatchesBothPolicies": 6015,
+      "disagreeingHitOutcomesAgainstARC": 832,
+      "maxAbsDiff": {
+        "heat": 3.552713678800501e-15,
+        "rank": 1.8189894035458565e-12,
+        "arcTarget": 0.0
+      }
+    },
+    {
+      "slots": 1000,
+      "rule": "decay",
+      "misses": 3813,
+      "arcMisses": 4733,
+      "hitAndEvictionMatchesBothPolicies": 6015,
+      "disagreeingHitOutcomesAgainstARC": 920,
+      "maxAbsDiff": {
+        "heat": 7.105427357601002e-15,
+        "rank": 3.637978807091713e-12,
+        "arcTarget": 0.0
+      }
+    },
+    {
+      "slots": 1000,
+      "rule": "blend",
+      "misses": 3813,
+      "arcMisses": 4733,
+      "hitAndEvictionMatchesBothPolicies": 6015,
+      "disagreeingHitOutcomesAgainstARC": 920,
+      "maxAbsDiff": {
+        "heat": 7.105427357601002e-15,
+        "rank": 3.637978807091713e-12,
+        "arcTarget": 0.0
+      }
+    },
+    {
+      "slots": 2000,
+      "rule": "decay",
+      "misses": 2562,
+      "arcMisses": 2562,
+      "hitAndEvictionMatchesBothPolicies": 6015,
+      "disagreeingHitOutcomesAgainstARC": 0,
+      "maxAbsDiff": {
+        "heat": 2.6645352591003757e-15,
+        "rank": 1.0913936421275139e-11,
+        "arcTarget": 0.0
+      }
+    },
+    {
+      "slots": 2000,
+      "rule": "blend",
+      "misses": 2562,
+      "arcMisses": 2562,
+      "hitAndEvictionMatchesBothPolicies": 6015,
+      "disagreeingHitOutcomesAgainstARC": 0,
+      "maxAbsDiff": {
+        "heat": 2.6645352591003757e-15,
+        "rank": 1.0913936421275139e-11,
+        "arcTarget": 0.0
+      }
+    }
+  ]
+}

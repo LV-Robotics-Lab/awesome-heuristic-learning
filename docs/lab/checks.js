@@ -301,6 +301,10 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     'nativepilot-so101/README.md','nativepilot-so101/checks.json');
   if(id==='nano-sign')return row(t('Nano Sign Reader · 6,784 B of learned data','Nano Sign Reader · 6,784 B 学习数据'),t('The original program classified 966 of 1,000 demo images correctly. The instrumented copy returned the same labels and all 43,000 integer scores matched a separate computation.','原程序在 1,000 张演示图片中认对 966 张。记录中间值的版本输出完全相同，独立计算的 43,000 个整数类分也全部一致。'),t('The author reports 96.59% on 12,630 test photos. The browser exercise covers the 1,000 examples in the release.','作者报告 12,630 张测试图片上的准确率为 96.59%。浏览器复测覆盖公开的 1,000 张示例图。'),
     'nano-sign/README.md','nano-sign/verified.json');
+  if(id==='kori-digits')return row(t('Two-pixel shifts','两像素平移'),t('Run two classifiers on the same digit, shifted two pixels in each direction. Centering the ink raised the number correct in all four directions from 5,009 to 9,518 for 147 B, and from 5,265 to 9,506 for 154 B.','同一个数字往四个方向平移两像素，再用两段程序识别。居中后，147 B 四向全对从 5,009 升至 9,518，154 B 从 5,265 升至 9,506。'),t('All 160,000 predictions on shifted and recentered images match native NumPy. The original byte programs run with 64-bit integer powers.','160,000 次偏移和居中后的分类结果与原生 NumPy 一致，原程序的整数幂按 64 位计算。'),
+    'kori-digits/README.md','kori-digits/verified.json');
+  if(id==='kori-cache')return row(t('Glimpse · cache2k','Glimpse · cache2k'),t('Compare Decay or Blend with ARC on the same 6,015 block requests. Try 500, 1,000 or 2,000 slots.','让 Decay 或 Blend 和 ARC 处理相同的 6,015 次访问。可选择 500、1,000 或 2,000 个槽位。'),t('The JavaScript matched all C++ hits and evictions across 36,090 paired requests in Node. Chrome matched all six final totals.','在 Node 中逐次核对 36,090 组成对访问，JS 和 C++ 的命中与淘汰对象一致。Chrome 的 6 组终值全部相符。'),
+    'kori-cache/README.md','kori-cache/verified.json');
   if(id==='microduck-hl')return row('Microduck HL · DesertsP · MuJoCo 4.2.0',
     t('A 50 Hz C controller drives the robot in a 200 Hz simulation. The developer fitted some feedback gains to demonstrations from an ONNX policy.',
       'C 控制器以 50 Hz 驱动机器人，物理仿真频率为 200 Hz。开发者用 ONNX 策略的示范拟合了部分反馈增益。'),
@@ -1428,6 +1432,12 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     'pulse-filter/README.md','pulse-filter/verified.json');
   if(id==='pywake-steering')return row(t('5,840 B · Two wind farm controllers','5,840 B · 两组风场对照'),t('Over all 192 holdout3 farms, steering produced 3.16% more energy on average. The gain exceeded 0.001% in 188. On #7065, directly facing the wind won by 0.0011%.','留出集 3 的 192 个风场平均多发电 3.16%，其中 188 个的增益超过 0.001%。在第 7065 号风场，直接迎风多发电 0.0011%。'),t('In 7,224 paired intervals, the browser and native PyWake agreed within 0.000001 MW on total power. The two real layouts each show a simulated two-hour slice.','7,224 个配对时段内，浏览器与原生 PyWake 的总功率差小于 0.000001 兆瓦。两个实地布局各展示两小时仿真。'),
     'pywake-steering/README.md','pywake-steering/verified.json');
+  if(id==='kori-recommend')return row(t('Learning from clicks','从点击中学习'),t('17 policies × 512 seeds × 3 worlds. Each makes 3,072 recommendations and observes only the response to the selected topic.','17 种策略、512 个种子、3 种偏好变化。每组推荐 3,072 次，只能看见所选主题带来的反馈。'),t('80,216,064 choices, clicks and updates match the original synthetic traces. The cold-start comparison is separate.','与作者的模拟记录逐次核对，80,216,064 次选择、点击和更新一致。冷启动单独展示。'),
+    'kori-recommend/README.md','kori-recommend/verified.json');
+  if(id==='kori-grid')return row(t('MiniGrid & BabyAI','MiniGrid 与 BabyAI'),t('Nine tasks × 100 starts with two or three policy versions. All 2,400 trials agree with the published scores. Browser and native Python return the same 158,533 actions.','9 项任务，每项 100 个开局，分别测试 2 或 3 个版本。全部 2,400 局与公开分数一致。浏览器与原生 Python 的 158,533 个动作相同。'),t('The original 7 × 7 observations, instructions and room states match at every step. This checks the released seeds.','逐步核对原始 7 × 7 观测、任务指令和房间状态。验证范围是公开种子。'),
+    'kori-grid/README.md','kori-grid/verified.json');
+  if(id==='kori-mapf')return row(t('Multi-agent path finding','多机器人路径规划'),t('Compare three planning orders on two warehouse scenarios and a 32 × 32 map from Moving AI. Robot counts range from 100 to 340.','两组仓库场景与一张 32 × 32 的网格地图，来自 Moving AI。对比 3 种规划顺序，机器人数量从 100 到 340。'),t('For these nine plans, 1,950 routes and 281,946 positions match native C++. The original judge accepted all nine plans.','这 9 组规划共 1,950 条路径、281,946 个位置，与原生 C++ 一致，均已通过原版判题。'),
+    'kori-mapf/README.md','kori-mapf/verified.json');
   if(id==='tinytts')return row(t('tinyTTS · Two languages','tinyTTS · 中英文合成'),
     t('The 98,237-byte Python program synthesizes sound at 16 kHz. It reads the text and builds a waveform locally.',
       '98,237 字节的 Python 程序读取文字，在本机生成 16 kHz 波形。'),

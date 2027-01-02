@@ -9079,6 +9079,38 @@
     }
   },
   {
+    "id": "kori-grid",
+    "category": "control",
+    "name": [
+      "MiniGrid and BabyAI · Finding a way through",
+      "MiniGrid 与 BabyAI · 找到通路"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "A ball blocks a locked door. The robot needs the key, but has just one hand. Watch it decide where to set things down using only a local view and an instruction.",
+      "球挡住了锁着的门，机器人要拿钥匙，却一次只能拿一件东西。看它如何只凭局部视野和指令，决定把东西放到哪里。"
+    ],
+    "detail": [
+      "The robot maps each 7 × 7 view into memory and plans turns, steps and pickups. On 100 BabyAI BlockedUnlockPickup starts, V1 solved none. V2 moved obstacles and solved 99. V3 checked that putting an object down would leave a path open and solved all 100. The same interface runs eight other tasks.",
+      "机器人把每次 7 × 7 的观测补进记忆，再规划转弯、移动与拾取。在 BabyAI 的 100 个挡门取物开局中，V1 一次也没成功。V2 会移开障碍，成功 99 次。V3 放置物品时还会检查通路，100 次都成功。可以切换到另外 8 项任务。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/methods/minigrid/explore.py",
+      "BabyAI": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/methods/babyai/baby.py",
+      "MiniGrid scores": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/supplement/minigrid.csv",
+      "BabyAI scores": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/supplement/babyai.csv"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/README.md#L51",
+      "why": [
+        "The author tests revisions to memory, planning and object placement on the same rooms.",
+        "作者在相同的房间内对照记忆、规划和物体放置规则的不同版本。"
+      ]
+    }
+  },
+  {
     "id": "kori-load",
     "category": "control",
     "name": [
@@ -12237,6 +12269,107 @@
     }
   },
   {
+    "id": "kori-recommend",
+    "category": "algorithms",
+    "name": [
+      "Recommendation · Hidden shifts",
+      "在线推荐 · 隐性偏好变化"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "A once unpopular topic becomes the best choice. How would a feed discover that if its old favorite still gets just as many clicks?",
+      "冷门内容突然更受欢迎，旧热门的点击率却没变。推荐系统怎么发现这件事？"
+    ],
+    "detail": [
+      "Each policy sees only clicks or skips on the topics it shows. Across 512 synthetic feeds with a hidden shift, Cycle averaged 1,804 clicks in 3,072 recommendations. Work averaged 1,552 and never tried the rising topic after the change in 423 feeds.",
+      "策略只知道自己展示的内容有没有被点击。在 512 组偏好隐性变化的模拟实验中，每轮推荐 3,072 次，Cycle 平均获得 1,804 次点击，Work 平均 1,552 次。变化发生后，Work 在 423 组实验中一次都没试过新热门。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/tree/1eee18e784b768a96a762386da5f245502f4fa72/methods/recommend",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/methods/recommend/USAGE.md",
+      "Outcomes": "https://github.com/koriyoshi2041/heuristic-learning-experiments/tree/1eee18e784b768a96a762386da5f245502f4fa72/data/V"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/README.md#L49",
+      "why": [
+        "Kori compares rules for spending a limited number of recommendations on alternatives and measures how a single click changes future choices.",
+        "Kori 比较不同策略如何分配有限的试探次数，并检验一次点击如何影响后续推荐。"
+      ]
+    }
+  },
+  {
+    "id": "kori-cache",
+    "category": "algorithms",
+    "name": [
+      "Cache replacement · Glimpse",
+      "缓存替换 · Glimpse"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "A full cache has to drop a block before it can admit another. Decay gives more credit to a later visit than to an immediate reread. At 1,000 slots this saved 920 fetches over ARC on Glimpse.",
+      "缓存满时，新数据要进来，就得先淘汰一个旧块。Decay 给隔一段时间的重读更高权重。在 1,000 个槽位的 Glimpse 实验中，它比 ARC 少从外部读取了 920 次。"
+    ],
+    "detail": [
+      "The cache starts empty. Each rule sees one block number at a time for 6,015 requests. Decay keeps a short history of evictions. Blend also tracks how often blocks return quickly or after a longer gap, then combines two priorities. Compare either rule against ARC at 500, 1,000 or 2,000 slots.",
+      "缓存从空开始，每次只读一个块编号，共 6,015 次请求。Decay 暂时保留被淘汰块的访问历史。Blend 还统计短期和中期重访的比例，据此混合两种优先级。可在 500、1,000 或 2,000 个槽位下分别与 ARC 对比。"
+    ],
+    "note": [
+      "Across all 27 settings in the published study, Decay missed 14,544,487 times and ARC missed 12,584,356 times. The authors tuned Blend on this panel. Glimpse is one of its six traces.",
+      "在原作全部 27 组设置上，Decay 共未命中 14,544,487 次，ARC 为 12,584,356 次。作者看过这组结果后调整了 Blend。Glimpse 是六条访问序列之一。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/cache/v2.hpp",
+      "Blend": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/cache/blend.hpp",
+      "ARC": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/cache/cache.cpp#L43-L69",
+      "Results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/cache/scores.csv",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/cache/USAGE.md",
+      "Glimpse": "https://github.com/cache2k/cache2k-benchmark/blob/738948d580e757377e755f0c3bfa2ac8f818ffcd/traces/src/main/resources/org/cache2k/benchmark/traces/trace-glimpse.trc.bin.gz"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/cache/USAGE.md",
+      "why": [
+        "The authors used measured misses to revise their cache rule. They identify the comparison with Blend as exploratory.",
+        "作者依据实测未命中情况改进替换规则，并注明 Blend 的比较属于探索性实验。"
+      ]
+    }
+  },
+  {
+    "id": "kori-mapf",
+    "category": "algorithms",
+    "name": [
+      "Multi-agent paths",
+      "多机器人路径"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "A robot parked at its goal can cut off someone else’s route. Change the order in which robots reserve paths and watch how they share narrow aisles.",
+      "一辆车停在终点，可能堵住另一辆车的必经之路。改变车辆预订路线的顺序，观察它们如何共用狭窄通道。"
+    ],
+    "detail": [
+      "Each robot uses Safe Interval Path Planning to avoid earlier reservations. On 96 Moving AI cases, prioritizing robots at risk of losing access solved 89 on the first attempt, compared with 76 for shortest first. The browser runs three of those cases under three orderings.",
+      "每辆车用安全区间路径规划避开之前的预约。在 96 个 Moving AI 问题中，先给可能被堵住的车规划，首次成功 89 次，短路程优先则是 76 次。浏览器可在其中三个场景里比较三种排序。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/methods/mapf/pp.cpp",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/methods/mapf/USAGE.md",
+      "Results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/supplement/mapf.csv",
+      "Moving AI": "https://www.movingai.com/benchmarks/mapf/index.html"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/supplement/README.md#multi-agent-path-finding",
+      "why": [
+        "Kori tests which robots should plan first after identifying routes that parked robots can block. A failed robot goes first on the next attempt.",
+        "Kori 根据车辆停靠后可能堵路的现象，比较了几种规划顺序。一次尝试失败后，下一次先给未能找到路线的车规划。"
+      ]
+    }
+  },
+  {
     "id": "kori-packing",
     "category": "algorithms",
     "name": [
@@ -14337,6 +14470,39 @@
       "why": [
         "An agent inspected errors across speakers and revised the feature and adaptation code. The resulting program fits statistical parameters, including a ridge readout.",
         "智能体根据跨说话者错误修改特征和个体适配代码，程序还需要拟合岭回归等统计参数。"
+      ]
+    }
+  },
+  {
+    "id": "kori-digits",
+    "category": "recognition",
+    "name": [
+      "MNIST · Two-pixel shifts",
+      "MNIST · 两像素平移"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "What happens if the same handwritten digit moves two pixels? Two fixed classifiers see all four directions, first directly and then with the ink centered.",
+      "把手写数字向四个方向各平移两像素，再让两个固定分类器分别识别偏移图和墨迹居中后的图。"
+    ],
+    "detail": [
+      "A digit counts only if all four views are correct. Centering lifted that count from 5,009 to 9,518 out of 10,000 for the 147-byte classifier, and from 5,265 to 9,506 for the 154-byte classifier. The extra centering code is counted separately.",
+      "同一数字的四个方向都识别正确才记一分。居中后，147 字节分类器在一万张测试图上的四向全对数从 5,009 增至 9,518，154 字节分类器从 5,265 增至 9,506。居中代码另计。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/digits/center.py",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/digits/USAGE.md",
+      "Outcomes": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/digits/hits.csv",
+      "147 B": "https://x.com/SolsticeEm73365/status/2137307196853739661",
+      "154 B": "https://x.com/MilesCranmer/status/2137236204248764563"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L69",
+      "why": [
+        "Kori tests a repair for a known failure of two published classifiers. It uses only the received pixels to estimate an integer shift.",
+        "Kori 针对两个公开分类器遇到平移就容易出错的问题测试了一种修正方法，只根据收到的像素估算整数位移。"
       ]
     }
   },

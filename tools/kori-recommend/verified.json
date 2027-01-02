@@ -1,0 +1,193 @@
+{
+  "commit": "1eee18e784b768a96a762386da5f245502f4fa72",
+  "firstStream": {
+    "seed": 61000,
+    "rows": 156672,
+    "maxAbs": 5.000444502911705e-13,
+    "fields": "w, score, value before feedback vs trace.csv.gz (12 significant digits)"
+  },
+  "browser": "159.0.8154.113",
+  "scenarios": [
+    "stable",
+    "visible",
+    "hidden"
+  ],
+  "seeds": [
+    61000,
+    61511
+  ],
+  "decisions": 80216064,
+  "encoding": "SHA-256 over the ASCII initial default and 3,072 outcome/choice/next-default codes for each scenario in seed order. Means are clicks per stream in scenario order.",
+  "results": {
+    "Freeze": {
+      "digest": "84c33165e64c80b8fc5fed03078bc48b899ea38f80756707f66ca36daaa50f90",
+      "mean": [
+        1537.66796875,
+        820.986328125,
+        1537.66796875
+      ],
+      "published": "84c33165e64c80b8fc5fed03078bc48b899ea38f80756707f66ca36daaa50f90",
+      "exact": true
+    },
+    "Work": {
+      "digest": "114628ea3936eef7a32d9105c1c816d278662e85c0352a812a3a3a31ead7d57c",
+      "mean": [
+        1474.99609375,
+        1162.8359375,
+        1552.39453125
+      ],
+      "published": "114628ea3936eef7a32d9105c1c816d278662e85c0352a812a3a3a31ead7d57c",
+      "exact": true
+    },
+    "Open": {
+      "digest": "d4f3361c25a72f4713ba80f5d0a2cae4a442351cd97c97fc5e162252b959a164",
+      "mean": [
+        1023.474609375,
+        948.099609375,
+        1293.212890625
+      ],
+      "published": "d4f3361c25a72f4713ba80f5d0a2cae4a442351cd97c97fc5e162252b959a164",
+      "exact": true
+    },
+    "Cycle": {
+      "digest": "25dc3b541c1b6a927debd402dd565b07abe3e0ac92de62fbaee6db19da5df3bc",
+      "mean": [
+        1508.654296875,
+        1147.353515625,
+        1804.1953125
+      ],
+      "published": "25dc3b541c1b6a927debd402dd565b07abe3e0ac92de62fbaee6db19da5df3bc",
+      "exact": true
+    },
+    "Random": {
+      "digest": "b748b1e466ee05ea9f90cb19e7b16047a3cfc91b2571bc252e58d408f7003587",
+      "mean": [
+        1509,
+        1147.37109375,
+        1800.408203125
+      ],
+      "published": "b748b1e466ee05ea9f90cb19e7b16047a3cfc91b2571bc252e58d408f7003587",
+      "exact": true
+    },
+    "Burst": {
+      "digest": "8f24764f35956f901e199ae199298dc77c97df8a45fcea452a6715201f482963",
+      "mean": [
+        1502.544921875,
+        1147.1015625,
+        1780.38671875
+      ],
+      "published": "8f24764f35956f901e199ae199298dc77c97df8a45fcea452a6715201f482963",
+      "exact": true
+    },
+    "CycleBlind": {
+      "digest": "0a92531d6e321278206081a2d954c056bde1c5540edf4d8da7071ecf60dc0443",
+      "mean": [
+        1504.35546875,
+        1153.869140625,
+        1763.263671875
+      ],
+      "published": "0a92531d6e321278206081a2d954c056bde1c5540edf4d8da7071ecf60dc0443",
+      "exact": true
+    },
+    "RandomBlind": {
+      "digest": "5d973f7f0fd310a63257d13664ea49a7352c7bedb94a63d090775ad44046e30d",
+      "mean": [
+        1504.142578125,
+        1152.9921875,
+        1759.291015625
+      ],
+      "published": "5d973f7f0fd310a63257d13664ea49a7352c7bedb94a63d090775ad44046e30d",
+      "exact": true
+    },
+    "Ask": {
+      "digest": "6e4b4006cf7a63d78e41c44d66ad33f07676fdbda2f05dc37d468625516c6bbe",
+      "mean": [
+        1403.458984375,
+        1116.302734375,
+        1833.7421875
+      ],
+      "published": "6e4b4006cf7a63d78e41c44d66ad33f07676fdbda2f05dc37d468625516c6bbe",
+      "exact": true
+    },
+    "Ask2": {
+      "digest": "304c7e70782061106772318042863ec47f50545f50c0ad12da498c13488107a1",
+      "mean": [
+        1482.36328125,
+        1149.8515625,
+        1857.98828125
+      ],
+      "published": "304c7e70782061106772318042863ec47f50545f50c0ad12da498c13488107a1",
+      "exact": true
+    },
+    "Other": {
+      "digest": "83e204c515a12293228f2c09d7909358c83677f7afeade596dccd4b31384f65d",
+      "mean": [
+        977.6640625,
+        937.298828125,
+        1109.466796875
+      ],
+      "published": "83e204c515a12293228f2c09d7909358c83677f7afeade596dccd4b31384f65d",
+      "exact": true
+    },
+    "VarCycle": {
+      "digest": "a8e14174adb83f1b55d4bf45c96d95adef193e379313e505a6e3b095ba3628d5",
+      "mean": [
+        1508.69921875,
+        1147.720703125,
+        1796.390625
+      ],
+      "published": "a8e14174adb83f1b55d4bf45c96d95adef193e379313e505a6e3b095ba3628d5",
+      "exact": true
+    },
+    "VarRandom": {
+      "digest": "2936a9cfde70b8f662b0988f7e0b76f26f80f6caa338828657e8c2b5b3d4be7a",
+      "mean": [
+        1508.78515625,
+        1147.38671875,
+        1792.13671875
+      ],
+      "published": "2936a9cfde70b8f662b0988f7e0b76f26f80f6caa338828657e8c2b5b3d4be7a",
+      "exact": true
+    },
+    "Quota": {
+      "digest": "e6741b4465f0cbc4d77951501cfd742e07d908869dc98545ac29920297c80db8",
+      "mean": [
+        1505.8671875,
+        1146.462890625,
+        1796.34375
+      ],
+      "published": "e6741b4465f0cbc4d77951501cfd742e07d908869dc98545ac29920297c80db8",
+      "exact": true
+    },
+    "Follow": {
+      "digest": "7b81bb0320cc96d888ab21d21a7d181975bd8aff91c004b9bc83e4c1b100465f",
+      "mean": [
+        1508.263671875,
+        1146.900390625,
+        1795.05859375
+      ],
+      "published": "7b81bb0320cc96d888ab21d21a7d181975bd8aff91c004b9bc83e4c1b100465f",
+      "exact": true
+    },
+    "Posterior": {
+      "digest": "42144ede19464089c97f2c7207b43d5600266c681b9e6cef0c65d013bc551f6e",
+      "mean": [
+        1512.80859375,
+        1161.599609375,
+        1834.349609375
+      ],
+      "published": "42144ede19464089c97f2c7207b43d5600266c681b9e6cef0c65d013bc551f6e",
+      "exact": true
+    },
+    "Guard": {
+      "digest": "ddac240a94d247742a62ced0c2cade63e608aaa644be14689f1b15fe0ad12914",
+      "mean": [
+        1537.501953125,
+        1171.8515625,
+        1537.83984375
+      ],
+      "published": "ddac240a94d247742a62ced0c2cade63e608aaa644be14689f1b15fe0ad12914",
+      "exact": true
+    }
+  }
+}

@@ -1,0 +1,56 @@
+.kori-grid{--stage:clamp(444px,34vw,521px)}
+.kori-grid .stage-head{justify-content:space-between}
+.kori-grid .stage-head .kg-task{flex:1 1 195px;max-width:245px}
+.kori-grid .stage-head .kg-seed{flex:0 1 151px;font:12px/1.45 var(--mono)}
+.kori-grid .kg-versions,.kori-grid .kg-modes{display:flex;align-items:center;padding:3px;gap:2px;border-radius:8px;background:#0e1412}
+.kori-grid .kg-versions{flex:0 0 auto}
+.kori-grid .kg-versions button,.kori-grid .kg-modes button,.kori-grid .kg-next{color:#bfcac5;background:none;border:0;border-radius:6px;padding:6px 10px;font-family:inherit;font-size:13px;font-weight:500;line-height:1.3;white-space:nowrap}
+.kori-grid .kg-versions button{font:600 12px/1.3 var(--mono)}
+.kori-grid .kg-versions [aria-pressed=true]{background:#a6e1c8;color:#17291e}
+.kori-grid .kg-modes [aria-pressed=true]{background:#354239;color:#f9f8f0}
+.kori-grid .kg-modes button:hover,.kori-grid .kg-versions button[aria-pressed=false]:hover{color:#fff}
+.kori-grid .kg-layout{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;background:radial-gradient(ellipse at 50% 38%,#2b3b35,#16211f 71%)}
+.kori-grid .kg-order,.kori-grid .kg-toolbar,.kori-grid .kg-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:0 var(--rv-inset)}
+.kori-grid .kg-order{padding-top:13px;align-items:flex-start}
+.kori-grid .kg-title{font-size:clamp(14px,1.22vw,18px);line-height:1.32;font-weight:570;color:#f7f6eb;text-wrap:pretty}
+.kori-grid .kg-count{flex:none;color:#c9d9d0;font:var(--rv-mono);padding:4px 7px;border-radius:5px;background:#0c1514a6}
+.kori-grid .kg-count.kg-ok{background:#a9ebce;color:#113529}
+.kori-grid .kg-count.kg-out{background:#ffd3a8;color:#623919}
+.kori-grid .kg-field{position:relative;min-height:0;isolation:isolate}
+.kori-grid canvas{position:absolute;inset:0;width:100%;height:100%}
+.kori-grid .kg-toolbar{padding-block:5px 11px;gap:3px}
+.kori-grid .kg-next{display:inline-flex;align-items:center;padding-inline:6px 0;color:#ffac7c;line-height:1.4}
+.kori-grid .kg-next svg{width:16px;height:16px}
+.kori-grid .kg-next:disabled{opacity:.42}
+.kori-grid .kg-facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:11px var(--rv-inset) 10px;background:#151b18;border-top:1px solid #36463f}
+.kori-grid .kg-facts div{min-width:0}
+.kori-grid .kg-facts small,.kori-grid .kg-facts output{display:block}
+.kori-grid .kg-facts small{color:#a6b9af;font-size:12px;margin-bottom:4px}
+.kori-grid .kg-facts output{font-size:clamp(14px,1.15vw,17px);font-weight:520;line-height:1.18;text-transform:capitalize}
+.kori-grid .kg-job{color:#a5e3cd}
+.kori-grid .kg-action{color:#ffaf85}
+.kori-grid .kg-has:before{content:'';display:inline-block;width:.54em;height:.54em;vertical-align:.1em;margin-right:6px;background:var(--dot);border-radius:100%}
+.kori-grid .kg-bottom{background:#151b18;color:#acc1b5;padding-block:1px 10px;font-size:12px}
+.kori-grid .kg-bottom label{display:flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer}
+.kori-grid .kg-bottom input{accent-color:#9ee0be;margin:0}
+@media(max-width:1140px) and (min-width:801px),(max-width:540px){
+  .kori-grid .kg-versions button{padding-inline:7px}
+  .kori-grid .stage-head select{font-size:12px}
+  .kori-grid .kg-modes button,.kori-grid .kg-next{font-size:12px;padding-inline:6px}
+  .kori-grid .stage-head .kg-seed{max-width:119px}
+}
+@media(max-width:450px){
+  .kori-grid{--stage:420px;--rv-inset:9px}
+  .kori-grid .stage-head{gap:4px}
+  .kori-grid .stage-head .kg-seed{max-width:78px}
+  .kori-grid .kg-versions{gap:1px;padding:2px}
+  .kori-grid .kg-versions button{padding-inline:4px}
+  .kori-grid .kg-order{gap:5px}
+  .kori-grid .kg-count{font-size:11px}
+  .kori-grid .kg-facts{gap:6px;grid-template-columns:1.08fr .89fr 1.03fr}
+  .kori-grid .kg-facts output{font-size:13px}
+  .kori-grid .kg-modes button,.kori-grid .kg-next{font-size:11px;padding-inline:4px}
+  .kori-grid .kg-bottom{font-size:11px;gap:5px}
+  .kori-grid .kg-has:before{display:none}
+  .kori-grid .kg-next svg{width:12px}
+}

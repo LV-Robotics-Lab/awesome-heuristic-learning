@@ -1,0 +1,8 @@
+Contains information from the Moving AI MAPF Benchmarks by Nathan Sturtevant et al.
+https://www.movingai.com/benchmarks/mapf/index.html
+Available under the Open Data Commons Attribution License 1.0
+https://opendatacommons.org/licenses/by/1-0/
+
+selected.txt contains a subset of the map and random scenario records formatted
+by the authors’ prepare.py. The shelf graphics and vehicle designs are original
+to this viewer. Original Kori C++ solver in src/ under the MIT license in src/LICENSE.txt.
