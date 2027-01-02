@@ -1,0 +1,2 @@
+# Keep the exact Latin-1 policy bytes.
+** -text -whitespace linguist-vendored

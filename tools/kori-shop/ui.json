@@ -1,0 +1,21 @@
+{
+  "chrome": "159.0.8154.113",
+  "lineStops": 583,
+  "modes": 4,
+  "layouts": 44,
+  "roundTrip": true,
+  "widths": [
+    320,
+    360,
+    390,
+    460,
+    768,
+    820,
+    821,
+    920,
+    1080,
+    1365,
+    1680
+  ],
+  "scope": "Gallery integration in English and Chinese. orb03 all four modes, candidate input, complete ordered evaluation trace vs Wasm, replay, shop clock, route, calls and source. Layout on swv01 and yn4. ft06 autoplay."
+}

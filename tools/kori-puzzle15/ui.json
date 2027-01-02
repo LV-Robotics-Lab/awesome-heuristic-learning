@@ -1,0 +1,30 @@
+{
+  "chrome": "159.0.8154.113",
+  "layouts": 56,
+  "trace": {
+    "stops": 1889,
+    "slides": 83,
+    "restores": 83,
+    "patternVisits": 747
+  },
+  "moves": 57,
+  "autoplay": true,
+  "roundTrip": true,
+  "widths": [
+    320,
+    360,
+    390,
+    430,
+    460,
+    540,
+    620,
+    768,
+    820,
+    821,
+    920,
+    1080,
+    1365,
+    1680
+  ],
+  "scope": "English and Chinese layouts, all modes on Korf 1, threshold changes, history, budget exhaustion, sibling jumps, calls, guide, original source, all final-round source stops and all solution slides on Korf 1 mode 4, generated case 100, autoplay and navigation."
+}

@@ -1,0 +1,187 @@
+{
+  "upstream": "619lyz/kilobyte-libero",
+  "revision": "3174d98521c9d61bc97204ae9ce9a33129ebab68",
+  "task": "LIBERO-10 #05, shelve a book, fixed instruction, shifted caddy, no hardware",
+  "criterion": "Over all last 10 of 520 ticks, LIBERO in_box true and finger separation greater than 70 mm.",
+  "physical": "At all ten final ticks the book contacts the caddy floor and no outside body.",
+  "camera": "UI uses published RGB for matched #15. Native comparisons always use locally rendered RGB. All 120 native/browser pairs verified identical noisy images.",
+  "published": "Matched 990 B uses the published 1000 B reference runs, audited by the author through 990 B action replay. Fresh 990 B and matched 994 B use published direct runs.",
+  "engine": "MuJoCo 2.3.7, robosuite 1.4.0, 20 Hz policy, 500 Hz physics and torque control",
+  "python_browser": "3.14.2 · NumPy 2.4.6",
+  "chrome": "159.0.8154.113",
+  "source_files": {
+    "src/bookfix.py.txt": "6c0fd2f2bf976ee22352bdd836aafe40dbfb99ed4fdd27b0309f3ec345beff51",
+    "src/shift.py.txt": "e5b5ec98f2d6121a3863dd70731534eb5ecfaf6a4c5eb69f25a688fc5b9006f4",
+    "scene.bin": "382921393c43808164c9413d9852ba83a90c3fe6d73f1699745968331b46289b",
+    "physics.bin": "63d12605abff13f8a645431939e26c27ec61d2cd9fda86b821d6223d98135650",
+    "cell.wasm": "22fde59bdf243a1e4a0b52a81a04ca3a35fc202e74be46e4b6907c77de042f81",
+    "paired.bin": "e9624436ab9a153a7da436a56a0ced9e5b65107f54d9b9547c2fcbf75d564eb2",
+    "matched.bin": "39a71a7ac7b6171c5dd56094612af7e11d8aaa278b0e5394f7eeb80bcee64dc8",
+    "fresh.bin": "8c4e69df11cb99ef6edd2610ac8dba8becb10af3be3a51441f8a5fb779963d31"
+  },
+  "episodes": 120,
+  "control_ticks": 62400,
+  "physics_steps_excluding_settle": 1560000,
+  "call_count_checks_per_tick": {
+    "f.exp": 6,
+    "f.where": 1,
+    "osc.run_controller": 25,
+    "mj.step": 25
+  },
+  "sample15_published_input": {
+    "990": {
+      "source_ok": 1,
+      "browser_ok": 1,
+      "hit_matches": 520,
+      "grip_matches": 520,
+      "angles_max_abs": 0.00040000000000040004,
+      "angles_within_1e-7": 413,
+      "actions_max_abs": 0.0024161274538449518,
+      "actions_within_1e-7": 415,
+      "grip_max_abs": 0.00021318353126383027,
+      "grip_within_1e-7": 397,
+      "browser_floor": 1,
+      "book_tilt_deg": 21.11729,
+      "ref_z_mm": -68.458849,
+      "image_sha256": "6cb641d7556d63cc2ff24bbd02aab573b251a35eb328a0af870db3dc76949dce"
+    },
+    "994": {
+      "source_ok": 0,
+      "browser_ok": 0,
+      "hit_matches": 520,
+      "grip_matches": 520,
+      "angles_max_abs": 0.0,
+      "angles_within_1e-7": 520,
+      "actions_max_abs": 2.6235524169804236e-15,
+      "actions_within_1e-7": 520,
+      "grip_max_abs": 1.5695097999035568e-11,
+      "grip_within_1e-7": 520,
+      "browser_floor": 1,
+      "book_tilt_deg": 0,
+      "ref_z_mm": -73.940157,
+      "image_sha256": "6cb641d7556d63cc2ff24bbd02aab573b251a35eb328a0af870db3dc76949dce"
+    }
+  },
+  "groups": {
+    "matched-990": {
+      "trials": 40,
+      "published": 35,
+      "browser": 35,
+      "native": 35,
+      "browser_local_camera": 35,
+      "browser_floor": 35,
+      "browser_published_disagreements": [],
+      "browser_native_same_image_disagreements": [],
+      "browser_misses": [
+        18,
+        28,
+        34,
+        40,
+        43
+      ],
+      "same_image_ticks": {
+        "hit_matches": 20800,
+        "grip_matches": 20800,
+        "angles_within_1e-7": 20597,
+        "actions_within_1e-7": 20611,
+        "grip_within_1e-7": 20641,
+        "qpos_within_1e-7": 18969,
+        "qvel_within_1e-7": 19547,
+        "ref_mm_within_1e-7": 6800,
+        "control_within_1e-7": 19061
+      },
+      "same_image_steps": 20800
+    },
+    "matched-994": {
+      "trials": 40,
+      "published": 7,
+      "browser": 10,
+      "native": 9,
+      "browser_local_camera": 10,
+      "browser_floor": 26,
+      "browser_published_disagreements": [
+        22,
+        36,
+        39
+      ],
+      "browser_native_same_image_disagreements": [
+        45
+      ],
+      "browser_misses": [
+        10,
+        11,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        37,
+        38,
+        40,
+        42,
+        43,
+        44,
+        46,
+        47,
+        49
+      ],
+      "same_image_ticks": {
+        "hit_matches": 20492,
+        "grip_matches": 20800,
+        "angles_within_1e-7": 19584,
+        "actions_within_1e-7": 19645,
+        "grip_within_1e-7": 20343,
+        "qpos_within_1e-7": 12806,
+        "qvel_within_1e-7": 11869,
+        "ref_mm_within_1e-7": 7725,
+        "control_within_1e-7": 16206
+      },
+      "same_image_steps": 20800
+    },
+    "fresh-990": {
+      "trials": 40,
+      "published": 33,
+      "browser": 33,
+      "native": 33,
+      "browser_local_camera": 33,
+      "browser_floor": 34,
+      "browser_published_disagreements": [],
+      "browser_native_same_image_disagreements": [],
+      "browser_misses": [
+        11,
+        12,
+        18,
+        22,
+        28,
+        40,
+        43
+      ],
+      "same_image_ticks": {
+        "hit_matches": 20796,
+        "grip_matches": 20800,
+        "angles_within_1e-7": 19284,
+        "actions_within_1e-7": 19320,
+        "grip_within_1e-7": 20064,
+        "qpos_within_1e-7": 16324,
+        "qvel_within_1e-7": 17138,
+        "ref_mm_within_1e-7": 5908,
+        "control_within_1e-7": 16456
+      },
+      "same_image_steps": 20800
+    }
+  }
+}

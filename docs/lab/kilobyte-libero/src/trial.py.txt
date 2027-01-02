@@ -1,0 +1,74 @@
+"""Evaluate policies with the original 4 inputs. Keep reset metadata on the scoring side."""
+from scene import *
+from sensor.audit import check_source
+import argparse,json,hashlib,time,platform
+from multiprocessing import get_context
+from run import robosuite
+def episode(env,k,f,out,layouts,noise):
+    q=env.task
+    key=q*100+k
+    rng=Sensors(noise+key,1.)
+    frame=rng.frame(env.place(k,layouts+key))
+    frame.flags.writeable=False
+    text=env.env.language_instruction.strip()
+    assert text==language(q)
+    goals=env.env.env.parsed_problem['goal_state']
+    logits={x:[]for x in ['angles','actions','success','grip','predicates']}
+    invalid=-1
+    for t in range(520):
+        angles=rng.joints(env.read_arm())
+        angles.flags.writeable=False
+        action=np.asarray(f(frame,text,t,angles),dtype='f8')
+        if not np.isfinite(action).all():
+            invalid=t;break
+        hit=env.step(action)
+        P=[bool(env.env.env._eval_predicate(g))for g in goals]
+        assert hit==all(P)
+        for x,y in zip(logits,(angles,action,hit,env.obs['robot0_gripper_qpos']@[1.,-1.],P)):
+            logits[x].append(y)
+    name=f'{q}-{k:02}'
+    tmp=out/(name+'.tmp.npz')
+    data=dict(image=frame,language=text,seed=noise+key,layout_seed=layouts+key,params=env.coords,
+              original=env.base,initial=env.initial,settled=env.final,region=env.goal,draw=env.draw,invalid=invalid,**logits)
+    np.savez_compressed(tmp,**data)
+    tmp.replace(out/(name+'.npz'))
+    print(name,int(invalid<0 and any(logits['success'])),int(invalid<0 and all(logits['success'][-10:]) and min(logits['grip'][-10:])>.07),
+          'invalid',invalid,'draw',env.draw,flush=True)
+def worker(job):
+    q,idx,out,manifest=job
+    assert sha((out/'source.py').read_bytes())==manifest['sha']
+    f=check_source(out/'source.py')
+    e=Variant(q)
+    try:
+        for k in idx:
+            if not (out/f'{q}-{k:02}.npz').exists():
+                episode(e,k,f,out,manifest['layout_seed'],manifest['seed'])
+    finally:e.close()
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('out',type=Path);p.add_argument('policy',type=Path)
+    p.add_argument('--tasks',default='0174239586')
+    p.add_argument('--workers',type=int,default=5)
+    p.add_argument('--start',type=int,default=10)
+    p.add_argument('--stop',type=int,default=50)
+    p.add_argument('--layout',type=int,default=481307)
+    p.add_argument('--noise',type=int,default=164273)
+    p.add_argument('--resume',action='store_true')
+    p.add_argument('--block',type=int,default=20)
+    a=p.parse_args()
+    out=a.out;idx=list(range(a.start,a.stop));tasks=list(map(int,a.tasks))
+    assert 0<=a.start<a.stop<=50 and len(set(tasks))==len(tasks)
+    source=a.policy.read_bytes();check_source(a.policy)
+    manifest=dict(bytes=len(source),sha=sha(source),seed=a.noise,layout_seed=a.layout,tasks=tasks,
+        steps=520,indices=idx,scale=1.,python=platform.python_version(),mujoco=mj.__version__,numpy=np.__version__,
+        robosuite=robosuite.__version__,files={s:sha((ROOT/s).read_bytes())for s in
+        ('sim.py','sensor/run.py','sensor/sensors.py','shift/scene.py','shift/trial.py')},
+        inputs={str(q):[language(q),sha(files[q].read_bytes()),sha(states(q).tobytes())]for q in tasks})
+    if not a.resume:
+        out.mkdir(parents=True)
+        (out/'source.py').write_bytes(source)
+        (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
+    else:
+        assert json.loads((out/'manifest.json').read_text())==manifest
+    jobs=[(q,idx[j:j+a.block],out,manifest)for j in range(0,len(idx),a.block)for q in tasks]
+    with get_context('spawn').Pool(a.workers) as pool:pool.map(worker,jobs,chunksize=1)

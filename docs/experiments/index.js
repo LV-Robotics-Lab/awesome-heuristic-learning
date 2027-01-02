@@ -123,6 +123,16 @@
         ref.unshift([local('','kori-metaworld','kmTask=stick-push'),['Try Meta-World →','运行 Meta-World →'],'run']);
       if(window.labCases['kori-recommend']&&e.id==='recommend')
         ref.unshift([local('','kori-recommend','recWorld=hidden'),['Try the feed →','试用推荐系统 →'],'run']);
+      if(window.labCases['kori-routes']&&e.id==='cvrp')
+        ref.unshift([local('','kori-routes','routeTask=cvrp'),['Dispatch the trucks →','派出车队 →'],'run']);
+      if(window.labCases['kori-routes']&&e.id==='tsp')
+        ref.unshift([local('','kori-routes','routeTask=tsp&routeCase=a280'),['Plan a tour →','规划行程 →'],'run']);
+      if(window.labCases['kori-shop']&&e.id==='shop')
+        ref.unshift([local('','kori-shop'),['Schedule the shop →','安排工序 →'],'run']);
+      if(window.labCases['kori-blocks']&&e.id==='blocks')
+        ref.unshift([local('','kori-blocks'),['Build a tower →','搭建积木塔 →'],'run']);
+      if(window.labCases['kori-puzzle15']&&e.id==='puzzle15')
+        ref.unshift([local('','kori-puzzle15'),['Solve a puzzle →','解一道滑块题 →'],'run']);
       if(window.labCases['kori-bandit']&&e.id==='bandit')
         ref.unshift([local('','kori-bandit'),['Run the bandits →','比较多臂策略 →'],'run']);
       if(window.labCases['kori-cache']&&e.id==='cache')

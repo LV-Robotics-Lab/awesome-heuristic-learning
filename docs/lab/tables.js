@@ -46,6 +46,7 @@ const programs={
   so101:{label:['SO-101 · Two tasks','SO-101 · 两项任务'],dir:'so101',custom:true},
   'bimanual-hl':{label:['Metal + PiPER · Lid','Metal + PiPER · 开盖'],dir:'bimanual-hl',custom:true},
   'libero-67kb':{label:['LIBERO · Moving targets','LIBERO · 移动目标'],dir:'libero67',custom:true},
+  'kilobyte-libero':{label:['LIBERO · Shelve a book','LIBERO · 放书入架'],dir:'kilobyte-libero',custom:true},
   'novak-jepa':{label:['SO-101 · Foam letters','SO-101 · 泡棉排字'],dir:'novakfoam',custom:true},
   novak101:{label:['SO-101 · Printed part','SO-101 · 打印件'],dir:'novak101',custom:true},
   ruhl:{label:['RUHL · Conveyor','RUHL · 传送带'],dir:'ruhl',custom:true},

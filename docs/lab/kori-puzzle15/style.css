@@ -1,0 +1,128 @@
+.rv-bench.kori-puzzle15{--stage:clamp(500px,38vw,600px);--fp-mint:#96dfbc;--fp-warm:#ffac79;--fp-line:#3c4a44}
+.kori-puzzle15 .stage-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.7fr)}
+.kori-puzzle15 .stage-head select{width:100%}
+.fp-stage{height:100%;display:grid;min-width:0;min-height:0;grid-template-rows:60px 42px minmax(0,1fr) 31px 92px;padding:12px var(--rv-inset) 13px;font:500 12px/1.35 system-ui,sans-serif}
+.fp-stage>*{min-width:0;min-height:0}
+.fp-variants,.fp-siblings,.fp-tiles,.fp-desk,.fp-partitions{display:grid;min-width:0;min-height:0}
+.fp-variants{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fp-variants button,.fp-siblings button{background:#222b26;border:1px solid #3d4941;border-radius:8px;color:#bdccc2;min-width:0;text-align:left}
+.fp-variants button{display:grid;align-content:center;padding:5px 10px;gap:2px}
+.fp-variants [aria-pressed=true]{background:#29483f;border-color:#689887;color:#c7f1dc}
+.fp-variants output{font:600 17px/1.2 var(--mono);color:white;font-variant-numeric:tabular-nums}
+.fp-controls,.fp-view,.fp-controls label,.fp-branch,.fp-siblings button,.fp-side,.fp-side section{display:flex;align-items:center;gap:6px}
+.fp-controls,.fp-branch{justify-content:space-between;white-space:nowrap}
+.fp-controls label,.fp-branch span,.fp-side section>span,.fp-caption{color:#acbdb3}
+.fp-controls select{font-size:12px;padding:2px 4px}
+.fp-view{gap:2px;padding:2px;border-radius:6px;background:#0d1210}
+.fp-view button{border-radius:5px;padding:4px 9px}
+.fp-view button[aria-pressed=true]{background:#3b5149}
+.fp-move{color:var(--fp-warm);font:12px var(--mono)}
+.fp-move[data-goal=true]{color:var(--fp-mint)}
+.fp-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(12px,1.6vw,26px);padding:5px 0}
+.fp-desk{container-type:size;place-items:center}
+.fp-tiles{position:relative;width:min(100cqw,100cqh);height:min(100cqw,100cqh);background:linear-gradient(145deg,#3a4647,#222e31);box-shadow:0 1px 1px #627074,inset 0 0 0 1px #5d6b6c,inset 0 0 14px #071616;border:4px solid #455554;outline:1px solid #607170;border-radius:5%;isolation:isolate}
+.fp-tile,.fp-hole{position:absolute;inset:0 auto auto 0;width:25%;height:25%;display:grid;place-items:center;will-change:transform}
+.fp-animate .fp-tile{transition:transform var(--fp-duration,210ms) cubic-bezier(.25,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){.fp-animate .fp-tile{transition:none}}
+.fp-hole{z-index:-1}.fp-hole i{width:90%;height:90%;border-radius:13%;background:#1a2425;box-shadow:inset 1px 3px 6px #03090c73}
+.fp-tile,.fp-breakdown b{--face:#efdeb0;--edge:#a9804f}
+.fp-tile[data-group="0"],.fp-breakdown b[data-group="0"]{--face:#ffa476;--edge:#c2643a}
+.fp-tile[data-group="1"],.fp-breakdown b[data-group="1"]{--face:#97dfbb;--edge:#4a9f80}
+.fp-tile[data-group="2"],.fp-breakdown b[data-group="2"]{--face:#9abef5;--edge:#5d87bd}
+.fp-tile span{display:grid;place-items:center;color:#162825;font:650 min(10cqh,10cqw)/1 system-ui,sans-serif;letter-spacing:-.045em;width:93%;height:87%;border-radius:15%;background:linear-gradient(#ffffff30,#ffffff00 85%),var(--face);text-shadow:0 1px 1px #ffffff80;box-shadow:inset 0 1.5px 0 #ffffff70,0 min(1cqh,1cqw) 0 var(--edge),0 min(1.4cqh,1.4cqw) 3px #0005;margin-top:-3%}
+.fp-moved span{outline:2px solid #fff;outline-offset:-3px}
+.fp-side{flex-direction:column;align-items:stretch;justify-content:center;gap:7px;min-width:0}
+.fp-side section{flex-direction:column;align-items:stretch;gap:4px;min-width:0}
+.fp-side section+section{border-top:1px solid var(--fp-line);padding-top:6px}
+.fp-bound{font:600 clamp(15px,1.5vw,24px)/1.25 var(--mono);white-space:nowrap;color:var(--fp-mint)}
+.fp-bound.fp-cut{color:var(--fp-warm)}
+.fp-partitions{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.fp-partitions:has(:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.fp-partitions button,.fp-linear span{border:1px solid #384841;border-radius:5px;padding:4px;font:12px/1.3 var(--mono);text-align:center;color:#abbbb0;white-space:nowrap}
+.fp-partitions b{color:#eff6f0}
+.fp-partitions [data-max=true] b{color:var(--fp-mint)}
+.fp-partitions [aria-pressed=true]{border-color:#8ac3ac;background:#2d4840}
+.fp-breakdown,.fp-viewcount{font:13px/1.4 var(--mono);white-space:nowrap}
+.fp-breakdown b{color:var(--face);font-weight:600}
+.fp-caption{font-size:11px}
+.fp-branch b{font-weight:550}
+.fp-siblings{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fp-siblings button{padding:7px;justify-content:center;gap:8px}
+.fp-siblings [aria-pressed=true]{border-color:#ff9967;background:#412d24}
+.fp-siblings [disabled]{opacity:.48}
+.fp-siblings canvas{width:min(48%,68px);height:auto;aspect-ratio:1;display:block}
+.fp-siblings button span{display:grid;gap:2px}
+.fp-siblings b,.fp-siblings small,.fp-siblings output{font:12px/1.35 var(--mono);white-space:nowrap}
+.fp-siblings b{font-size:15px;font-weight:600;color:#fff}
+.fp-siblings output{font:500 11px/1.35 system-ui,sans-serif}
+.fp-siblings [data-status=goal] output{color:var(--fp-mint)}
+.fp-siblings [data-status=cut] output,.fp-siblings [data-status=budget] output{color:var(--fp-warm)}
+.kori-puzzle15 .listing .rv-statement code{white-space:pre-wrap!important;overflow:visible;overflow-wrap:anywhere}
+.kori-puzzle15 .rv-statement small:has(>output){flex-wrap:wrap;gap:0 5px}
+.kori-puzzle15 .rv-statement small output{font-size:12px}
+@media(max-width:1050px) and (min-width:821px),(max-width:555px){
+ .rv-bench.kori-puzzle15{--rv-inset:10px;--stage:498px}
+ .fp-stage{font-size:11px;grid-template-rows:53px 41px minmax(0,1fr) 30px 114px}
+ .fp-siblings{gap:4px}
+ .fp-siblings button{padding:4px;flex-direction:column;gap:4px}
+ .fp-siblings canvas{width:58px}
+ .fp-siblings button span{display:flex;flex-wrap:wrap;justify-content:center;gap:0 5px}
+ .fp-siblings button output{flex:0 0 100%;text-align:center}
+ .fp-siblings b,.fp-siblings small,.fp-siblings output{font-size:11px}
+ .fp-variants button{padding:4px 7px}
+ .fp-variants output{font-size:14px}
+ .fp-view button{padding:4px 6px}
+ .fp-controls select,.fp-move,.fp-partitions button,.fp-caption{font-size:10.5px}
+ .fp-main{gap:9px;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)}
+ .fp-side{gap:6px}
+ .fp-side section+section{padding-top:6px}
+ .fp-side section{gap:4px}
+ .fp-partitions{gap:3px}
+ .fp-partitions button,.fp-linear span{font-size:10.5px;padding:4px 2px}
+ .fp-linear span{white-space:normal}
+ .fp-viewcount,.fp-breakdown{font-size:11px}
+ .kori-puzzle15 .rv-row .statement b{width:32px}
+}
+@media(max-width:405px){
+ .kori-puzzle15 .stage-head{gap:5px}
+ .kori-puzzle15 .stage-head select{font-size:11px}
+ .fp-stage{font-size:10.5px}
+ .fp-variants{gap:4px}
+ .fp-variants button{padding-inline:4px}
+ .fp-variants output{font-size:12px}
+ .fp-main{grid-template-columns:minmax(0,1.17fr) minmax(0,1fr)}
+ .fp-view button{padding-inline:4px}
+ .fp-move{font-size:10px}
+ .fp-viewcount,.fp-breakdown{font-size:10px;white-space:normal}
+ .fp-bound{font-size:13px}
+ .fp-partitions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fp-partitions button,.fp-linear span{font-size:10px;padding-block:2px}
+ .fp-caption{display:none}
+ .fp-branch{white-space:normal;gap:3px;font-size:10px}
+ .fp-siblings b,.fp-siblings small,.fp-siblings output{font-size:10px}
+ .fp-siblings canvas{max-width:100%}
+}
+@media(max-width:365px){
+ .fp-controls{flex-wrap:wrap;gap:1px}
+ .fp-move{flex-basis:100%;text-align:center}
+ .fp-variants output{font-size:11px}
+ .fp-view button{padding-inline:4px}
+ .fp-main{grid-template-columns:minmax(0,1.15fr) 119px}
+ .fp-partitions button{padding-inline:2px}
+}
+@media(min-width:821px) and (max-height:610px){
+ .kori-puzzle15.expanded .fp-stage{grid-template-rows:48px 35px minmax(0,1fr) 22px 72px}
+ .kori-puzzle15.expanded .fp-caption{display:none}
+ .kori-puzzle15.expanded .fp-side{gap:3px}
+ .kori-puzzle15.expanded .fp-side section+section{padding-top:3px}
+ .kori-puzzle15.expanded .fp-side section{gap:2px}
+ .kori-puzzle15.expanded .fp-siblings button{flex-direction:row}
+ .kori-puzzle15.expanded .fp-siblings canvas{max-width:48px}
+}
+
+.fp-partitions b{margin-inline-start:4px}
+.fp-variants button{align-items:start;justify-content:center}
+.fp-variants button span,.fp-variants button output{text-align:center}
+.kori-puzzle15 .listing .rv-statement small output{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:400px){.fp-partitions b{margin-inline-start:3px}}
+.fp-linear span{white-space:normal}

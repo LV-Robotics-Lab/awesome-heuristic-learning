@@ -303,6 +303,32 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     'nano-sign/README.md','nano-sign/verified.json');
   if(id==='kori-digits')return row(t('Two-pixel shifts','两像素平移'),t('Run two classifiers on the same digit, shifted two pixels in each direction. Centering the ink raised the number correct in all four directions from 5,009 to 9,518 for 147 B, and from 5,265 to 9,506 for 154 B.','同一个数字往四个方向平移两像素，再用两段程序识别。居中后，147 B 四向全对从 5,009 升至 9,518，154 B 从 5,265 升至 9,506。'),t('All 160,000 predictions on shifted and recentered images match native NumPy. The original byte programs run with 64-bit integer powers.','160,000 次偏移和居中后的分类结果与原生 NumPy 一致，原程序的整数幂按 64 位计算。'),
     'kori-digits/README.md','kori-digits/verified.json');
+  if(id==='kilobyte-libero')return row(t('Where does the book come to rest?', '书最后停在哪里？'),
+    t('The original scene runs for 520 control steps. The controller reads a noisy first image and live joint angles. During the final 10 steps the reference point must stay inside the slot and the fingers must stay over 70 mm apart.',
+      '原场景运行 520 个控制步。策略读取一张带噪首帧和实时关节角。最后 10 步里，书的参考点须始终位于格内，夹爪开度须持续大于 70 毫米。'),
+    t('The browser passed 10/40 upright and 35/40 tilted on the paired layouts. The authors report 7/40 and 35/40. With new targets and noise on the same starting states, both runs of the 990-byte revision passed 33/40.',
+     '同一批配对布局上，浏览器直立放书通过 10/40，倾斜放书通过 35/40，作者分别报告 7/40 和 35/40。沿用基础初态，重新抽取目标位置和噪声，浏览器与作者的 990 字节版均通过 33/40。'),
+    'kilobyte-libero/README.md','kilobyte-libero/verified.json');
+  if(id==='kori-routes')return row(t('How much does a detour cost?', '绕路多花了多少路程？'),
+    t('All 525 tours on 27 TSPLIB and 47 CVRPLIB instances matched native C++ on visit order, distance and search counters. Each route also passed independent checks for coverage, capacity and distance.',
+    '在 TSPLIB 的 27 个实例和 CVRPLIB 的 47 个实例上，525 次运行的访问顺序、距离和搜索计数均与原生 C++ 一致。逐条复核了客户覆盖、容量和距离。'),
+    t('On the same 141 delivery runs, local repair reached the optimum 96 times. Rebuilding routes from scratch reached it 60 times.', '同样的 141 组配送任务中，局部修复法有 96 组达到最优，反复重启有 60 组达到最优。'),
+    'kori-routes/README.md','kori-routes/verified.json');
+  if(id==='kori-shop')return row(t('Which order frees the last machine first?', '怎样安排工序能最早完工？'),
+    t('Across 82 job shops, four search modes and three seeds, the browser matched native C++ on 984 schedules, all 209,232 operation start times and all 56,220 improvements.',
+    '82 个车间实例、4 种搜索模式、3 个种子，浏览器与原生 C++ 的 984 个调度结果、209,232 个工序开工时间和 56,220 次改进完全一致。'),
+    t('Each run scores 16,384 candidates. Machines follow the selected schedule. The last rule only activates on 17 of the 82 instances.', '每轮搜索评估 16,384 个候选方案，机器按所选方案运转。最后一条规则仅在 82 个实例中的 17 个触发。'),
+    'kori-shop/README.md','kori-shop/verified.json');
+  if(id==='kori-blocks')return row(t('When a correct pair has to come apart','放对的两块为什么还要拆？'),
+    t('A* can underestimate the work if it counts only unfinished blocks. The extra cost counts blockers that have to move before their support does.',
+    '只数尚未归位的积木，A* 可能低估了工作量。新估计把支撑块移动前必须搬走的障碍也算进去。'),
+    t('At most 2,500 expansions per task. On 88 held-out towers, shortest plans rose from 73 to 88 and total expansions fell from 59,358 to 3,893.', '每题最多展开 2,500 个状态。88 道留出题里，找出最短方案的题数从 73 增至 88，总展开数从 59,358 降至 3,893。'),
+    'kori-blocks/README.md','kori-blocks/verified.json');
+  if(id==='kori-puzzle15')return row(t('Which tiles get in each other’s way?', '哪些滑块会互相挡路？'),
+    t('The same IDA* solver gets a budget of 4,000,000 node expansions on each board. Lookups for groups of tiles tighten the lower bound on moves left.',
+    '同一个 IDA* 求解器每盘最多展开 4,000,000 个节点。分组查表能更准确地估计还需移动多少步的下界。'),
+    t('The authors report 52, 87 and 100 solutions on the 100 Korf boards. Their generated set yielded 60, 88 and 98. Building the tables costs extra time and memory.', '作者报告三个版本在 100 道 Korf 题中分别解出 52、87、100 道，在随机生成的 100 道题里解出 60、88、98 道。预先建表需要另外的时间和内存。'),
+    'kori-puzzle15/README.md','kori-puzzle15/verified.json');
   if(id==='kori-bandit')return row(t('When is it worth trying an arm again?', '什么时候该回头再试？'),
     t('Four C++ policies face six changing reward schedules across 128 seeds. With a shared stream of random draws, the browser and native C++ agreed on all 61,440,000 choices and rewards. The author’s scores use a separate stream.',
     '4 种 C++ 策略、6 组变化的奖励概率，每组 128 个种子。用相同随机数驱动奖励时，浏览器与原生 C++ 的 61,440,000 次选择及奖励完全一致。作者的原始成绩另列。'),
@@ -1023,7 +1049,7 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
   if(id==='pen'&&grip?.startsWith('pearl'))return row(t('PEARL · One demonstration','PEARL · 一次示范'),
     t('Each player receives one six-number reading. Native MuJoCo ran 16 releases with both diameters. The original 365 B player and Φ7 each passed 29/32. On the thicker pen, Φ7 rescued seed 73103011 and lost 73103012. Independent decoding passed 30/32. All five players from the scratch motion scored 0/32.',
     '每个策略只读一次六维观测。原生 MuJoCo 测试了 16 个开局和两种笔径。365 B 源策略和 Φ7 都通过 29/32，粗笔开局中 Φ7 救回 73103011，丢掉 73103012。分量独立解码通过 30/32。自搜示范下的五版策略均为 0/32。'),
-    t('Chrome on the fused build matched all 160 command plans and all 320 pass decisions. Six turn counts differ by more than 0.000001. The largest gap is 13.61 turns on a failed scratch run.','Chrome 的融合运算版与原生版的 160 套动作表和 320 次成败判断均一致。6 次转数差超过百万分之一圈，最大差为 13.61 圈，出现在一次落地的自搜实验中。'),
+    t('Both Chrome builds matched all 160 command plans and all 320 pass decisions. Six turn counts differ by more than 0.000001. The largest gap is 13.61 turns on a failed scratch run.','Chrome 的加速版、通用版与原生版的 160 套动作表和 320 次成败判断均一致。6 次转数差超过百万分之一圈，最大差为 13.61 圈，出现在一次落地的自搜实验中。'),
     'pen/pearl/README.md','pen/pearl/verified.json');
   if(id==='pen'&&grip==='eason')return row(t('Eason · Plan each turn','Eason · 逐轮规划'),
     t('Every 540 ms this program tests 18 two-cycle plans, then executes one cycle. It can read the full simulation state and roll it forward in MuJoCo.',

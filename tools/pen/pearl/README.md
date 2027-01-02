@@ -21,7 +21,7 @@ The two sources use separate successful motions. The five columns refer to the s
 | Public 365 B | 29/32 | 29/32 | 28/32 | 30/32 | 29/32 |
 | Scratch search | 0/32 | 0/32 | 0/32 | 0/32 | 0/32 |
 
-The original evaluator, our native rerun and Chrome's fused execution agree on all **320** verdicts. All 160 distinct plan hashes agree, covering 18,774 rows of 22 binary64 commands. The maximum input discrepancy is 5.56 × 10⁻¹⁷. Contact-sensitive trajectories still diverge. In six trials the turn count differs by more than 10⁻⁶. The largest gap occurs on the scratch inverse fit with the 16 mm pen at seed 73103011. It reaches 24.41 turns natively and 10.80 in Chrome. Both runs drop the pen. See [machine-readable results](verified.json) and the [full comparison](auto.csv). The experiment provides no evidence that the joint reconstruction improves the one-minute pass rate.
+The original evaluator, our native rerun and both Chrome backends agree on all **320** verdicts. All 160 distinct plan hashes agree, covering 18,774 rows of 22 binary64 commands. The maximum input discrepancy is 5.56 × 10⁻¹⁷. Contact-sensitive trajectories still diverge. In six trials the turn count differs by more than 10⁻⁶. The largest gap occurs on the scratch inverse fit with the 16 mm pen at seed 73103011. It reaches 24.41 turns natively and 10.80 in Chrome. Both runs drop the pen. See [machine-readable results](verified.json) and the [accelerated](auto.csv) and [portable](scalar.csv) comparisons. Their CSV files are byte-for-byte identical. The experiment provides no evidence that the joint reconstruction improves the one-minute pass rate.
 
 ## Reproduce
 
@@ -40,8 +40,9 @@ Start `node tools/preview.mjs 4325` in another terminal. From the same shell whe
 
 ```sh
 node tools/pen/pearl/browser.cjs "$out" http://127.0.0.1:4325/ auto
+node tools/pen/pearl/browser.cjs "$out" http://127.0.0.1:4325/ scalar
 node tools/pen/pearl/ui.cjs "$out"
-python tools/pen/pearl/results.py "$out" auto
+python tools/pen/pearl/results.py "$out" auto scalar
 ```
 
-Use `scalar` instead of `auto` to exercise the portable solver. The UI check covers selection, step, call stack, live angles, source bytes, end-of-run status and reset in English and Chinese at 320, 375 and 1368 pixels.
+The UI check covers selection, step, call stack, live angles, source bytes, end-of-run status and reset in English and Chinese at 320, 375 and 1368 pixels.

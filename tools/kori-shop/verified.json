@@ -1,0 +1,127 @@
+{
+  "revision": "1eee18e784b768a96a762386da5f245502f4fa72",
+  "input": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/jobshop1.txt",
+  "jobshop1": "7f36d103332f94cfdeb76358e40927a57cfa7a426ebeaabd4de666350c69f028",
+  "native": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "chrome": "159.0.8154.113",
+  "sha256": {
+    "shop.cpp.txt": "ef70b87dd41649e00add1cbe9494e65734008e1c62c1f63b2c4aae8d83535034",
+    "shop.csv": "683db412c0775b2c002d7831cc3971df62c94c12df75adbd9436a070dbdb6589",
+    "instances.json": "7944cf9933bf032571916d839734d323842ef8407b449de19f5e70eb35f5a623",
+    "engine.mjs": "d99872ca79a4563f6581d07b5096591f73a29ee4db68be48a00d162da5163f96",
+    "engine.wasm": "08f59f982e1049bfb5d6ef7e19e1bdc321b73a2d06a394b1b7b44949bf61d979",
+    "kernel.js": "7a65d0516aa16da895a8331f818eb53661e8b75b6ee918fff9d642ab979b7042"
+  },
+  "comparison": "OR-Library 82 instances × modes 1, 2, 3, 6 × seeds 8191, 16381, 32771. Native and Chrome Wasm vs published deterministic counters. Native vs Chrome for every improvement record and final start time. Independent order and timing checks on the first two, every incumbent and final evaluation. No timing comparison.",
+  "runs": 984,
+  "evaluations": 16121856,
+  "improvements": 56220,
+  "starts": 209232,
+  "intermediateSchedules": 57617,
+  "inspectedOperations": 17338890,
+  "recordedLineVisits": 102168321,
+  "splitCases": [
+    "orb03",
+    "orb08",
+    "swv01",
+    "swv02",
+    "swv03",
+    "swv04",
+    "swv05",
+    "swv06",
+    "swv07",
+    "swv08",
+    "swv09",
+    "swv10",
+    "swv11",
+    "swv12",
+    "swv13",
+    "swv14",
+    "swv15"
+  ],
+  "modes": {
+    "1": {
+      "runs": 246,
+      "meanPercentOverReference": 10.335493,
+      "matchReference": 51
+    },
+    "2": {
+      "runs": 246,
+      "meanPercentOverReference": 5.828074,
+      "matchReference": 74
+    },
+    "3": {
+      "runs": 246,
+      "meanPercentOverReference": 5.401854,
+      "matchReference": 78
+    },
+    "6": {
+      "runs": 246,
+      "meanPercentOverReference": 4.009922,
+      "matchReference": 79
+    }
+  },
+  "defaultExample": {
+    "1": {
+      "summary": [
+        16384,
+        1353,
+        1134,
+        242,
+        241,
+        0,
+        0,
+        1900
+      ],
+      "split": 0,
+      "best": 202,
+      "saves": 24
+    },
+    "2": {
+      "summary": [
+        16384,
+        1353,
+        1071,
+        15,
+        1,
+        96,
+        796,
+        1628
+      ],
+      "split": 0,
+      "best": 6717,
+      "saves": 42
+    },
+    "3": {
+      "summary": [
+        16384,
+        1353,
+        1083,
+        57,
+        26,
+        59,
+        960,
+        1662
+      ],
+      "split": 0,
+      "best": 14164,
+      "saves": 42
+    },
+    "6": {
+      "summary": [
+        16384,
+        1353,
+        1005,
+        100,
+        12,
+        66,
+        927,
+        1489
+      ],
+      "split": 5,
+      "best": 15020,
+      "saves": 47
+    }
+  },
+  "differences": []
+}

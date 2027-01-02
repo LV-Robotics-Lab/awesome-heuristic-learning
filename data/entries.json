@@ -4812,38 +4812,44 @@
     "id": "kilobyte-libero",
     "category": "control",
     "name": [
-      "Kilobyte LIBERO · A moving basket",
-      "Kilobyte LIBERO · 换了位置的篮子"
+      "LIBERO · Shelve a book",
+      "LIBERO · 放书入架"
     ],
     "author": "619lyz",
     "year": 2026,
     "summary": [
-      "A robot sees one noisy image before moving. Can it still deliver objects if the destination changes between trials?",
-      "机器人在起步前只能看一张带噪图像。每次换一个放置点，它还能把物品送到吗？"
+      "A gripper can put the book in the right slot and still miss the height check. Compare two ways to release it from the same starting layout.",
+      "夹爪把书放进正确的格子，为什么仍然失败？从同一个开局出发，试试两种松手方式。"
     ],
     "links": {
-      "Code": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/shift/policy.py",
-      "Readable": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/shift/readable.py",
-      "Project": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/README.md",
-      "Development": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/docs/iterations.md",
-      "Protocol": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/docs/reproduce.md",
-      "Trials": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/shift/pairs.csv",
-      "Checks": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/check.py",
+      "Code": "https://github.com/619lyz/kilobyte-libero/blob/3174d98521c9d61bc97204ae9ce9a33129ebab68/bookfix/policy.py",
+      "Readable": "https://github.com/619lyz/kilobyte-libero/blob/3174d98521c9d61bc97204ae9ce9a33129ebab68/bookfix/readable.py",
+      "Earlier policy": "https://github.com/619lyz/kilobyte-libero/blob/3174d98521c9d61bc97204ae9ce9a33129ebab68/shift/policy.py",
+      "Project": "https://github.com/619lyz/kilobyte-libero/blob/3174d98521c9d61bc97204ae9ce9a33129ebab68/README.md",
+      "Development": "https://github.com/619lyz/kilobyte-libero/blob/3174d98521c9d61bc97204ae9ce9a33129ebab68/docs/iterations.md",
+      "Protocol": "https://github.com/619lyz/kilobyte-libero/blob/3174d98521c9d61bc97204ae9ce9a33129ebab68/docs/reproduce.md",
+      "Trials": "https://github.com/619lyz/kilobyte-libero/blob/3174d98521c9d61bc97204ae9ce9a33129ebab68/bookfix/results/physical.csv",
+      "Results": "https://github.com/619lyz/kilobyte-libero/blob/3174d98521c9d61bc97204ae9ce9a33129ebab68/bookfix/results/summary.csv",
+      "Checks": "https://github.com/619lyz/kilobyte-libero/blob/3174d98521c9d61bc97204ae9ce9a33129ebab68/bookfix/results/matched-replay.json",
       "Inspiration": "https://x.com/Trinkle23897/status/2137789994047852852"
     },
     "detail": [
-      "In 400 matched starts of a modified LIBERO-Long suite, reaching the goal at least once improved from 155 to 384. Requiring an open gripper and a sustained goal over the final ten steps gave 140 to 353. On the book task this stricter count fell from 13/40 to 7/40. Familiar initial states were reused with fresh destinations and noise. Ground truth was available during development.",
-      "改版 LIBERO-Long 共有 400 对开局。至少一拍达到目标的次数从 155 升到 384，末十拍持续达标且夹爪张开的次数从 140 升到 353。放书任务的严格成绩却从 13/40 降到 7/40。试验沿用熟悉的初始状态，重新抽取目的地和噪声，开发时可用仿真真值。"
+      "The 994-byte controller lets go with the book upright. The 990-byte revision tilts the spine toward the divider. Both reuse one noisy initial image and read joint angles throughout the motion. The evaluator checks the book’s reference point and the opening of the gripper throughout the last ten steps.",
+      "994 字节版直立放书，990 字节版让书朝隔板倾斜。两版都复用同一张带噪首帧，运动时持续读取关节角。评测器在最后十步持续检查书的参考点及夹爪开度。"
     ],
     "scope": {
       "kind": "loop",
-      "source": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/docs/iterations.md",
+      "source": "https://github.com/619lyz/kilobyte-libero/blob/3174d98521c9d61bc97204ae9ce9a33129ebab68/docs/iterations.md",
       "why": [
-        "A coding agent tested rules for identifying destinations, fitting a byte budget and releasing objects. Estimating the basket location from the first frame replaced a fixed drop point.",
-        "代码智能体实测了目的地识别、字节预算和释放动作的多版规则。初版使用固定投放点，新版从首帧估计篮筐位置。"
+        "When upright placements failed the final height test, the authors changed the release angle, measured it again and froze the policy before drawing new targets.",
+        "直立放书未通过最终高度检查，作者据此调整松手时的角度，重新评测，冻结策略后再采样新目标。"
       ]
     },
-    "size": "994 B"
+    "size": "990 B",
+    "note": [
+      "The authors report sustained success on 7 of 40 development layouts with 994 bytes and 35 with the revised reference. The 990-byte release reproduced its actions. With fresh caddy positions and noise on the same underlying starting states, the new program passed 33 of 40. Its score across the original ten tasks is 381 of 400. Here the browser runs only the book task.",
+      "原 40 个开发布局上，末段达标由 7 次增至 35 次。作者确认 990 字节版逐步复现了修订参考版的动作。复用底层初始状态、重新采样收纳盒位置和噪声，改进版达标 33/40。原十项任务合计 381/400。浏览器运行其中的放书任务。"
+    ]
   },
   {
     "id": "libero-67kb",
@@ -12650,6 +12656,152 @@
       "why": [
         "The authors used measured misses to revise their cache rule. They identify the comparison with Blend as exploratory.",
         "作者依据实测未命中情况改进替换规则，并注明 Blend 的比较属于探索性实验。"
+      ]
+    }
+  },
+  {
+    "id": "kori-routes",
+    "category": "algorithms",
+    "name": [
+      "Delivery routes · Repair a detour",
+      "配送路线 · 局部修复"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "A delivery truck has room for a few more parcels. Should it take the next stop, or should a neighbor change its route?",
+      "一辆车还装得下几件货。让它多跑一站，还是改动邻车的路线？"
+    ],
+    "detail": [
+      "Follow a fleet from its depot or plan a single round trip. Switch between rebuilding the plan and repairing a few routes. Each map edit comes from the C++ search. Watch each truck unload as it visits its stops.",
+      "可以从配送站派出车队，也能为单车规划往返行程。切换整套重建和局部修复，查看 C++ 搜索实际改动了哪些路段。跟随每辆车，观察沿途卸货后载重的变化。"
+    ],
+    "note": [
+      "Across 47 delivery instances and three seeds, repair reached the optimum 96 times, up from 60 under the same budget. In the single-tour experiments, a classic double bridge brought most of the gain.",
+      "47 个配送实例各测 3 个种子。预算相同，达到最优的次数从 60 增至 96。单车实验的大部分提升来自已有的双桥扰动。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/routes/cvrp.cpp",
+      "TSP": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/routes/tsp.cpp",
+      "Results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/routes/cvrp.csv",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/routes/USAGE.md",
+      "Study": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L95-L96"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L95-L96",
+      "why": [
+        "The authors compare changes to the search rule under a fixed budget on held-out delivery and single-tour instances.",
+        "作者在留出配送和单车实例上固定搜索预算，比较搜索规则变动带来的效果。"
+      ]
+    }
+  },
+  {
+    "id": "kori-shop",
+    "category": "algorithms",
+    "name": [
+      "Job shop · Keeping machines busy",
+      "车间调度 · 减少机器空等"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "One job needs a drill before a lathe. Another needs the same machines in reverse order. Who goes first?",
+      "一件工件先钻后车，另一件工件先车后钻。两件都要用到同一对机器，该让谁先上？"
+    ],
+    "detail": [
+      "Each operation has a duration and a machine. Try four ways to search 16,384 schedules. Pick an improvement to see how reducing one queue can change the finish time of the entire shop.",
+      "每道工序都有指定机器和耗时。用四种方法各评估 16,384 个候选方案，选中一次改进，查看一处队列缩短怎样影响整个车间的完工时间。"
+    ],
+    "note": [
+      "Across 82 instances and three seeds, the mean gap to the reference fell from 5.83% for plain tabu search to 5.40% with restarts near the best schedule and 4.01% with the stage rule.",
+      "82 个实例各跑 3 个种子。普通禁忌搜索与参考值平均相差 5.83%，在最好方案附近重启后降到 5.40%，加入工序优先规则后降到 4.01%。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/optimization/shop.cpp",
+      "Results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/optimization/shop.csv",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/optimization/USAGE.md",
+      "Study": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L99"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L99",
+      "why": [
+        "The authors investigated delays downstream. They tested whether prioritizing jobs with short early operations and long later ones would let more machines start sooner.",
+        "作者分析下游机器的等待，测试优先安排前段短、后段长的工件，能否让更多机器提前开工。"
+      ]
+    }
+  },
+  {
+    "id": "kori-blocks",
+    "category": "algorithms",
+    "name": [
+      "Blocks World · When to undo a move",
+      "积木世界 · 何时需要拆开"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "Two blocks fit together in the right order. Can you leave them alone if the lower one still has to move?",
+      "两块积木上下顺序已经正确，但下方那块还没归位。能不能一直让它们叠在一起？"
+    ],
+    "detail": [
+      "Follow each pickup and placement as the planner builds a single tower. Compare a rule that locks pairs in place with one that charges for temporarily removing blocks on top.",
+      "逐步查看规划器如何拿起、放下积木，最终搭成一座塔。对比两种规则，一种锁住已经摆对的相邻积木，另一种把必须先拆开的积木计入代价。"
+    ],
+    "note": [
+      "At a budget of 2,500 expansions per problem, accounting for obstructions lifted A* from 73 to 88 shortest plans across 88 held-out problems.",
+      "每题最多展开 2,500 个状态。在 88 道留出题目中，考虑到必须搬走的障碍后，A* 求出最短方案的题数从 73 提高到 88。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/blocks/tower.py",
+      "Results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/blocks/scores.csv",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/blocks/USAGE.md",
+      "Study": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L83"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L83",
+      "why": [
+        "A rule that protected every correct pair could trap the planner. The authors tried charging for the extra moves instead and compared six strategies on the same layouts.",
+        "把已摆对的相邻积木全部锁住可能导致无路可走。作者转而估计临时拆开的代价，在相同的初始布局上比较了六种策略。"
+      ]
+    }
+  },
+  {
+    "id": "kori-puzzle15",
+    "category": "algorithms",
+    "name": [
+      "15 puzzle · Moving tiles together",
+      "十五数码 · 分组估计"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "When one tile blocks another, adding their distances can make the board look easier than it is. How much search does a better estimate save?",
+      "当两块数字互相挡路时，直接相加它们的距离会低估剩下的难度。改进估计能少搜索多少步？"
+    ],
+    "detail": [
+      "IDA* rules out branches whose minimum remaining cost pushes a plan past the current move limit. Compare the same position with three ways of estimating that cost, including lookups for groups of tiles.",
+      "IDA* 估计剩余代价的下界，剪掉肯定超过当前步数上限的分支。固定一个局面，对比包括分组查表在内的三种估计方法。"
+    ],
+    "note": [
+      "The authors report 52, 87 and 100 solutions on 100 Korf boards under the same search budget. On a separate set of 100 generated boards the counts were 60, 88 and 98. Table construction is extra.",
+      "相同的搜索预算下，作者报告三个版本在 100 道 Korf 题里解出 52、87、100 道。另 100 道生成题里分别解出 60、88、98 道。预先建表耗时另计。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/puzzle15/solve.cpp",
+      "Tables": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/puzzle15/patterns.h",
+      "Results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/puzzle15/scores.csv",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/puzzle15/USAGE.md",
+      "Study": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L85"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L85",
+      "why": [
+        "The authors vary how they group tiles and test each bound with an unchanged solver and a fixed expansion budget.",
+        "作者调整滑块的分组方式，固定求解器和展开预算，对比不同下界的效果。"
       ]
     }
   },

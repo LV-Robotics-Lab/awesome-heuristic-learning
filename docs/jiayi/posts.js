@@ -181,7 +181,7 @@ window.postLinks = {
     "Weng’s citation": "https://x.com/Trinkle23897/status/2138158578032849206"
   },
   "kilobyte-libero": {
-    "Code": "https://github.com/619lyz/kilobyte-libero/blob/84ded4a7a7992993a4efb43d42d3e13fe84270a0/shift/policy.py",
+    "Code": "https://github.com/619lyz/kilobyte-libero/blob/3174d98521c9d61bc97204ae9ce9a33129ebab68/bookfix/policy.py",
     "Inspiration": "https://x.com/Trinkle23897/status/2137789994047852852"
   },
   "jepa2265": {

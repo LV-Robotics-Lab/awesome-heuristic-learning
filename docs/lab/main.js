@@ -9,16 +9,16 @@ import {mount as mountKeypoints} from './dex-keypoints/inspect.js';
 import {setTrial as setCyberTrial} from './cyberdex/menu.js';
 import {setStudy as setKeypoints} from './dex-keypoints/menu.js';
 import {settings as c2Options,controls as c2Controls} from './code2control/controls.js?v=c2v2';
-import {attachChecks} from './checks.js?v=wide6';
+import {attachChecks} from './checks.js?v=wide7';
 import {elf3} from './elf3/menu.js';
 import {keyboardUI,bindKeyboard} from './g1walk/keys.js?v=wasd';
-import {tables,visibleTables,tableParams} from './tables.js?v=wide6';
+import {tables,visibleTables,tableParams} from './tables.js?v=wide7';
 import {original} from './upstream.js';
 import {Runner} from './runner.js?v=traffic1';
 import {tracePanel} from './trace-panel.js?v=step6';
 import {annotations} from './inspect.js?v=drag1';
 import {jointDrag,dragMenu,dragNote} from './pen/drag.js';
-import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js?v=wide6';
+import {settings as loadSettings,gripMenu,controls as loadControls,destination as penURL} from './pen/load/controls.js?v=wide7';
 const sweep=window.penSweep;
 const host=document.getElementById('lab');
 // One rail entry per task. Source and comparison links keep their own routes.
@@ -140,7 +140,7 @@ function sportPicker(id){
   select.onchange=()=>{location.hash=select.value};
   return select;
 }
-const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['kori-racing','kori-language','backer-go2','kori-cache','kori-bandit','rust-hl-chess','acerola-cube','latex-ocr','hl-lab-parking','tts993','omok-hl','muse-rover','monobow','eight-arms','chess-sense','yang-rod','g1flip','zero-nn-g1','codetrack','g1-996','g1-cem-walk','dyno-g1','g1-snowboard','g1-dishes','g1world','ding-g1','simon-wbt','boneseed','g1nav','pace17','g1-wbc','g1bike','g1trail','o1','zllm-gait','s10piper','go2-lidar','microduck-kaiwen','microduck-zero','microduck-hl','microduck-repair','microduck-boogie','walk977','kori-load','wuji','dex5s-pair','code2control','myo-reach','cyberdex','dexcuber','dex-keypoints','kws','wake-score','algodig','tiny-vad-hl','hog979','pure-hl-mnist','kori-digits','tiny-shift-mnist','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist','ink396','nlp-rules','lambda-star','offline-browser','penlogic','ethanol-window','hlimage','cifar100','bottle-line-counter','photo-gate','nano-sign','swiftbox','four-cv','fmnist-hl-reg','omni','backflip','kori-locomotion','cbwbt','skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4','promptpo','sharpa-walk','sharpa-lift','sharpa-general'].includes(id));
+const keys=Object.keys(window.labCases).filter(id=>(!tables[id]||id==='fivedemos')&&(!sports.includes(id)||id===sports[0])&&!['kori-shop','kori-blocks','kori-puzzle15','kori-racing','kori-language','backer-go2','kori-cache','kori-bandit','rust-hl-chess','acerola-cube','latex-ocr','hl-lab-parking','tts993','omok-hl','muse-rover','monobow','eight-arms','chess-sense','yang-rod','g1flip','zero-nn-g1','codetrack','g1-996','g1-cem-walk','dyno-g1','g1-snowboard','g1-dishes','g1world','ding-g1','simon-wbt','boneseed','g1nav','pace17','g1-wbc','g1bike','g1trail','o1','zllm-gait','s10piper','go2-lidar','microduck-kaiwen','microduck-zero','microduck-hl','microduck-repair','microduck-boogie','walk977','kori-load','wuji','dex5s-pair','code2control','myo-reach','cyberdex','dexcuber','dex-keypoints','kws','wake-score','algodig','tiny-vad-hl','hog979','pure-hl-mnist','kori-digits','tiny-shift-mnist','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist','ink396','nlp-rules','lambda-star','offline-browser','penlogic','ethanol-window','hlimage','cifar100','bottle-line-counter','photo-gate','nano-sign','swiftbox','four-cv','fmnist-hl-reg','omni','backflip','kori-locomotion','cbwbt','skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4','promptpo','sharpa-walk','sharpa-lift','sharpa-general'].includes(id));
 function walkingPicker(id){
   const select=document.createElement('select');
   select.className='walking-picker';
@@ -207,6 +207,18 @@ function languagePicker(id){
   select.add(new Option(tr('Language ID','语种识别'),'langid'));
   select.add(new Option(tr('Early stop','按需识别'),'kori-language'));
   select.add(new Option(tr('English → 中文','英译中'),'nlp-rules'));
+  select.value=id;
+  select.onchange=()=>{location.hash=select.value};
+  return select;
+}
+function logisticsPicker(id){
+  const select=document.createElement('select');
+  select.className='logistics-picker';
+  select.ariaLabel=tr('Planning task','规划任务');
+  select.add(new Option(tr('Routing','配送路线'),'kori-routes'));
+  select.add(new Option(tr('Job shop','车间调度'),'kori-shop'));
+  select.add(new Option(tr('Build a tower','搭积木'),'kori-blocks'));
+  select.add(new Option(tr('15 puzzle','十五数码'),'kori-puzzle15'));
   select.value=id;
   select.onchange=()=>{location.hash=select.value};
   return select;
@@ -317,6 +329,7 @@ const icons={
   codefield:'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v10M16.5 4.5l-9 5v10',
   imagenet:'M3 3h18v18H3ZM3 17l6-7 4 4 3-3 5 6M16 7a1 1 0 0 0 1 1 1 1 0 0 0-1-1',
   classic:'M2 19 9 7l4 7 3-5 6 10ZM16 9V2m0 0h5l-2 2 2 2h-5',
+  'kori-routes':'M3 5h11v12H9m-5 0H2V5h2M14 9h5l3 5v3h-2m-4 0h-2M7 15a2.5 2.5 0 1 0 .01 0M18 15a2.5 2.5 0 1 0 .01 0',
   'kori-recommend':'M3 4h18v14H3zM5 14l4-4 4 2 5-5M9 21h6M12 18v3',
   'kori-grid':'M3 3h18v18H3zM9 3v6h6v6M3 15h6v6M15 6h3M6 12h.1M17 17h1',
   'kori-mapf':'M3 4h4v4H3zM17 16h4v4h-4zM5 8v10h8m-3-3 3 3-3 3M19 12V6H11m3-3-3 3 3 3',
@@ -509,6 +522,11 @@ async function choose(id,scroll=false,restore=null){
     if(active==='nativepilot-so101')for(const k of ['npSeed','npStep','npCue'])url.searchParams.delete(k);
     if(active==='nano-sign')for(const k of ['signIndex'])url.searchParams.delete(k);
     if(active==='kori-digits')for(const k of ['shiftIndex','shiftDir'])url.searchParams.delete(k);
+    if(active==='kori-routes')for(const k of ['routeTask','routeCase','routeMode','routeSeed'])url.searchParams.delete(k);
+    if(active==='kori-blocks')for(const k of ['towerCase','towerMethod'])url.searchParams.delete(k);
+    if(active==='kori-puzzle15')for(const k of ['p15Set','p15Case','p15Mode','p15Cue'])url.searchParams.delete(k);
+    if(active==='kilobyte-libero')for(const k of ['kbLayout','kbPolicy','kbSet'])url.searchParams.delete(k);
+    if(active==='kori-shop')for(const k of ['ksCase','ksMode','ksSeed','ksCue'])url.searchParams.delete(k);
     if(active==='kori-bandit')for(const k of ['banditProblem','banditSeed','banditPolicy'])url.searchParams.delete(k);
     if(active==='kori-cache')for(const k of ['cacheSlots','cacheRule'])url.searchParams.delete(k);
     if(active==='four-cv')url.searchParams.delete('fashion');
@@ -566,12 +584,12 @@ async function choose(id,scroll=false,restore=null){
   const ticket=++session;
   const zh=tr(false,true), cfg=cases[id], moduleName=cfg[4], physics=moduleName==='physics';
   const ctrl=new AbortController(), signal=ctrl.signal;
-  const tab=['kori-cache','kori-bandit'].includes(id)?'kori-recommend':id==='acerola-cube'?'ball':id==='latex-ocr'?'ocr':id==='hl-lab-parking'||id==='kori-racing'?'drive':id==='tts993'?'tinytts':id==='muse-rover'?'mmpga':id==='eight-arms'||id==='monobow'?'baxter':['chess-sense','rust-hl-chess'].includes(id)?'morue':id==='ethanol-window'?'evolved-nir':id==='yang-rod'?'battery53':id==='sharpa-walk'||id==='sharpa-lift'||id==='sharpa-general'?'agendex':id==='backer-go2'||id==='go2-lidar'||id==='walk977'||id==='o1'||id==='zllm-gait'||id==='s10piper'||id==='microduck-kaiwen'||id==='microduck-zero'||id==='microduck-hl'||id==='microduck-repair'||id==='microduck-boogie'?'go2':id==='nlp-rules'||id==='kori-language'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-cem-walk'||id==='dyno-g1'||id==='g1-snowboard'||id==='g1-dishes'||id==='g1world'||id==='ding-g1'||id==='simon-wbt'||id==='boneseed'||id==='g1bike'||id==='g1trail'||id==='pace17'||id==='g1-wbc'||id==='g1nav'?'g1walk':['ink396','hog979','pure-hl-mnist','kori-digits','tiny-shift-mnist','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score','algodig','tiny-vad-hl'].includes(id)?'commands':id==='kori-load'?'pen':id==='code2control'||id==='myo-reach'||id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)||id==='omok-hl'?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'||id==='promptpo'||['skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4'].includes(id)?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100','bottle-line-counter','photo-gate','nano-sign','swiftbox','four-cv','fmnist-hl-reg','omni'].includes(id)?'imagenet':id;
+  const tab=['kori-shop','kori-blocks','kori-puzzle15'].includes(id)?'kori-routes':['kori-cache','kori-bandit'].includes(id)?'kori-recommend':id==='acerola-cube'?'ball':id==='latex-ocr'?'ocr':id==='hl-lab-parking'||id==='kori-racing'?'drive':id==='tts993'?'tinytts':id==='muse-rover'?'mmpga':id==='eight-arms'||id==='monobow'?'baxter':['chess-sense','rust-hl-chess'].includes(id)?'morue':id==='ethanol-window'?'evolved-nir':id==='yang-rod'?'battery53':id==='sharpa-walk'||id==='sharpa-lift'||id==='sharpa-general'?'agendex':id==='backer-go2'||id==='go2-lidar'||id==='walk977'||id==='o1'||id==='zllm-gait'||id==='s10piper'||id==='microduck-kaiwen'||id==='microduck-zero'||id==='microduck-hl'||id==='microduck-repair'||id==='microduck-boogie'?'go2':id==='nlp-rules'||id==='kori-language'?'langid':id==='g1flip'||id==='zero-nn-g1'||id==='codetrack'||id==='g1-996'||id==='g1-cem-walk'||id==='dyno-g1'||id==='g1-snowboard'||id==='g1-dishes'||id==='g1world'||id==='ding-g1'||id==='simon-wbt'||id==='boneseed'||id==='g1bike'||id==='g1trail'||id==='pace17'||id==='g1-wbc'||id==='g1nav'?'g1walk':['ink396','hog979','pure-hl-mnist','kori-digits','tiny-shift-mnist','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist'].includes(id)?'mnist':sports.includes(id)?sports[0]:['kws','wake-score','algodig','tiny-vad-hl'].includes(id)?'commands':id==='kori-load'?'pen':id==='code2control'||id==='myo-reach'||id==='dex5s-pair'||id==='wuji'||id==='dexcuber'||id==='dex-keypoints'||id==='cyberdex'?'ball':goModes.includes(id)||id==='omok-hl'?'go63':id==='ant'||id==='backflip'||id==='kori-locomotion'||id==='cbwbt'||id==='promptpo'||['skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4'].includes(id)?'envpool':!!tables[id]?'fivedemos':['hlimage','cifar100','bottle-line-counter','photo-gate','nano-sign','swiftbox','four-cv','fmnist-hl-reg','omni'].includes(id)?'imagenet':id;
   markTab(tab);
   // Keep the other simulations and their seed tables off this route.
   const gripChoice=id==='pen'&&new URLSearchParams(location.search).get('grip');
   const group=tab==='ball'?()=>import('./wuji/controls.js?v=turn1')
-    :tab==='g1walk'?()=>import('./g1flip/controls.js?v=wide6')
+    :tab==='g1walk'?()=>import('./g1flip/controls.js?v=wide7')
     :tab==='envpool'?()=>import('./envpool/controls.js?v=fly2')
     :gripChoice&&!['standard','wide','adjusted','drag'].includes(gripChoice)?()=>import('./pen/variants.js?v=pearl1')
     :tableMenus[tables[id]?.dir];
@@ -595,7 +613,7 @@ async function choose(id,scroll=false,restore=null){
     panel.textContent=tr('Opening the board…','正在载入棋盘…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
-    import(id==='rust-hl-chess'?'./rust-hl-chess/index.js?v=wide6':'./morue/index.js?v=wide6').then(({mount})=>{
+    import(id==='rust-hl-chess'?'./rust-hl-chess/index.js?v=wide7':'./morue/index.js?v=wide7').then(({mount})=>{
       if(signal.aborted)return;
       mount({panel,zh,signal,svg,tr,id});
       attachChecks(panel,{id,t:tr});
@@ -641,14 +659,14 @@ async function choose(id,scroll=false,restore=null){
   // Interactive tasks that run in response to user input own their controls.
   const chairs=id==='envpool'&&new URLSearchParams(location.search).get('control')==='chairs';
   const cardHand=id==='ball'&&new URLSearchParams(location.search).get('ballPolicy')==='card';
-  if(cardHand||chairs||luoject||gauges||classicGolf||['kori-language','backer-go2','kori-racing','push-alphabet','kori-metaworld','acerola-cube','muse-rover','hl-lab-parking','hedo','sentiment-zh','pulse-filter','kori-cache','kori-bandit','cruzr-assembly','pywake-steering','kori-recommend','kori-grid','kori-mapf','tinytts','tts993','patch-antenna','omok-hl','anonymous-cube','star-ferry','yang-rod','battery53','domino','skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4','promptpo','g1-cem-walk','g1bike','g1trail','g1-tennis','baxter','monobow','eight-arms','walk977','go2','o1','zllm-gait','s10piper','go2-lidar','microduck-kaiwen','microduck-zero','microduck-hl','microduck-repair','microduck-boogie','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','ethanol-window','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','tiny-vad-hl','hog979','pure-hl-mnist','kori-digits','tiny-shift-mnist','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist','pybot','pixel','hlimage','imagenet','bottle-line-counter','photo-gate','nano-sign','swiftbox','four-cv','fmnist-hl-reg','omni','flow','ocr','latex-ocr','maskless','codefield','rps','billiards','so101','nativepilot-so101','bimanual-hl','libero-67kb','novak-jepa','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','ding-g1','simon-wbt','boneseed','pace17','g1-wbc','g1nav'].includes(id)){
+  if(cardHand||chairs||luoject||gauges||classicGolf||['kori-language','backer-go2','kori-racing','push-alphabet','kori-metaworld','acerola-cube','muse-rover','hl-lab-parking','hedo','sentiment-zh','pulse-filter','kori-routes','kori-shop','kori-blocks','kori-puzzle15','kori-cache','kori-bandit','cruzr-assembly','pywake-steering','kori-recommend','kori-grid','kori-mapf','tinytts','tts993','patch-antenna','omok-hl','anonymous-cube','star-ferry','yang-rod','battery53','domino','skydio','q4flight','drone-race-lab','flight-lab','frontier-program','reflex-forge','lsy-safe4','promptpo','g1-cem-walk','g1bike','g1trail','g1-tennis','baxter','monobow','eight-arms','walk977','go2','o1','zllm-gait','s10piper','go2-lidar','microduck-kaiwen','microduck-zero','microduck-hl','microduck-repair','microduck-boogie','mmpga','swiftvo','sketch-4kb','offline-browser','penlogic','evolved-nir','ethanol-window','exoplanet','lambda-star','nlp-rules','table-grid','kws','wake-score','algodig','tiny-vad-hl','hog979','pure-hl-mnist','kori-digits','tiny-shift-mnist','mnist-shrink160','strokesum','ftlc','inkmatch','hl-lab-handwriting','emnist','pybot','pixel','hlimage','imagenet','bottle-line-counter','photo-gate','nano-sign','swiftbox','four-cv','fmnist-hl-reg','omni','flow','ocr','latex-ocr','maskless','codefield','rps','billiards','so101','nativepilot-so101','bimanual-hl','kilobyte-libero','libero-67kb','novak-jepa','novak101','ruhl','word-switch','pushjepa','hl879','retry','g1-snowboard','g1-dishes','g1world','ding-g1','simon-wbt','boneseed','pace17','g1-wbc','g1nav'].includes(id)){
     panel.textContent=tr('Loading experiment…','正在加载实验…');
     refreshPlayer=()=>{};
     close=()=>{ctrl.abort();panel.replaceChildren();document.body.classList.remove('big-lab')};
     const walk=id==='go2'&&new URLSearchParams(location.search).get('walk');
     const airNav=id==='flight-lab'&&new URLSearchParams(location.search).has('airTask');
     const zou4=walk==='gerald',hits=walk==='hits',rulf=walk==='rulf';
-    import('./'+(id==='muse-rover'?'rover':id==='pace17'?'pace':cardHand?'card-inhand':chairs?'rocket':airNav?'flight-nav':luoject?'classic/luoject':gauges?'classic/gauges':classicGolf?'classic-golf':rulf?'rulf-go2':hits?'go2/hits':zou4?'go2/gerald':id==='microduck-kaiwen'?'kwduck':id==='g1-dishes'?'dishes':id==='libero-67kb'?'libero67':id==='novak-jepa'?'novakfoam':id==='hl-lab-handwriting'?'inkpanda':id)+'/index.js?v='+(id==='omok-hl'||id==='hl-lab-parking'?'plain1':id==='emnist'?'hosted1':['bimanual-hl','libero-67kb','s10piper','ethanol-window','hl879','novak-jepa','hl-lab-handwriting'].includes(id)?'line2':['novak101','pace17','g1-tennis'].includes(id)?'notes1':id==='patch-antenna'?'antenna2':id==='microduck-boogie'?'dance1':id==='microduck-repair'?'tilt2':id==='evolved-nir'?'liquid1':id==='battery53'?'rod1':classicGolf?'rgbg1':id==='classic'&&!gauges?'bound1':id==='baxter'?'bx1':id==='g1nav'?'nav1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='four-cv'?'mobile1':id==='pixel'?'golf1':id==='q4flight'?'motor1':id==='reflex-forge'?'swing2':id==='flight-lab'&&!airNav?'wind2':'views')).then(async ({mount})=>{
+    import('./'+(id==='muse-rover'?'rover':id==='pace17'?'pace':cardHand?'card-inhand':chairs?'rocket':airNav?'flight-nav':luoject?'classic/luoject':gauges?'classic/gauges':classicGolf?'classic-golf':rulf?'rulf-go2':hits?'go2/hits':zou4?'go2/gerald':id==='microduck-kaiwen'?'kwduck':id==='g1-dishes'?'dishes':id==='libero-67kb'?'libero67':id==='novak-jepa'?'novakfoam':id==='hl-lab-handwriting'?'inkpanda':id)+'/index.js?v='+(id==='omok-hl'||id==='hl-lab-parking'?'plain1':id==='emnist'?'hosted1':['bimanual-hl','kilobyte-libero','libero-67kb','s10piper','ethanol-window','hl879','novak-jepa','hl-lab-handwriting'].includes(id)?'line2':['novak101','pace17','g1-tennis'].includes(id)?'notes1':id==='patch-antenna'?'antenna2':id==='microduck-boogie'?'dance1':id==='microduck-repair'?'tilt2':id==='evolved-nir'?'liquid1':id==='battery53'?'rod1':classicGolf?'rgbg1':id==='classic'&&!gauges?'bound1':id==='baxter'?'bx1':id==='g1nav'?'nav1':id==='boneseed'?'bones1':id==='imagenet'?'mirror':id==='four-cv'?'mobile1':id==='pixel'?'golf1':id==='q4flight'?'motor1':id==='reflex-forge'?'swing2':id==='flight-lab'&&!airNav?'wind2':'views')).then(async ({mount})=>{
       if(signal.aborted)return;
       const switchFluid=name=>{
         if(signal.aborted||id!=='flow')return;
@@ -681,7 +699,7 @@ async function choose(id,scroll=false,restore=null){
         active='';
         choose(id,false,{expanded,focus:true});
       };
-      await mount({panel,signal,svg,tr,pretty,imagePicker,speechPicker,digitPicker,onlinePicker,languagePicker,tablePicker,walkingPicker,
+      await mount({panel,signal,svg,tr,pretty,imagePicker,speechPicker,digitPicker,logisticsPicker,onlinePicker,languagePicker,tablePicker,walkingPicker,
         drivePicker(){return driveMenu(document.createElement('select'),tr,'adaptive')},switchFluid,switchPush,switchClassic,
         onFrame(){
           if(signal.aborted)return;
@@ -1294,8 +1312,8 @@ async function choose(id,scroll=false,restore=null){
     if(physics){
       if(family?.elf){options.files=await family.request(loading);if(!alive)return}
       if(id==='green-j'){options.input=await table.request(loading,signal);if(!alive)return}
-      const studio=id==='twintable'?import('./twintable/stage.js'):id==='myo-reach'?import('./myo-hand/studio.js?v=armm2'):fingers?import('./sharpa/walk/stage.js'):wave||general?import('./sharpa/stage.js?v=ten1'):id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js?v=x291'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=wide6');
-      worker=new Worker(new URL('./worker.js?v=wide6',import.meta.url),{type:'module'});
+      const studio=id==='twintable'?import('./twintable/stage.js'):id==='myo-reach'?import('./myo-hand/studio.js?v=armm2'):fingers?import('./sharpa/walk/stage.js'):wave||general?import('./sharpa/stage.js?v=ten1'):id==='elf3'?import('./elf3/stage.js'):id==='r1'?import('./r1/stage.js'):id==='zero-nn-g1'||id==='codetrack'?import('./g1recover/stage.js?v=step6'):id==='g1flip'?import('./g1flip/stage.js'):id==='make-it-miss'?import('./missfive/studio.js'):id==='one-miss'?import('./throw/studio.js'):id==='cbwbt'?import('./x2/studio.js?v=x291'):id==='dexcuber'?import('./dexcuber/studio.js'):pool?.scene==='drone'?import('./drone/studio.js'):id==='kori-locomotion'?import('./korimove/studio.js'):sensor?import('./cheng/stage.js'):id==='agendex'?import('./agendex/studio.js'):import('./studio.js?v=wide7');
+      worker=new Worker(new URL('./worker.js?v=wide7',import.meta.url),{type:'module'});
       worker.onerror=e=>error(e.message);
       worker.onmessage=async({data:s})=>{
         if(!alive)return;

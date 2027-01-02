@@ -1,0 +1,104 @@
+"""Run one upstream four-input program with a fresh closed-loop simulation."""
+from pathlib import Path
+import json
+import sys
+import numpy as np
+from sensors import Sensors
+from sim import Study,spec
+import recorder
+recorder.register(Study.step)
+recorder.register(Sensors.joints)
+recorder.register(Sensors.frame)
+
+def encode(data):
+    return json.dumps(data,allow_nan=False,separators=(',',':'),default=lambda x:x.tolist())
+
+def image(filename):
+    return np.fromfile(filename,np.uint8).reshape(256,256,3)
+
+class Session:
+    def __init__(self,index,version,original):
+        self.case=case=spec['configs'][index]
+        self.key='bookfix.py' if version==990 else 'shift.py'
+        self.goals=[]
+        self.grips=[]
+        self.contacts=[]
+        self.tick=0
+        self.rng=Sensors(case['seed'],1.)
+        self.study=Study(case)
+        recorder.hits.clear()
+        frame=self.rng.frame(image('first.bin'))
+        self.frame=image('published.bin') if original else frame
+        self.frame.flags.writeable=False
+        self.text=spec['language']
+        ns={}
+        code=compile(Path(self.key).read_bytes(),self.key,'exec')
+        recorder.register(code)
+        exec(code,ns)
+        self.policy=ns['f']
+        recorder.register(self.policy)
+        self.D=ns['D']
+        self.width=169 if version==990 else 168
+        self.capture=[]
+
+    def current(self):
+        d=self.study.data
+        return np.concatenate((d.xpos.ravel(),d.xquat.ravel())).astype(np.float32)
+
+    def trace(self,fr,event,result):
+        if fr.f_code is not self.policy.__code__:
+            return None
+        # Only record line boundaries reached by the actual compact program.
+        # f_locals is read before the next line executes.
+        if event=='line':
+            n=fr.f_lineno
+            d=fr.f_locals
+            if n==7:
+                self.tool=[d['c'].real,d['h'],333-d['c'].imag]
+                self.count+=1
+            elif n==8:self.tool=[d['c'].real,d['h'],333-d['c'].imag]
+            elif n==9:self.rows.append(d['j'])
+            elif n==10:self.row=d['j']
+            elif n==11:self.target=[d[x] for x in 'narxzyb']
+        elif event=='return':
+            d=fr.f_locals
+            self.xy=[2*d['x']+180,5*d['y']-500]
+        return self.trace
+
+    def advance(self,measure):
+        k=self.tick
+        if k:recorder.hits.clear()
+        arm=self.rng.joints(self.study.encoder.obs[:7])
+        arm.flags.writeable=False
+        self.count=0
+        self.rows=[]
+        before=sys.gettrace()
+        sys.settrace(self.trace)
+        try:
+            action=np.asarray(self.policy(self.frame,self.text,k,arm),dtype='f8')
+        finally:
+            sys.settrace(before)
+        assert np.isfinite(action).all() and np.amax(abs(action))<=1.00000001
+        env=self.study
+        env.step(action)
+        self.goals.append(bool(env.hit))
+        self.grips.append(float(env.opening))
+        self.contacts.append(env.contact)
+        self.tick+=1
+        tail=min(k+1,10)
+        sustained=sum(bool(h and w>.07) for h,w in zip(self.goals[-tail:],self.grips[-tail:]))
+        final=self.tick==520
+        ok=final and all(self.goals[-10:]) and min(self.grips[-10:])>.07
+        book=spec['book']
+        physical=final and all((v&1) and not (v&4) for v in self.contacts[-10:])
+        if measure:
+            self.capture.append([k,arm,action,env.data.qpos.copy(),env.data.qvel.copy(),env.offset,
+                                 env.data.ctrl.copy(),env.hit,env.opening,env.contact])
+        return encode(dict(k=k,calls=recorder.hits,j=self.row,first=self.rows[0],joints=arm,tool=self.tool,
+                count=self.count,slot=self.target,xy=self.xy,action=action,goal=env.goal,
+                tau=env.data.ctrl[:7],time=env.data.time,hit=bool(env.hit),gap=env.opening*1000,
+                ref=env.offset,outline=env.contact,angle=env.tilt,held=sustained,
+                passed=ok,physical=physical,final=final))
+
+    def readback(self):
+        return encode(self.capture)

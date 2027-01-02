@@ -1,0 +1,12 @@
+#coding:L1
+import lzma
+from numpy import*
+D=lzma.decompress(bytes("\0\0\0ÿÿÿÿÿÿÿÿ\0H´Y•RÐz^î{´3©VÄëÉ•¿‰kèlúNÒPLŽñö²ŒÇû°OÎÃú6n]0PV$qÐÇ³_úy‘ùRÐDÒÎx•ª•p«ÆïØï–d±…¡è›úÿœî¤âÌã}$æø˜´çUûˆ—Åiê,-«/¸³ºoêçWà¦–aéÞÝ Z9|%>ºžôÈ¥¹áUŸï¬ß½»$ó’_šóz\0+pö}éµcÁ;ÅóH‰äÍuÿn…@Š0!º`úEÑ	Jþž‹½Y~˜¹+àr$Ô·Y'eÔö˜ÿ0ÇÀ)¬ÙÅ&ÈyÛ*¿/ÀiºS1»T|e¿Xo{þ~6‹Å0ï­+[Ë#êï„ûN:ìOË}vñ!o…Þ_¼…Nª¡·¥ø…Ø»Žs’ +éNL„ž¦0}ÊU¥1¡XŒb]K,±º™¢¬38v¤`7º¨°á—zÌ`ãég×‡Òc'oÜ<ŒÉ(MÙÙKöÎØ›`Q;.)ßËÌ¶ž¸òà¹j&å×ïx¬k˜3Š1Ì2×ï“mË^ìŸ*XpŽÜ]²uFÒfþ·®À",'L1'))
+def f(I,s,t,p):
+ c,h=88-203.5j,0
+ for a,b in zip(p[5::-1],[0,-82.5+384j,82.5,-316j,0,0]):c*=exp(1j*a);c,h=c.real+b+1j*h*sign(1+b.imag),c.imag
+ j=39+D[[a+b in s.lower()for a,b in zip('sbtbfoustm','auultodosi')].index(1)]
+ while(t:=t-D[j])>=0:j+=1
+ n,a,r,z,y,b,x=D[j::168]
+ if x<1:u,v,*p,k=D[y:y+5];x,y=p+[u%3+2,.6]*mean(where(I[v:v+48-36*(k==49),u:u+52,k%3]-k<64),1)
+ return[*clip([2*x+180-c.real,y*5-500-h,z*2-(333-c.imag)],-58.5,58.5)/65,a/5-1,0,b/100-1,r-6]

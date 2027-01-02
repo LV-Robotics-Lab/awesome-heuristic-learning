@@ -1,0 +1,25 @@
+"""Count direct call sites reached by the policy without rewriting its code."""
+import sys
+
+m=sys.monitoring
+slot=m.PROFILER_ID
+m.use_tool_id(slot,'book')
+hits={}
+offsets={}
+
+def register(f):
+    co=getattr(f,'__code__',f)
+    offsets[co]={i:line for a,b,line in co.co_lines() for i in range(a,b,2) if line}
+    m.set_local_events(slot,co,m.events.CALL)
+
+def called(co,index,f,arg):
+    line=offsets[co].get(index)
+    name=getattr(f,'__name__',None)
+    # Bound JS methods carry a JS name. Avoid stringifying the callable.
+    if name is None:
+        name=getattr(f,'name',None) or type(f).__name__
+    key=co.co_name+':'+str(line)
+    line_hits=hits.setdefault(key,{})
+    line_hits[name]=line_hits.get(name,0)+1
+
+m.register_callback(slot,m.events.CALL,called)

@@ -1,0 +1,21 @@
+"""Synthetic sensors. Only RGB and seven Panda arm joint angles enter here.
+The noise levels are experimental assumptions, not hardware specifications.
+"""
+import numpy as np
+
+class Sensors:
+    def __init__(self,seed,scale=1):
+        self.rng=np.random.default_rng(seed)
+        self.scale=scale
+        self.bias=self.rng.uniform(-.0005,.0005,7)*scale
+
+    def joints(self,actual):
+        q=np.asarray(actual)
+        assert q.shape==(7,)
+        return np.round(q+self.bias+self.rng.normal(0,.0002*self.scale,7),4)
+
+    def frame(self,clean):
+        assert clean.shape==(256,256,3) and clean.dtype==np.uint8
+        factor=1+self.rng.uniform(-.02,.02)*self.scale
+        noisy=clean*factor+self.rng.normal(0,1.5*self.scale,clean.shape)
+        return np.clip(np.rint(noisy),0,255).astype('u1')

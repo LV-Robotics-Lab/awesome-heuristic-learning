@@ -1,0 +1,61 @@
+{
+  "revision": "1eee18e784b768a96a762386da5f245502f4fa72",
+  "source": "https://github.com/Lee-Li-404/15Puzzle_Search/blob/e17d87a7058198e190fbc4e67700f1630c693280/test_full.txt",
+  "inputSha256": "bf5f8b5259291e0138d919edde231beaddc18e3cd4dde60d692329ece1beeddb",
+  "native": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "chrome": "159.0.8154.113",
+  "sha256": {
+    "solve.cpp.txt": "cbfa63bbf35bf30261b97c518e7c0d207d6c58ed78b63c8e90b2cf057acacd3c",
+    "patterns.h.txt": "4b0c61530ebf9bac3a3a07bf137c14b392846fa2ff9bce81838885512e3ed092",
+    "boards.json": "eb7bc2de8432f1565f99fc71e9ab06488422b32e5e6d787ba66b5fefc3c15845",
+    "scores.csv": "f9b85b792132c3bf5593f9c38fd39bd01ae70631fa38c9a10035c5e08e697304",
+    "engine.mjs": "8852d03a9fc60837d2ba13788479db5f615d29d8c6c162d5107a31bf5dabf833",
+    "engine.wasm": "df515bb949bf8e86833313da28f24c7ed9ebd131a87516034bac5aeb0cd4d3b8",
+    "kernel.js": "d4a53569d0fe27aa0c7dda5983a4a2397acd515799d7a2e12934b37f55f401fc"
+  },
+  "scope": "All 600 original runs. Four million expansions per board, separate table construction. Compare expanded nodes, final threshold, solution length, generated paths and Korf reference lengths to published rows. Compare full UDLR solutions to native C++. Replay every solved board. Inspect the last descending branch of every threshold and its attempted sibling roots. Elapsed time excluded.",
+  "runs": 600,
+  "expanded": 742231729,
+  "rounds": 4077,
+  "visits": 54977,
+  "sourceStops": 1650781,
+  "edges": 95645,
+  "solutions": 485,
+  "exhausted": 115,
+  "slides": 25063,
+  "modes": {
+    "1": {
+      "korf": 52,
+      "generated": 60
+    },
+    "2": {
+      "korf": 87,
+      "generated": 88
+    },
+    "4": {
+      "korf": 100,
+      "generated": 98
+    }
+  },
+  "example": {
+    "1": {
+      "steps": -1,
+      "expanded": 4000000,
+      "bound": 57,
+      "initial": 43
+    },
+    "2": {
+      "steps": 57,
+      "expanded": 912136,
+      "bound": 57,
+      "initial": 45
+    },
+    "4": {
+      "steps": 57,
+      "expanded": 43583,
+      "bound": 57,
+      "initial": 47
+    }
+  },
+  "differences": []
+}

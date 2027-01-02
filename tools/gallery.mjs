@@ -5,7 +5,7 @@ import {existsSync} from 'node:fs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.argv[2]||'http://127.0.0.1:4198/';
-const tasks=['pen','ball','go63','morue','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','evolved-nir','table-grid','ocr','maskless','codefield','langid','sentiment-zh','commands','tinytts','emg','pybot','classic','kori-recommend','kori-grid','kori-mapf','domino','loopback','sketch-4kb','swiftvo','pulse-filter','pywake-steering','flow','battery53','patch-antenna','hedo','tanks','envpool','anonymous-cube','star-ferry','rps'];
+const tasks=['pen','ball','go63','morue','go2','g1walk','r1','elf3','agendex','mmpga','baxter','fivedemos','pixel','tiny-return','drive','mnist','imagenet','exoplanet','evolved-nir','table-grid','ocr','maskless','codefield','langid','sentiment-zh','commands','tinytts','emg','pybot','classic','kori-routes','kori-recommend','kori-grid','kori-mapf','domino','loopback','sketch-4kb','swiftvo','pulse-filter','pywake-steering','flow','battery53','patch-antenna','hedo','tanks','envpool','anonymous-cube','star-ferry','rps'];
 const choices=[
   ['?chess=king&chessAt=last#morue','7,866'],['?chess=dev&chessN=53&chessAt=last#chess-sense','10,000'],
   ['#eight-arms','14,584'],['?eaPlan=proposal&eaArm=2&eaTarget=0&eaAt=6&eaMesh=1&eaView=touch#eight-arms','14,584'],
@@ -27,6 +27,11 @@ const choices=[
   ['#sentiment-zh','10,525'],
   ['#pulse-filter','507'],['?signal=clean#pulse-filter','5.681'],
   ['#pywake-steering','192'],['?windSeed=7065#pywake-steering','5,840'],['?windSeed=lillgrund&windView=vane#pywake-steering','7,224'],
+  ['#kilobyte-libero','520'],['?kbSet=matched&kbLayout=15&kbPolicy=994#kilobyte-libero','520'],['?kbSet=fresh&kbLayout=15&kbPolicy=990#kilobyte-libero','520'],
+  ['#kori-routes','525'],['?routeTask=tsp&routeCase=a280&routeMode=3&routeSeed=509#kori-routes','525'],
+  ['#kori-shop','209,232'],['?ksCase=orb03&ksMode=6&ksSeed=8191&ksCue=search#kori-shop','209,232'],
+  ['#kori-blocks','3,893'],['?towerCase=59&towerMethod=anchored#kori-blocks','3,893'],
+  ['#kori-puzzle15','4,000,000'],['?p15Set=generated&p15Case=1&p15Mode=4#kori-puzzle15','4,000,000'],
   ['#kori-recommend','3,072'],['?recSeed=61001&recWorld=hidden&recCue=change#kori-recommend','512'],
   ['#push-alphabet','138'],['?paWord=I&paSeed=0#push-alphabet','6.7'],
   ['#ding-g1','21,045'],['?dingClip=demo&dingCase=mu_0.6#ding-g1','14.47'],

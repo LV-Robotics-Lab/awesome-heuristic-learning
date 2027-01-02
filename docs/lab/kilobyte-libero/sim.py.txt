@@ -1,0 +1,112 @@
+"""Subset of the robosuite 1.4.0 environment API for a single LIBERO problem."""
+import json
+import sys
+from pathlib import Path
+from types import SimpleNamespace as NS
+import numpy as np
+
+import dynamics as mj
+
+
+def full_mass(model, dest, source):
+    np.copyto(dest, source)
+
+
+# Only these dependency symbols are used in this task. Each controller module
+# itself is imported byte for byte. The NumPy math runs without Numba.
+sys.modules['mujoco'] = NS(mj_fullM=full_mass)
+sys.modules['robosuite.macros'] = NS(SIMULATION_TIMESTEP=.002)
+sys.modules['robosuite.utils.numba'] = NS(jit_decorator=lambda f:f)
+sys.modules['robosuite.utils.mjcf_utils'] = NS(string_to_array=lambda s:np.fromstring(s, sep=' '))
+
+from robosuite.controllers.osc import OperationalSpaceController
+from libero.site_object import SiteObject
+from robosuite.utils.observables import Observable,sensor
+
+spec=json.loads(Path('model.json').read_text())
+config=json.loads(Path('robosuite/controllers/config/osc_pose.json').read_text())
+OPEN = [0.0]*6 + [-1.0]
+
+
+class Data:
+    def __init__(self, m):
+        self._data=self
+        n,b,s,q=m.nv,spec['nb'],spec['ns'],spec['nq']
+        self.flat=np.zeros(q+2*n+16*b+12*s)
+        j=0
+        for name,shape in [('qpos',(q,)),('qvel',(n,)),('qfrc_bias',(n,)),('xpos',(b,3)),
+                           ('xquat',(b,4)),('xmat',(b,3,3)),('site_xpos',(s,3)),('site_xmat',(s,9))]:
+            end=j+int(np.prod(shape))
+            setattr(self,name,self.flat[j:end].reshape(shape))
+            j=end
+        self.inputs=np.zeros(9)
+        self.ctrl=self.inputs[:9]
+        self.workspace=np.zeros(n*6+n*n)
+        self.jp=self.workspace[:n*3].reshape(3,n)
+        self.jr=self.workspace[n*3:n*6].reshape(3,n)
+        self.qM=self.workspace[n*6:].reshape(n,n)
+    def get_site_jacp(self,name):
+        return self.jp
+
+    def get_site_jacr(self,name):
+        return self.jr
+
+    def get_site_xvelp(self,name):
+        return self.jp @ self.qvel
+
+    def get_site_xvelr(self,name):
+        return self.jr @ self.qvel
+
+
+class Study:
+    def __init__(self,case):
+        self.data=Data(NS(nv=spec['nv']))
+        self.model=NS(nv=spec['nv'],site_name2id=lambda name:spec['site'])
+        self.model._model=self.model
+        self.region=SiteObject('desk_caddy_1_back_contain_region','desk_caddy_1',size=np.array(spec['half']))
+        self.case=case
+        state=np.array(spec['poses'][case['layout']-10])
+        home=state.copy()
+        home[:7]=spec['home'][:7]
+        home[7:9]=0
+        home[spec['nq']:]=0
+        mj.reset(home,*case['mount'])
+        self.lo,self.hi=np.array(spec['range']).T
+        self.weight=(self.hi[7:]-self.lo[7:])/2
+        self.bias=(self.hi[7:]+self.lo[7:])/2
+        self.grip=np.zeros(1)
+        idx=list(range(7))
+        self.osc=OperationalSpaceController(self,spec['name'],
+                    dict(joints=idx,qpos=idx,qvel=idx),(self.lo[:7],self.hi[:7]),**config)
+        @sensor(modality='proprio')
+        def joints(cache):
+            return self.data.qpos[:9].copy()
+        self.encoder=Observable(name="joints",sensor=joints,sampling_rate=20)
+        self.encoder.update(.002,{},force=True)
+        mj.reset(state,*case['mount'])
+        mj.forward(self.data.flat)
+        self.encoder.update(.002,{},force=True)
+        for _ in range(10):
+            self.step(OPEN)
+
+    def forward(self):
+        mj.controller(self.data.flat,self.data.workspace)
+
+    def step(self,action):
+        d=self.data
+        for tick in range(25):
+            mj.forward(d.flat)
+            if not tick:
+                self.osc.set_goal(action[:6])
+                self.goal=self.osc.goal_pos.copy()
+            torque=self.osc.run_controller()
+            self.grip=np.clip(self.grip+np.array([-1.,1.])*.01*np.sign(action[6]),-1.,1.)
+            d.ctrl[7:]=self.bias+self.weight*self.grip
+            d.ctrl[:7]=np.clip(torque,self.lo[:7],self.hi[:7])
+            d.time=mj.step(d.inputs,d.flat)
+            self.encoder.update(.002,{})
+        self.hit=self.region.in_box(d.site_xpos[spec['ref']],d.site_xmat[spec['ref']].reshape(3,3),d.xpos[spec['book']])
+        self.opening=self.encoder.obs[7]-self.encoder.obs[8]
+        self.contact=mj.contact()
+        self.offset=1000*(d.xpos[spec['book']]-d.site_xpos[spec['ref']])
+        self.tilt=np.degrees(np.arccos(np.clip(d.xmat[spec['book'],2,2],-1,1)))
