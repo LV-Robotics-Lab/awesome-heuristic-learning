@@ -1,0 +1,21 @@
+"""Standalone scratch player: switch gaits only at a shared phase, without feedback."""
+import json
+from math import atan2, atanh, pi, sqrt
+from pathlib import Path
+
+
+def program(eye, model):
+    y, z = (atanh(4*t)/4 for t in eye[1:3])
+    height = .09455411-.17364818*y+.98480775*z
+    theta = atan2(eye[3], -.98480775*eye[4]-.17364818*eye[5])
+    flight = 50*sqrt(2*max(0., height-.145)/9.81)
+    start = round(-theta*50/pi-flight+model['offset']) % 50
+    loop = [row for row in model['cycle'] for _ in range(5)]
+    if not model['laps']:
+        return [], loop[start:]+loop[:start]
+    intro = [model['entry'][i % 50//5] for i in range(start, 50*model['laps'])]
+    return intro, loop
+
+
+def play(eye):
+    return program(eye, json.loads(Path(__file__).with_suffix('.json').read_bytes()))

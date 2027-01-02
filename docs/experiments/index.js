@@ -123,6 +123,8 @@
         ref.unshift([local('','kori-metaworld','kmTask=stick-push'),['Try Meta-World →','运行 Meta-World →'],'run']);
       if(window.labCases['kori-recommend']&&e.id==='recommend')
         ref.unshift([local('','kori-recommend','recWorld=hidden'),['Try the feed →','试用推荐系统 →'],'run']);
+      if(window.labCases['kori-bandit']&&e.id==='bandit')
+        ref.unshift([local('','kori-bandit'),['Run the bandits →','比较多臂策略 →'],'run']);
       if(window.labCases['kori-cache']&&e.id==='cache')
         ref.unshift([local('','kori-cache'),['Compare evictions →','对比缓存淘汰 →'],'run']);
       if(window.labCases['kori-grid']&&e.id==='minigrid')

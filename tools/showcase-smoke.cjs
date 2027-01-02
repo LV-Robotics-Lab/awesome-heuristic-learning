@@ -22,7 +22,7 @@ const timeout=+(process.env.SMOKE_TIMEOUT||110000);
 const mirror=process.env.MIRRORS==='off'?'off':process.env.ARCHIVE?path.resolve(process.env.ARCHIVE):'auto';
 const version=require('node:crypto').createHash('sha256');
 for(const name of ['index.html','lab/main.js','lab/cases.js','catalog.js'])version.update(fs.readFileSync(path.join(__dirname,'..','docs',name)));
-const profile=JSON.stringify([base,version.digest('hex').slice(0,16),width,reduce,mirror,process.env.HP_BROWSER||'chrome']);
+const profile=JSON.stringify([base,version.digest('hex').slice(0,16),width,reduce,mirror,process.env.CRUZR_ARCHIVE?'archive':'online',process.env.HP_BROWSER||'chrome']);
 const done=new Set();
 if(fs.existsSync(file)){
   assert(process.env.RESUME==='1','Use RESUME=1 to resume a run or provide a new output filename');
@@ -80,7 +80,10 @@ async function board(p,r){
    r.callText=(await q('calls').textContent()).slice(0,190);assert(r.callText);
  }else{
    const q=k=>p.locator('[data-mc="'+k+'"]');
-   await p.waitForSelector('.mc[aria-busy=false][data-stage]',{timeout});
+   const hl=r.key==='rust-hl-chess';
+   const ready=hl?'.mc[aria-busy=false][data-kind-step]':'.mc[aria-busy=false][data-stage]';
+   await p.waitForSelector(ready,{timeout});
+   if(hl){await q('reset').click();await p.waitForSelector(ready,{timeout})}
    assert.equal(await p.locator('.mc-cell').count(),64);
    if(await p.locator('.mc[data-play=running]').count())await q('run').click();
    if(await q('line').isDisabled())await q('back').click();
@@ -91,12 +94,18 @@ async function board(p,r){
    r.callText=(await q('callsBody').innerText()).slice(0,190);assert(r.callText);
    await q('trace').click();
    if(await q('finish').isEnabled())await q('finish').click();
-   await p.waitForSelector('.mc[data-play="end"]');
+   if(hl)await p.waitForSelector('.rh [data-mc=finish]:disabled');
+   else await p.waitForSelector('.mc[data-play="end"]');
    r.decision=await q('move').innerText();assert(r.decision&&r.decision!=='—');
  }
  r.moved=JSON.stringify(r.before)!==JSON.stringify(r.after);
 }
 async function bench(p,r){
+ if(r.key==='cruzr-assembly'&&process.env.CRUZR_ARCHIVE){
+   await p.locator('.cz-boot input').setInputFiles(process.env.CRUZR_ARCHIVE);
+   r.archive='local upstream tar.gz';
+   await p.locator('.cruzr-assembly[data-ready="true"]').waitFor({timeout});
+ }
  const gate=gates[r.key];
  if(gate){await p.locator(gate).click();r.gate=gate}
  await p.waitForFunction(gated=>{
@@ -154,7 +163,7 @@ try{for(const [key,href] of Object.entries(routes)){
  });
  try{
    await p.goto(base+href,{waitUntil:'domcontentloaded',timeout});
-   if(['go63','morue','chess-sense'].includes(key))await board(p,r);else await bench(p,r);
+   if(['go63','morue','chess-sense','rust-hl-chess'].includes(key))await board(p,r);else await bench(p,r);
    assert.equal(r.after.id,new URL(href,base).hash,'Wrong route');
    assert.equal(await p.locator('dialog:visible').count(),0,'Unexpected dialog');
    assert(r.after.width<=width+1,'Document overflow '+r.after.width+' > '+width);

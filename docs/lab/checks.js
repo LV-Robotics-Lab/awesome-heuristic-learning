@@ -303,6 +303,20 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     'nano-sign/README.md','nano-sign/verified.json');
   if(id==='kori-digits')return row(t('Two-pixel shifts','两像素平移'),t('Run two classifiers on the same digit, shifted two pixels in each direction. Centering the ink raised the number correct in all four directions from 5,009 to 9,518 for 147 B, and from 5,265 to 9,506 for 154 B.','同一个数字往四个方向平移两像素，再用两段程序识别。居中后，147 B 四向全对从 5,009 升至 9,518，154 B 从 5,265 升至 9,506。'),t('All 160,000 predictions on shifted and recentered images match native NumPy. The original byte programs run with 64-bit integer powers.','160,000 次偏移和居中后的分类结果与原生 NumPy 一致，原程序的整数幂按 64 位计算。'),
     'kori-digits/README.md','kori-digits/verified.json');
+  if(id==='kori-bandit')return row(t('When is it worth trying an arm again?', '什么时候该回头再试？'),
+    t('Four C++ policies face six changing reward schedules across 128 seeds. With a shared stream of random draws, the browser and native C++ agreed on all 61,440,000 choices and rewards. The author’s scores use a separate stream.',
+    '4 种 C++ 策略、6 组变化的奖励概率，每组 128 个种子。用相同随机数驱动奖励时，浏览器与原生 C++ 的 61,440,000 次选择及奖励完全一致。作者的原始成绩另列。'),
+    t('A2 won 317 of 768 published pairs against global resets. A large gain on P0 drives much of its lower average regret.','原文 768 对实验中 A2 有 317 对胜过全局重置。平均遗憾下降主要来自 P0。'),
+    'kori-bandit/README.md','kori-bandit/verified.json');
+  if(id==='cruzr-assembly')return row(t('Cruzr S2 · 60 mm pin','Cruzr S2 · 60 毫米导向销'),
+    t('The native controller completed flat60 layout 0 in MuJoCo. At each of 2,128 checkpoints, the browser restores the state, computes 20 motor targets and advances one physics substep. Insertion and scoring use logged inputs. Perception and path planning ran offline.',
+    '原策略在 MuJoCo 跑完 flat60 布局 0。浏览器逐一还原 2,128 个检查点，重算 20 路伺服目标并各推进一个物理子步，按记录的输入复算入销与评分判定。相机感知和路径规划在线下完成。'),
+    t('All 42,560 target values matched native C++. The browser restores each checkpoint independently, so this comparison cannot measure cumulative drift.','42,560 个目标值均与原生 C++ 一致。各检查点独立还原，无法反映误差逐步累积的效果。'),
+    'cruzr-assembly/README.md','cruzr-assembly/verified.json');
+  if(id==='rust-hl-chess')return row(t('Passed pawns · v5.0-HL','通路兵 · v5.0-HL'),
+    t('At depths 1–5 the Rust engine uses 824 classical weights, with NNUE and experience disabled. The browser and native Rust agreed on legal moves, scores, node counts and results across 655 searches and terminal positions. Ten depth-three self-play games ran to completion.','Rust 引擎搜索深度 1–5，保留 824 个古典系数，关闭 NNUE 和经验库。655 次搜索或终局检查中，合法着法、分数、节点数和结果均与原生 Rust 一致。十个局面都完成了深度 3 的全局自弈。'),
+    t('These positions test the evaluation rules and search. They do not estimate playing strength.','这些局面检验估值规则和搜索流程，无法据此估计棋力。'),
+    'rust-hl-chess/README.md','rust-hl-chess/verified.json');
   if(id==='kori-cache')return row(t('Glimpse · cache2k','Glimpse · cache2k'),t('Compare Decay or Blend with ARC on the same 6,015 block requests. Try 500, 1,000 or 2,000 slots.','让 Decay 或 Blend 和 ARC 处理相同的 6,015 次访问。可选择 500、1,000 或 2,000 个槽位。'),t('The JavaScript matched all C++ hits and evictions across 36,090 paired requests in Node. Chrome matched all six final totals.','在 Node 中逐次核对 36,090 组成对访问，JS 和 C++ 的命中与淘汰对象一致。Chrome 的 6 组终值全部相符。'),
     'kori-cache/README.md','kori-cache/verified.json');
   if(id==='microduck-hl')return row('Microduck HL · DesertsP · MuJoCo 4.2.0',
@@ -1006,6 +1020,11 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
     t('A pass requires contact and at least ten net effective turns in 60 s without a drop or warning. Chrome matched Python on all 768 command sequences and verdicts. Live sensor uses a new noise draw.',
       '通过需在 60 秒内接触过笔、净转至少十圈且没有落地或仿真警告。浏览器与原生 Python 的 768 组指令和判定全部一致。实时测量使用新噪声。'),
     'pen/load/README.md','pen/load/results.csv');
+  if(id==='pen'&&grip?.startsWith('pearl'))return row(t('PEARL · One demonstration','PEARL · 一次示范'),
+    t('Each player receives one six-number reading. Native MuJoCo ran 16 releases with both diameters. The original 365 B player and Φ7 each passed 29/32. On the thicker pen, Φ7 rescued seed 73103011 and lost 73103012. Independent decoding passed 30/32. All five players from the scratch motion scored 0/32.',
+    '每个策略只读一次六维观测。原生 MuJoCo 测试了 16 个开局和两种笔径。365 B 源策略和 Φ7 都通过 29/32，粗笔开局中 Φ7 救回 73103011，丢掉 73103012。分量独立解码通过 30/32。自搜示范下的五版策略均为 0/32。'),
+    t('Chrome on the fused build matched all 160 command plans and all 320 pass decisions. Six turn counts differ by more than 0.000001. The largest gap is 13.61 turns on a failed scratch run.','Chrome 的融合运算版与原生版的 160 套动作表和 320 次成败判断均一致。6 次转数差超过百万分之一圈，最大差为 13.61 圈，出现在一次落地的自搜实验中。'),
+    'pen/pearl/README.md','pen/pearl/verified.json');
   if(id==='pen'&&grip==='eason')return row(t('Eason · Plan each turn','Eason · 逐轮规划'),
     t('Every 540 ms this program tests 18 two-cycle plans, then executes one cycle. It can read the full simulation state and roll it forward in MuJoCo.',
       '每 540 毫秒试算 18 个持续两轮的计划，再执行选中的第一轮。程序可读取完整仿真状态，用 MuJoCo 向前推演。'),

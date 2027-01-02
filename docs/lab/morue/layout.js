@@ -11,7 +11,7 @@ export function layout({tr:t,svg},sense){
   <div class="mc" data-kind="${sense?'sense':'morue'}" aria-busy="true">
     <section class="mc-left">
       <header>
-        ${select('engine',t('Chess program','国际象棋程序'),[['morue','Morue'],['chess-sense','ChessSense']])}
+        ${select('engine',t('Chess program','国际象棋程序'),[['morue','Morue'],['chess-sense','ChessSense'],['rust-hl-chess','rust-hl-chess']])}
         ${select('position',t('Position','局面'))}
         ${select('depth',t('Search depth','搜索深度'),[1,2,3,4].map(n=>[n,t('Depth ','深度 ')+n]).concat(sense?[[20000,t('20k nodes','2 万节点')]]:[]))}
       </header>

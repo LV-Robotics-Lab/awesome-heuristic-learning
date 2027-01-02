@@ -1,6 +1,6 @@
 // AGPL-3.0-only · LV Robotics Lab, 2027-01-01
 import {shortcuts,visits} from './visits.js?v=mc1';
-import {layout,text} from './layout.js?v=mc1';
+import {layout,text} from './layout.js?v=wide6';
 import {chessboard,grid,square,squareOf,notation,label} from './board.js?v=mc1';
 import {inspector} from './inspector.js?v=mc1';
 import {versions,number,score,morueTrace} from './trace.js?v=mc1';
@@ -302,7 +302,9 @@ export function mount(ctx){
     ui=inspector({el,t,sense,source:src,pause,jump,fmt:scoreOf,seek:i=>manual(page,i)});
     el('speed').value='1';
     el('speed').onchange=e=>{speed=+e.target.value;if(playing){clearTimeout(timer);schedule()}};
-    el('engine').onchange=e=>{const url=new URL(location.href);url.hash=e.target.value;location.href=url.href};
+    el('engine').onchange=e=>{const url=new URL(location.href);if(e.target.value==='rust-hl-chess'){
+      for(const k of ['chess','chessSide','chessV','chessAt','chessDepth','chessN','chessMoves','chessLine'])url.searchParams.delete(k);
+    }url.hash=e.target.value;location.href=url.href};
     menu.onchange=()=>{
       setup=menu.value;line=[];sample=setup==='dev'?(sense?1692:53):0;model=preset(setup);ask();
     };

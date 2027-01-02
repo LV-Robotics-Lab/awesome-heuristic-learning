@@ -9,8 +9,11 @@ import {wholeControls} from './ws/menu.js';
 import {pairedControls} from './paired/menu.js';
 import {rulfControls} from './rulf/menu.js';
 
+import {pearlControls} from './pearl/menu.js';
+
 export function variant(search,tr,svg,signal){
-  return easonControls(search,tr,svg)
+  return pearlControls(search,tr,svg)
+    ??easonControls(search,tr,svg)
     ??smoothControls(search,tr,svg)
     ??swivelControls(search,tr,svg)
     ??fingerControls(search,tr,svg)

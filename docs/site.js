@@ -42,7 +42,8 @@ const external=(link,name)=>'<a target="_blank" rel="noopener noreferrer" href="
 const heading=e=>e.name[+zh];
 const sourceLabel=l=>zh?(labels[l]||l):l;
 const format=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const item=id=>entries.find(e=>e.id===(['pong100','pong-pixels'].includes(id)?'pong':id))||related.find(e=>e.id===id);
+const pastNames=new Map([['pong100','pong'],['pong-pixels','pong'],['cruzr-pin','cruzr-assembly']]);
+const item=id=>entries.find(e=>e.id===(pastNames.get(id)??id))||related.find(e=>e.id===id);
 const hasFilm=e=>e.id==='pixel'||e.media?.some(k=>media[k].kind==='video')||e.films?.some(v=>['x','video','gif','webp'].includes(v.kind));
 const variant=id=>Object.hasOwn(window.catalog.variants,id)?window.catalog.variants[id]:null;
 const live=id=>location.protocol!=='file:'&&Object.hasOwn(window.labCases,(id==='go'||id==='go-check')?'go63':id==='ant'?'envpool':variant(id)?.demo||id);

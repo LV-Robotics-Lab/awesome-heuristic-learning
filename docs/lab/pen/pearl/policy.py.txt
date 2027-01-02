@@ -1,0 +1,22 @@
+"""Runtime interpreter: one camera sample, no simulator, history, source controller or seed."""
+from math import atan2,atanh,pi,sqrt,isfinite
+import json
+from pathlib import Path
+
+def phase(eye,P):
+    # Shared palm calibration and time of flight convention from the original handoff line.
+    y,z=(atanh(4*t)/4 for t in eye[1:3])
+    height=.09455411-.17364818*y+.98480775*z
+    theta=atan2(eye[3],-.98480775*eye[4]-.17364818*eye[5])
+    return -theta*P/pi-50*sqrt(2*max(0.,height-.145)/9.81)
+
+def build(path):
+    model=json.loads(Path(path).with_suffix('.json').read_bytes())
+    P=model['period']
+    assert len(model['intro'])==2*P and len(model['loop'])==P
+    zero=phase(model['eye'],P)
+    def play(eye):
+        if len(eye)!=6 or not all(map(isfinite,eye)): raise ValueError('one camera sample required')
+        shift=round(phase(eye,P)-zero)%P
+        return model['intro'][shift:],model['loop']
+    return play

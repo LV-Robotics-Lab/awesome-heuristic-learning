@@ -1,0 +1,74 @@
+{
+  "upstream": "chenyiyiagnes-bit/PEARL",
+  "commit": "e1103cdbca2a054931ccd6a3604e9e424e7bfb2c",
+  "native": "CPython 3.12, NumPy 2.2.6, MuJoCo 3.15.0",
+  "results": {
+    "auto": {
+      "browser": "159.0.8154.113",
+      "accelerated": true,
+      "releasesPerDiameter": 16,
+      "trials": 320,
+      "controlTicks": 960000,
+      "physicsSteps": 3840000,
+      "planHashesMatched": 160,
+      "planRowsVerified": 18774,
+      "eyeMaxAbs": 5.551115123125783e-17,
+      "passAgreesWithSource": 320,
+      "passAgreesWithNative": 320,
+      "turnDifferenceAbove1e-6": 6,
+      "largestDifference": {
+        "src": "self",
+        "arm": "ordinary",
+        "thick": false,
+        "seed": 73103011,
+        "nativeTurns": 24.409668256683055,
+        "turns": 10.802095242044503,
+        "absError": 13.607573014638552
+      },
+      "passes": {
+        "demo/phi": {
+          "native": 29,
+          "chrome": 29
+        },
+        "demo/base": {
+          "native": 29,
+          "chrome": 29
+        },
+        "demo/box": {
+          "native": 30,
+          "chrome": 30
+        },
+        "demo/ordinary": {
+          "native": 28,
+          "chrome": 28
+        },
+        "demo/withdraw": {
+          "native": 29,
+          "chrome": 29
+        },
+        "self/phi": {
+          "native": 0,
+          "chrome": 0
+        },
+        "self/base": {
+          "native": 0,
+          "chrome": 0
+        },
+        "self/box": {
+          "native": 0,
+          "chrome": 0
+        },
+        "self/ordinary": {
+          "native": 0,
+          "chrome": 0
+        },
+        "self/withdraw": {
+          "native": 0,
+          "chrome": 0
+        }
+      },
+      "csv": "auto.csv",
+      "sha256": "bdef36325c23dcc3a107f456131e5cb2446328326c4c87dd7b1e68de85fbd387"
+    }
+  }
+}

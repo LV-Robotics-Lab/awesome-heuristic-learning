@@ -1,0 +1,47 @@
+/* Board and player controls inherit Morue's chess styles. */
+.rh [hidden]{display:none!important}
+.rh .mc-side{gap:12px}
+.rh .mc-side strong{font-size:clamp(16px,1.4vw,21px)}
+.rh .rh-now{display:grid;gap:6px;color:#cdd8cf;font:12px/1.5 var(--mono)}
+.rh .rh-now>span{overflow-wrap:anywhere;min-height:36px}
+.rh-balance{height:8px;background:#0b0e0c;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px #a6b5ae50;position:relative}
+.rh-balance:after{content:"";position:absolute;left:50%;top:0;border-right:2px solid #ff753b;height:100%}
+.rh-balance i{display:block;height:100%;background:#efefe5;transition:width .12s ease-out}
+.rh .rh-pick{display:grid;gap:6px}
+.rh .rh-pick select{width:100%;color:var(--mc-green)}
+.rh .rh-pick button{padding:4px 0;font-size:12px;color:var(--mc-gold)}
+.rh .mc-row code{line-height:1.4}
+.rh .mc-side [data-mc=hint]{font-size:13px;min-height:5.8em}
+.rh .mc-code a{color:var(--mc-gold);font-size:13px}
+.rh [data-mc=trail]{direction:rtl;text-align:left;unicode-bidi:plaintext}
+.rh [data-mc=callsBody] button{overflow-wrap:anywhere}
+.rh [data-mc=callsBody] button code{flex:1;color:#acdfcc}
+.rh [data-mc=weightsBody] p{font-size:12px}
+.rh-weight-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#1e211e;padding:10px 0;gap:5px;font:12px var(--mono);color:#a2e0c6;z-index:1}
+.rh .rh-weight-head button{background:#303730;padding:5px 9px;border:1px solid #49514c;color:#f0f1ef}
+.rh-weights{width:100%;border-collapse:collapse;font:12px var(--mono);font-variant-numeric:tabular-nums}
+.rh-weights :is(td,th){padding:7px 4px;text-align:right;border:none;line-height:1.25}
+.rh-weights tr:nth-child(odd){background:#262d28}
+.rh-weights :is(th,td):nth-child(2){text-align:left}
+.rh-weights :is(td,th):last-child{color:var(--mc-green)}
+.rh-weights th{color:#ced0c9}
+.rh-weights td:first-child{color:var(--mc-dim)}
+.rh .mc-cell[data-probe]{background:var(--sq);box-shadow:inset 0 0 0 3px #fabc6f}
+.rh .mc-cell[data-probe][data-marks~=spot]{background:#ccc291}
+.rh .mc-cell[data-marks~=danger]{background:#e7835c}
+@media(min-width:821px) and (max-width:1110px){
+ .rh .mc-side{gap:7px}
+ .rh .mc-side [data-mc=hint]{font-size:12px}
+}
+@media(max-width:570px){
+ .rh .mc-side{grid-template-columns:1fr 1fr;gap:6px 10px}
+ .rh .mc-side strong{text-align:right}
+ .rh .rh-now>span{min-height:0;font-size:11px}
+ .rh .mc-side [data-mc=hint]{min-height:0;font-size:12px}
+ .rh .mc-hud .mc-group button{padding-inline:5px}
+ .rh .mc-side .rh-pick{gap:3px}
+ .rh .mc-code [data-mc=weightsBody]{padding-inline:9px}
+ .rh-weights{font-size:11px}
+ .rh-weights :is(td,th){padding-inline:2px}
+}
+@media(prefers-reduced-motion:reduce){.rh-balance i{transition:none}}

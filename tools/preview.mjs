@@ -24,6 +24,7 @@ createServer(async (req,res) => {
     const mime=basename(file)==='LICENSE'?types['.txt']:types[extname(file)];
     if (!file.startsWith(root+sep)||!mime) return end(404);
     const {size}=await stat(file);
+    if(!size&&req.headers.range){res.setHeader('Content-Range','bytes */0');return end(416)}
     let start=0, stop=size-1;
     const range=req.headers.range;
     if (range) {
@@ -36,7 +37,7 @@ createServer(async (req,res) => {
     }
     res.writeHead(range?206:200,{'Content-Type':mime,'Content-Length':stop-start+1,
       'Accept-Ranges':'bytes','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});
-    if(req.method==='HEAD')return res.end();
+    if(req.method==='HEAD'||!size)return res.end();
     createReadStream(file,{start,end:stop}).on('error',()=>res.destroy()).pipe(res);
-  } catch {end(404)}
+  } catch {if(res.headersSent)res.destroy();else end(404)}
 }).listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port+'/'));

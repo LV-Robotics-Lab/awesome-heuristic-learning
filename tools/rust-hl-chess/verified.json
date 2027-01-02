@@ -1,0 +1,528 @@
+{
+  "source": "https://github.com/realwaynesun/chess-heuristic-bot/tree/e369ce772e96e4660c85fe4e06884b119f4f8ee4",
+  "native": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+  "wasmSha256": "c1b2fc4cde6e322ef51270654478271cfb9ce9610a8f0bb09ea0db842e794b2d",
+  "config": "One thread. Full search flags, no clock, book, experience prior or NNUE. Stock 824 coefficients. Fresh TT per call.",
+  "comparison": "Native core files unchanged. The browser worker uses the same inputs plus event probes, compiled-in weights and single-thread compatibility. Checks include all legal FENs, scores, feature vectors, selected moves, nodes, PV, leaf FEN, check and result.",
+  "presets": [
+    {
+      "key": "blockade",
+      "fen": "4k3/8/8/8/2p5/4K3/8/8 w - - 0 1",
+      "base": -79.24195857255238,
+      "hl": -25.9,
+      "depths": [
+        {
+          "depth": 1,
+          "best": "e3d4",
+          "score": -94.46665235909026,
+          "nodes": 17
+        },
+        {
+          "depth": 2,
+          "best": "e3d4",
+          "score": 0,
+          "nodes": 43
+        },
+        {
+          "depth": 3,
+          "best": "e3d4",
+          "score": 0,
+          "nodes": 80
+        },
+        {
+          "depth": 4,
+          "best": "e3d4",
+          "score": 0,
+          "nodes": 126
+        },
+        {
+          "depth": 5,
+          "best": "e3d4",
+          "score": 0,
+          "nodes": 173
+        }
+      ]
+    },
+    {
+      "key": "race",
+      "fen": "7k/8/8/P7/8/8/8/4K3 w - - 0 1",
+      "base": 179.08372401648447,
+      "hl": 524.4,
+      "depths": [
+        {
+          "depth": 1,
+          "best": "a5a6",
+          "score": 816.6872565267113,
+          "nodes": 13
+        },
+        {
+          "depth": 2,
+          "best": "a5a6",
+          "score": 785.083038317239,
+          "nodes": 36
+        },
+        {
+          "depth": 3,
+          "best": "a5a6",
+          "score": 1116.1997697785887,
+          "nodes": 135
+        },
+        {
+          "depth": 4,
+          "best": "a5a6",
+          "score": 1116.1997697785887,
+          "nodes": 224
+        },
+        {
+          "depth": 5,
+          "best": "a5a6",
+          "score": 1125.038453300815,
+          "nodes": 343
+        }
+      ]
+    },
+    {
+      "key": "start",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "base": 12.035443948244588,
+      "hl": 0,
+      "depths": [
+        {
+          "depth": 1,
+          "best": "e2e3",
+          "score": 38.215592544491294,
+          "nodes": 49
+        },
+        {
+          "depth": 2,
+          "best": "e2e3",
+          "score": 12.035443948244586,
+          "nodes": 199
+        },
+        {
+          "depth": 3,
+          "best": "e2e3",
+          "score": 29.93220124970561,
+          "nodes": 404
+        },
+        {
+          "depth": 4,
+          "best": "e2e3",
+          "score": 12.035443948244582,
+          "nodes": 668
+        },
+        {
+          "depth": 5,
+          "best": "e2e3",
+          "score": 25.375796984152515,
+          "nodes": 1781
+        }
+      ]
+    },
+    {
+      "key": "active",
+      "fen": "4k3/8/8/8/2p5/3K4/8/8 w - - 0 1",
+      "base": -81.22184700904552,
+      "hl": -0.20000000000000284,
+      "depths": [
+        {
+          "depth": 1,
+          "best": "d3c4",
+          "score": 0,
+          "nodes": 12
+        },
+        {
+          "depth": 2,
+          "best": "d3c4",
+          "score": 0,
+          "nodes": 46
+        },
+        {
+          "depth": 3,
+          "best": "d3c4",
+          "score": 0,
+          "nodes": 109
+        },
+        {
+          "depth": 4,
+          "best": "d3c4",
+          "score": 0,
+          "nodes": 180
+        },
+        {
+          "depth": 5,
+          "best": "d3c4",
+          "score": 0,
+          "nodes": 276
+        }
+      ]
+    },
+    {
+      "key": "passive",
+      "fen": "4k3/8/8/8/2p5/8/8/6K1 w - - 0 1",
+      "base": -126.2357033433031,
+      "hl": -41.3,
+      "depths": [
+        {
+          "depth": 1,
+          "best": "g1f2",
+          "score": -147.8710876770664,
+          "nodes": 13
+        },
+        {
+          "depth": 2,
+          "best": "g1f2",
+          "score": -262.9926714853058,
+          "nodes": 33
+        },
+        {
+          "depth": 3,
+          "best": "g1f2",
+          "score": -250.38873650267413,
+          "nodes": 71
+        },
+        {
+          "depth": 4,
+          "best": "g1f2",
+          "score": -401.58986800134744,
+          "nodes": 243
+        },
+        {
+          "depth": 5,
+          "best": "g1f2",
+          "score": -272.8609439238188,
+          "nodes": 541
+        }
+      ]
+    },
+    {
+      "key": "rooks",
+      "fen": "r3k2r/pppp4/8/8/8/8/PPP5/R3K2R w - - 0 1",
+      "base": -84.92693019060853,
+      "hl": -4.666666666666666,
+      "depths": [
+        {
+          "depth": 1,
+          "best": "h1h8",
+          "score": 1080.163498381551,
+          "nodes": 52
+        },
+        {
+          "depth": 2,
+          "best": "h1h8",
+          "score": 1080.163498381551,
+          "nodes": 138
+        },
+        {
+          "depth": 3,
+          "best": "h1h8",
+          "score": 1079.3349559739675,
+          "nodes": 254
+        },
+        {
+          "depth": 4,
+          "best": "h1h8",
+          "score": 1104.5193617955215,
+          "nodes": 554
+        },
+        {
+          "depth": 5,
+          "best": "h1h8",
+          "score": 1169.084543583719,
+          "nodes": 1251
+        }
+      ]
+    },
+    {
+      "key": "traded",
+      "fen": "4k2r/pppp4/8/8/8/8/PPP5/4K2R w - - 0 1",
+      "base": -90.67396678040566,
+      "hl": -5.833333333333333,
+      "depths": [
+        {
+          "depth": 1,
+          "best": "h1h8",
+          "score": 597.88690076315,
+          "nodes": 44
+        },
+        {
+          "depth": 2,
+          "best": "h1h8",
+          "score": 623.699959995549,
+          "nodes": 240
+        },
+        {
+          "depth": 3,
+          "best": "h1h8",
+          "score": 628.7823430132242,
+          "nodes": 644
+        },
+        {
+          "depth": 4,
+          "best": "h1h8",
+          "score": 636.3144634856609,
+          "nodes": 1039
+        },
+        {
+          "depth": 5,
+          "best": "h1h8",
+          "score": 636.7368316536821,
+          "nodes": 1809
+        }
+      ]
+    },
+    {
+      "key": "knight",
+      "fen": "5kn1/8/5p2/P7/6P1/8/8/4K3 w - - 0 1",
+      "base": -187.07248887714647,
+      "hl": 63.458333333333336,
+      "depths": [
+        {
+          "depth": 1,
+          "best": "a5a6",
+          "score": -18.819829712931593,
+          "nodes": 18
+        },
+        {
+          "depth": 2,
+          "best": "a5a6",
+          "score": -75.20382841421062,
+          "nodes": 60
+        },
+        {
+          "depth": 3,
+          "best": "a5a6",
+          "score": 358.0277883528473,
+          "nodes": 444
+        },
+        {
+          "depth": 4,
+          "best": "a5a6",
+          "score": 737.3716692970098,
+          "nodes": 1423
+        },
+        {
+          "depth": 5,
+          "best": "a5a6",
+          "score": 737.3716692970098,
+          "nodes": 2425
+        }
+      ]
+    },
+    {
+      "key": "split",
+      "fen": "6k1/8/2p5/P7/6P1/8/8/4K3 w - - 0 1",
+      "base": 180.276726827985,
+      "hl": 565.725,
+      "depths": [
+        {
+          "depth": 1,
+          "best": "a5a6",
+          "score": 857.2802593382119,
+          "nodes": 17
+        },
+        {
+          "depth": 2,
+          "best": "a5a6",
+          "score": 839.4656436719752,
+          "nodes": 47
+        },
+        {
+          "depth": 3,
+          "best": "a5a6",
+          "score": 1120.6442358612192,
+          "nodes": 216
+        },
+        {
+          "depth": 4,
+          "best": "a5a6",
+          "score": 1120.6442358612192,
+          "nodes": 310
+        },
+        {
+          "depth": 5,
+          "best": "a5a6",
+          "score": 1137.276676783697,
+          "nodes": 1033
+        }
+      ]
+    },
+    {
+      "key": "promotion",
+      "fen": "7k/P7/8/8/8/8/8/4K3 w - - 0 1",
+      "base": 403.0751722542749,
+      "hl": 621.4,
+      "depths": [
+        {
+          "depth": 1,
+          "best": "a7a8q",
+          "score": 1179.090782569182,
+          "nodes": 21
+        },
+        {
+          "depth": 2,
+          "best": "a7a8q",
+          "score": 1221.8387799588613,
+          "nodes": 135
+        },
+        {
+          "depth": 3,
+          "best": "a7a8q",
+          "score": 1232.6532148522545,
+          "nodes": 358
+        },
+        {
+          "depth": 4,
+          "best": "a7a8q",
+          "score": 1252.9775076750125,
+          "nodes": 1390
+        },
+        {
+          "depth": 5,
+          "best": "a7a8q",
+          "score": 1270,
+          "nodes": 5955
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "position": "blockade",
+      "depth": 3,
+      "plies": 3,
+      "status": 3,
+      "sequence": "e3d4 c4c3 d4c3"
+    },
+    {
+      "position": "race",
+      "depth": 3,
+      "plies": 27,
+      "status": 1,
+      "sequence": "a5a6 h8g7 a6a7 g7f6 a7a8q f6e5 a8e8 e5d5 e1d2 d5d6 e8e4 d6c5 e4e5 c5b4 e5d4 b4b5 d2c3 b5a5 d4c5 a5a6 c3c4 a6b7 c4b5 b7b8 b5a6 b8a8 c5a7"
+    },
+    {
+      "position": "start",
+      "depth": 3,
+      "plies": 191,
+      "status": 1,
+      "sequence": "e2e3 e7e6 b1c3 b8c6 d2d4 d7d5 g1f3 f8d6 c3b5 g8f6 b5d6 d8d6 f1d3 c6b4 e1g1 b4d3 d1d3 e8g8 f3e5 c7c6 c1d2 f6e4 f2f3 e4d2 d3d2 f7f6 e5d3 e6e5 d2b4 d6b4 d3b4 c8f5 d4e5 f6e5 b4d3 e5e4 f3e4 f5e4 a1d1 a8e8 f1f8 e8f8 d1f1 h7h6 b2b3 f8f1 g1f1 g8f7 f1f2 f7e6 d3c5 e6e5 c5d3 e5e6 d3c5 e6e5 c5d3 e5f5 h2h3 b7b6 g2g4 f5e6 d3f4 e6d6 f4d3 c6c5 a2a4 c5c4 b3c4 d5c4 d3e1 e4c6 e1f3 c4c3 f3d4 c6a4 f2e2 a4c2 d4c2 h6h5 g4h5 a7a5 e2d3 b6b5 d3c3 a5a4 c2d4 d6c5 d4e6 c5d5 e6g7 d5e5 h5h6 e5f6 g7e8 f6g6 e8d6 g6h6 d6b5 h6g5 c3b4 g5f5 b4a4 f5e4 h3h4 e4e5 h4h5 e5f5 a4b4 f5g5 b4c5 g5h5 b5d4 h5g4 c5d5 g4g3 d5e5 g3g4 e5f6 g4g3 f6g5 g3h3 d4e2 h3g2 e3e4 g2f3 e2c3 f3e3 e4e5 e3d4 e5e6 d4c3 e6e7 c3c4 e7e8q c4d4 e8e6 d4c3 e6e5 c3c4 g5g6 c4d3 g6f6 d3c4 e5e4 c4c3 e4d5 c3b2 d5d4 b2b3 d4c5 b3b2 c5b4 b2c2 b4d4 c2b3 f6f7 b3a3 d4d5 a3b2 d5d4 b2c2 f7g6 c2b3 g6f5 b3a3 d4d5 a3b2 d5d4 b2c2 f5g6 c2b3 g6f5 b3c2 f5e4 c2c1 e4d3 c1b1 d4e5 b1a2 d3c4 a2b1 c4d3 b1a2 d3c4 a2b1 c4c3 b1a2 e5e2 a2a1 e2b2"
+    },
+    {
+      "position": "active",
+      "depth": 3,
+      "plies": 1,
+      "status": 3,
+      "sequence": "d3c4"
+    },
+    {
+      "position": "passive",
+      "depth": 3,
+      "plies": 7,
+      "status": 3,
+      "sequence": "g1f2 c4c3 f2e3 e8e7 e3d3 c3c2 d3c2"
+    },
+    {
+      "position": "rooks",
+      "depth": 3,
+      "plies": 35,
+      "status": 1,
+      "sequence": "h1h8 e8e7 h8a8 a7a5 a8a7 e7d6 a1d1 d6c6 a7a5 b7b6 a5a7 d7d5 e1e2 c6d6 c2c4 c7c6 e2e3 d6c5 c4d5 c6d5 a7d7 c5b4 d1d4 b4b5 d7c7 b5a5 d4d5 b6b5 d5d7 b5b4 e3e4 a5a4 d7d5 b4b3 c7c4"
+    },
+    {
+      "position": "traded",
+      "depth": 3,
+      "plies": 175,
+      "status": 1,
+      "sequence": "h1h8 e8e7 e1e2 e7d6 h8h7 b7b6 e2d3 a7a5 b2b3 d6e6 a2a4 e6d6 d3e4 d6e6 h7g7 c7c6 g7h7 e6d6 e4f5 b6b5 a4b5 c6b5 f5f6 a5a4 h7h5 a4a3 h5b5 d6c6 b5a5 c6d6 a5a3 d6d5 a3a7 d7d6 a7d7 d5c6 f6e6 c6c5 d7c7 c5d4 e6d6 d4e4 c7e7 e4f3 c2c4 f3f4 d6d5 f4f5 e7f7 f5g6 d5e6 g6g5 c4c5 g5g4 c5c6 g4g3 c6c7 g3g4 b3b4 g4h3 b4b5 h3g4 b5b6 g4h4 b6b7 h4g4 e6e5 g4g3 f7f4 g3h3 f4f7 h3g4 f7g7 g4f3 g7h7 f3g4 h7f7 g4g3 f7f4 g3h3 f4c4 h3g3 e5f5 g3f3 c4c3 f3f2 f5e5 f2e2 c3b3 e2d2 e5f6 d2e2 f6e5 e2d2 e5f6 d2e2 b3c3 e2d2 c3a3 d2e2 a3b3 e2d2 f6e5 d2e2 e5f6 e2d2 f6e5 d2e2 b3c3 e2f2 e5f6 f2e2 f6e5 e2f2 e5f6 f2e2 f6f5 e2d2 c3b3 d2e2 b3c3 e2d2 c3b3 d2e2 f5e4 e2f2 e4d5 f2e2 d5e4 e2f2 e4d5 f2e2 d5e6 e2d2 e6d7 d2e2 d7e6 e2d2 e6d7 d2e2 d7c6 e2f2 c6d6 f2e2 d6d5 e2f2 d5e4 f2g2 b3f3 g2h2 f3b3 h2g2 b3f3 g2h2 f3c3 h2g2 e4f5 g2f2 f5e5 f2e2 e5f6 e2d2 c7c8q d2e2 c8g4 e2f2 c3c7 f2e1 c7e7 e1d2 g4d4 d2c2 b7b8q c2c1 e7c7"
+    },
+    {
+      "position": "knight",
+      "depth": 3,
+      "plies": 39,
+      "status": 1,
+      "sequence": "a5a6 f8e7 a6a7 g8h6 a7a8q h6g4 a8b7 e7e6 b7c8 e6e5 c8g4 f6f5 g4g7 e5e4 g7e7 e4f3 e1d2 f5f4 d2d3 f3g4 e7g7 g4f5 g7d7 f5e5 d7g4 f4f3 g4f3 e5e6 f3e4 e6f6 d3e3 f6g5 e4e5 g5g4 e3f2 g4h4 f2f3 h4h3 e5g3"
+    },
+    {
+      "position": "split",
+      "depth": 3,
+      "plies": 19,
+      "status": 1,
+      "sequence": "a5a6 g8f7 a6a7 f7e6 a7a8q e6d7 a8a7 d7e6 a7d4 e6e7 g4g5 e7f7 d4f6 f7g8 g5g6 c6c5 f6f7 g8h8 f7h7"
+    },
+    {
+      "position": "promotion",
+      "depth": 3,
+      "plies": 101,
+      "status": 3,
+      "sequence": "a7a8q h8g7 a8d5 g7g6 e1f2 g6f6 f2e3 f6e7 e3f4 e7e8 d5d6 e8f7 f4f5 f7e8 d6e6 e8d8 f5f6 d8c7 f6f7 c7b7 e6d6 b7a7 f7f6 a7a8 d6d7 a8b8 f6g6 b8a8 g6f7 a8b8 f7f6 b8a8 f6f7 a8b8 f7f6 b8a8 d7e7 a8b8 e7d6 b8a7 d6e6 a7b8 e6d6 b8a7 d6e6 a7b7 e6d5 b7b6 f6g6 b6c7 d5e6 c7b7 e6d6 b7a7 g6f6 a7a8 d6d7 a8b8 f6g6 b8a8 d7e7 a8b8 e7d6 b8a7 d6e6 a7b7 g6f6 b7b8 e6b6 b8a8 b6a5 a8b7 a5b5 b7c8 b5d5 c8b8 d5e5 b8b7 e5b5 b7c8 b5d5 c8b8 d5e5 b8b7 e5c5 b7b8 c5e7 b8c8 f6f7 c8b8 e7d7 b8a8 d7e7 a8b8 e7d7 b8a8 f7e7 a8b8 e7f8 b8a8 d7d1"
+    }
+  ],
+  "special": {
+    "castle": {
+      "moves": "e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 e1g1",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+      "status": 0
+    },
+    "enPassant": {
+      "moves": "e2e4 a7a6 e4e5 d7d5 e5d6",
+      "fen": "rnbqkbnr/1pp1pppp/p2P4/8/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 3",
+      "status": 0
+    },
+    "mate": {
+      "moves": "f2f3 e7e5 g2g4 d8h4",
+      "fen": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3",
+      "status": 2
+    },
+    "repetition": {
+      "moves": "g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1 f6g8",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 8 5",
+      "status": 3
+    },
+    "a7a8q": {
+      "fen": "Q6k/8/8/8/8/8/8/4K3 b - - 0 1",
+      "status": 0
+    },
+    "a7a8r": {
+      "fen": "R6k/8/8/8/8/8/8/4K3 b - - 0 1",
+      "status": 0
+    },
+    "a7a8b": {
+      "fen": "B6k/8/8/8/8/8/8/4K3 b - - 0 1",
+      "status": 3
+    },
+    "a7a8n": {
+      "fen": "N6k/8/8/8/8/8/8/4K3 b - - 0 1",
+      "status": 3
+    }
+  },
+  "examined": 655,
+  "evaluatedBoards": 11088,
+  "candidateReturns": 33576,
+  "completedDepths": 1901,
+  "nodes": 593811,
+  "maxDotError": 2.2737367544323206e-12,
+  "maxRuleError": 0,
+  "callsByLine": {
+    "620": 1251,
+    "704": 664,
+    "715": 28921,
+    "717": 384,
+    "720": 2356,
+    "832": 1901
+  },
+  "maxScalarDifference": 0,
+  "ruleLines": [
+    621,
+    628,
+    630,
+    636,
+    646,
+    668,
+    671,
+    682,
+    685,
+    706
+  ],
+  "browser": "159.0.8154.113"
+}

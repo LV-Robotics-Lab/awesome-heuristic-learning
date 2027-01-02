@@ -1,0 +1,56 @@
+// Gallery reward simulator. Inputs are SMPyBandits P0–P5, in thousandths.
+// Schedule source: SMPyBandits/configuration_nonstationary.py at 89723f14fd.
+struct Schedule {
+    int arms, phases;
+    int start[9], odds[9][6];
+};
+constexpr Schedule worlds[] = {
+    {2, 5, {0, 4000, 8000, 12000, 16000},
+        {{100,200}, {100,300}, {500,300}, {400,300}, {300,900}}},
+    {3, 5, {0, 4000, 8000, 12000, 16000},
+        {{300,500,900}, {300,200,900}, {300,200,100}, {700,200,100}, {700,500,100}}},
+    {3, 5, {0, 4000, 8000, 12000, 16000},
+        {{400,500,900}, {500,400,700}, {600,300,500}, {700,200,300}, {800,100,100}}},
+    {3, 4, {0, 5000, 10000, 15000},
+        {{100,200,900}, {400,900,100}, {500,100,200}, {200,200,300}}},
+    {3, 5, {0, 10000, 12500, 15000, 17500},
+        {{100,500,900}, {300,400,100}, {500,300,200}, {700,400,300}, {100,500,200}}},
+    {6, 9, {0, 2222, 4444, 6666, 8888, 11111, 13333, 15555, 17777},
+        {{71,41,32,30,20,11}, {55,53,32,30,8,11}, {40,63,32,30,8,11},
+         {40,42,43,30,8,11}, {30,32,55,30,8,11}, {30,32,20,30,8,21},
+         {20,22,20,45,8,21}, {20,22,20,57,8,11}, {20,22,34,57,22,11}}}
+};
+constexpr const char *methods[] = {"A2", "Global", "S160", "W500"};
+
+struct Arena {
+    const Schedule& world;
+    mt19937 rewards;
+    uint32_t draw[6]{};
+    int turn = 0, phase = 0, best = 0;
+    int paid[4]{}, regret[4]{}, picks[4][6]{};
+    vector<Policy> players;
+
+    Arena(int problem, int seed): world(worlds[problem]), rewards(seed ^ 0x4f505453u) {
+        for (auto method : methods)
+            players.emplace_back(seed, world.arms, method);
+    }
+
+    void begin() {
+        if (phase+1 < world.phases && turn == world.start[phase+1]) ++phase;
+        auto odds = world.odds[phase];
+        best = *max_element(odds, odds+world.arms);
+        for (int i = 0; i < world.arms; ++i) draw[i] = rewards();
+    }
+
+    int play(int j) {
+        Policy& agent = players[j];
+        int a = agent.choose();
+        auto chance = world.odds[phase][a];
+        int r = uint64_t(draw[a])*1000 < (uint64_t(chance) << 32);
+        agent.update(a, r);
+        paid[j] += r;
+        regret[j] += best - chance;
+        ++picks[j][a];
+        return a*2+r;
+    }
+};

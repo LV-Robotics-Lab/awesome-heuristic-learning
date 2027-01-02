@@ -1,0 +1,43 @@
+.cruzr-assembly .rv-main{display:grid;grid-template-rows:minmax(0,1fr) auto auto;container-type:inline-size}
+.cruzr-assembly .stage-head select{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.cruzr-assembly .stage-head .table-source{margin-right:auto}
+.cz-viewer{position:relative;min-height:0;background:#d7e1e5;overflow:hidden}
+.cz-viewer canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.cz-viewer canvas:active{cursor:grabbing}
+.cz-viewer output,.cruzr-assembly .cz-viewer button{position:absolute;z-index:1;white-space:nowrap;background:#142530df;color:#fff;border:0;border-radius:6px;padding:5px 8px;font:12px/1.4 var(--mono)}
+.cz-viewer output{pointer-events:none}.cz-viewer output:empty{display:none}
+.cz-phase{top:9px;left:9px}.cz-time{top:9px;right:9px}.cz-detail{bottom:9px;left:9px}
+.cz-viewer .cz-pass{background:#116049ed}
+.cruzr-assembly .cz-viewer .cz-home{bottom:9px;right:9px;padding:6px}
+.cz-home svg{width:19px;height:19px;display:block}
+.cz-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;font:12px/1.4 system-ui,sans-serif;padding:8px var(--rv-inset) 5px;color:#b9c8c0}
+.cz-stats b{display:block;font-weight:400;white-space:nowrap}
+.cz-stats output{display:inline-block;color:#f2f8f7;font:15px/1.5 var(--mono);margin-right:4px}
+.cz-stats small{font:11px/1.4 var(--mono)}
+.cz-stats output.cz-on{color:var(--rv-hot)}
+.cz-actions,.cz-boot div{display:flex;align-items:center;gap:7px;font:13px/1.4 system-ui,sans-serif}
+.cz-actions{padding:5px var(--rv-inset) 10px}
+.cruzr-assembly .cz-actions button,.cz-boot label{background:#29362f;color:#e8efec;border:1px solid #475449;padding:5px 9px;border-radius:6px;font:500 12px/1.4 system-ui,sans-serif}
+.cruzr-assembly .cz-actions button:hover,.cz-boot label:hover{border-color:var(--rv-hot)}
+.cz-actions label{display:flex;gap:4px;align-items:center;margin-left:auto;cursor:pointer;white-space:nowrap}
+.cz-actions input,.cz-boot progress{accent-color:var(--rv-hot)}
+.cruzr-assembly .rv-wait{padding:12px;gap:10px}
+.cruzr-assembly .rv-wait:has(.cz-boot):before{display:none}
+.cz-boot{max-width:410px;padding:4px 7px;font:14px/1.5 system-ui,sans-serif}
+.cz-boot strong{font:600 17px/1.4 system-ui,sans-serif}
+.cz-boot p{margin:12px 0 5px;color:#becac4}
+.cz-boot progress{width:100%;display:block;max-width:340px;margin:auto}
+.cz-boot div{justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.cz-boot a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.cz-boot label{position:relative;cursor:pointer}.cz-boot label:focus-within{outline:2px solid var(--rv-hot)}
+.cz-boot input{position:absolute;width:100%;height:100%;inset:0;opacity:0;cursor:pointer}
+.cruzr-assembly .cz-boot small{display:block;font:12px/1.5 system-ui,sans-serif}
+.cruzr-assembly .cz-boot .cz-warning:not(:empty),.cz-blocked .cz-msg{color:#ffb19b;margin-bottom:10px}
+@container(max-width:450px){
+  .cz-stats,.cz-actions{padding-inline:9px}
+  .cz-stats b{font-size:11px}
+  .cz-stats output{font-size:12px;margin-right:2px}.cz-stats small{font-size:9px}
+  .cz-actions{gap:5px;font-size:11px}.cruzr-assembly .cz-actions button{padding:4px 5px;font-size:11px}
+  .cz-viewer output{font-size:10.5px}
+  .cz-boot{font-size:12px}.cz-boot p{margin:8px 0}
+}

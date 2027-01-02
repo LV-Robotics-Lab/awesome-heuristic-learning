@@ -39,6 +39,7 @@ const programs={
   'kori-five':{label:['11M-ACT','11M-ACT'],dir:'kori',physics:'mj42',runtime:'python',finish:true},
   'one-miss':{label:['Panda · Throw','Panda · 投球'],dir:'throw',physics:'mj42',custom:true,finish:true},
   'make-it-miss':{label:['Misakago · Five','Misakago · 五项'],dir:'missfive',physics:'mj42',runtime:'python',custom:true,finish:true},
+  'cruzr-assembly':{label:['Cruzr S2 · Assembly','Cruzr S2 · 装配'],dir:'cruzr-assembly',custom:true},
   'push-alphabet':{label:['Push Alphabet','双推头拼字'],dir:'push-alphabet',custom:true},
   'kori-metaworld':{label:['Meta-World','Meta-World'],dir:'kori-metaworld',custom:true},
   'nativepilot-so101':{label:['SO-101 · NativePilot','SO-101 · NativePilot'],dir:'nativepilot-so101',custom:true},

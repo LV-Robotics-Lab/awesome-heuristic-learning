@@ -180,6 +180,43 @@
     "size": "995 B"
   },
   {
+    "id": "pearl-pen",
+    "category": "control",
+    "name": [
+      "PEARL · Pen spinning from one demonstration",
+      "PEARL · 从一次示范重建转笔动作"
+    ],
+    "author": "Yi Yi · PEARL",
+    "year": 2027,
+    "summary": [
+      "Can a hand recover a minute of pen spinning from eight seconds of motion? PEARL estimates 22 joint targets per tick from a single demonstration. It has no access to the demonstrator’s motor commands during fitting.",
+      "只看八秒的成功动作，能让手转满一分钟吗？PEARL 从一次示范中反推每拍 22 个关节目标，拟合时看不到示范策略发出的电机指令。"
+    ],
+    "detail": [
+      "The player reads the pen once at release to choose where to start. It plays the rest of a catch sequence, then repeats a cycle. Swap the fitted player, the source and three controls without changing the release. The learned table and the 365-byte source have different sizes.",
+      "运行时只在松笔时观测一次，用来选入手段的起点。手指执行剩余入手动作，再周期循环。保持同一开局，切换重建、源策略和三种对照。重建表和 365 字节源程序的大小不同。"
+    ],
+    "note": [
+      "With two diameters and 16 paired seeds, Φ7 and the 365-byte source both passed 29/32. Two thick-pen trials changed outcomes in opposite directions. Dropping the final joint dependence gave 30/32. All versions based on the separate scratch motion scored 0/32.",
+      "两种笔径共用 16 个种子，Φ7 和 365 字节源程序均通过 29/32，两个粗笔开局的成败互换。去掉最后一层联合依赖后通过 30/32。用另一条自搜示范生成的各版本均为 0/32。"
+    ],
+    "links": {
+      "Post": "https://x.com/chenyiyiagnes/status/2139407997445210367",
+      "Study": "https://github.com/chenyiyiagnes-bit/PEARL/blob/e1103cdbca2a054931ccd6a3604e9e424e7bfb2c/02-benchmarks/phi7-dexterous-hand/README.md",
+      "Code": "https://github.com/chenyiyiagnes-bit/PEARL/blob/e1103cdbca2a054931ccd6a3604e9e424e7bfb2c/02-benchmarks/phi7-dexterous-hand/policy.py",
+      "Results": "https://github.com/chenyiyiagnes-bit/PEARL/blob/e1103cdbca2a054931ccd6a3604e9e424e7bfb2c/02-benchmarks/phi7-dexterous-hand/records/formal.jsonl",
+      "Challenge": "https://github.com/chenyiyiagnes-bit/PEARL/issues/1"
+    },
+    "scope": {
+      "kind": "search",
+      "source": "https://github.com/chenyiyiagnes-bit/PEARL/blob/e1103cdbca2a054931ccd6a3604e9e424e7bfb2c/02-benchmarks/phi7-dexterous-hand/README.md",
+      "why": [
+        "Simulation feedback refines the inferred joint commands. The browser evaluates the frozen players. Their success on new drops depends on the source demonstration.",
+        "仿真反馈用于修订反推的关节目标。浏览器运行冻结后的程序，它能否应对新开局取决于示范来源。"
+      ]
+    }
+  },
+  {
     "id": "pen-rehearsal",
     "category": "control",
     "name": [
@@ -3678,7 +3715,7 @@
     }
   },
   {
-    "id": "cruzr-pin",
+    "id": "cruzr-assembly",
     "category": "control",
     "name": [
       "CRUZR S2 flywheel assembly",
@@ -3701,7 +3738,9 @@
       "Test": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/05cd97ac77634673080d6328b039ccd1db4db752/experiments/server_runs/test20_noisy/report.md",
       "First release": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/tree/422bbf24da842ac2046b1a1cbd24c0b5a5fceddb",
       "Protocol": "https://github.com/Pyromind-Dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/05cd97ac77634673080d6328b039ccd1db4db752/docs/CHALLENGE_COMPLIANCE.md",
-      "Hardware": "https://x.com/PyromindHS/status/2139347950933565502"
+      "Hardware": "https://x.com/PyromindHS/status/2139347950933565502",
+      "Simulator": "https://github.com/pyromind-dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/tree/05cd97ac77634673080d6328b039ccd1db4db752/tabletop_transfer/fitted_station",
+      "Asset terms": "https://github.com/pyromind-dynamics/Zero_NN_CasP_Humanoid_Precision_Assembly/blob/05cd97ac77634673080d6328b039ccd1db4db752/THIRD_PARTY_NOTICES.md"
     },
     "detail": [
       "Glare hid the pin on the first hardware attempt. Three revisions changed the camera view, refreshed force readings before release and corrected the table height estimate. The team reports 4/5 complete runs on randomized real layouts. The published trial template has no individual records or frozen commit. Across 36 noisy simulations, 27 reached desk drop-off, 22 passed the task score and 16 passed the stricter 50 µm check.",
@@ -3714,7 +3753,11 @@
         "The team describes heuristic learning with a human identifying failures and a coding agent revising the geometry and sensing rules after inspecting robot logs.",
         "团队将开发过程称为启发式学习。人指出失败现象，编程智能体查看机器人日志，修改几何判断和传感规则。"
       ]
-    }
+    },
+    "note": [
+      "The browser recomputes motor targets and one physics step at each of 2,128 checkpoints from a clean run with the left gripper. Perception and motion planning ran offline. The model loads from the original repository.",
+      "浏览器在左夹爪完成装配的一次无噪声运行中，从 2,128 个检查点分别重算电机目标和一个物理步。感知和规划在线下执行，模型从原仓库加载。"
+    ]
   },
   {
     "id": "jerry-cube",
@@ -12533,6 +12576,42 @@
       "why": [
         "Kori compares rules for spending a limited number of recommendations on alternatives and measures how a single click changes future choices.",
         "Kori 比较不同策略如何分配有限的试探次数，并检验一次点击如何影响后续推荐。"
+      ]
+    }
+  },
+  {
+    "id": "kori-bandit",
+    "category": "algorithms",
+    "name": [
+      "Bandits · Retesting a neglected option",
+      "多臂老虎机 · 重试冷门选项"
+    ],
+    "author": "BIGPINE6000 · koriyoshi2041",
+    "year": 2026,
+    "summary": [
+      "The best choice can change while a player is looking elsewhere. Four policies decide when to revisit a machine that rarely paid out before.",
+      "一个选项可能在无人问津时变好。四种策略决定何时重试过去很少出奖的机器。"
+    ],
+    "detail": [
+      "Each choice reveals one reward bit. The adaptive rule discounts older evidence as an option goes untried. Follow the counts before and after a change in reward probabilities over 20,000 choices. Compare the same random draws under a sliding window, global resets or a fixed retest delay.",
+      "每次选择只返回一个二值奖励。某个选项越久没试，自适应策略就越少相信它过去的记录。观察 20,000 次选择中概率变化前后的计数，再用同一批随机数比较滑动窗口、全局重置和固定间隔重试。"
+    ],
+    "note": [
+      "Across six schedules the authors report lower mean regret for adaptive retesting than global resets (180.8 versus 239.6), with most of the gain on one schedule. It won 317 of the 768 pairs. The browser runs the original C++ on a fresh reward stream.",
+      "六组实验里，作者报告自适应重试的平均遗憾为 180.8，全局重置为 239.6。收益主要来自其中一组，768 对中自适应重试胜出 317 对。浏览器用新的奖励序列运行原 C++ 策略。"
+    ],
+    "links": {
+      "Code": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/bandits/policies.hpp",
+      "Results": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/bandits/scores.csv",
+      "Protocol": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/extensions/bandits/USAGE.md",
+      "Study": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L67"
+    },
+    "scope": {
+      "kind": "named",
+      "source": "https://github.com/koriyoshi2041/heuristic-learning-experiments/blob/1eee18e784b768a96a762386da5f245502f4fa72/EXPERIMENTS.md#L67",
+      "why": [
+        "The authors test how long to trust old observations after an option stops being sampled. They compare two retesting rules with a sliding window and a global reset.",
+        "作者检验一个选项停止采样后，旧观测还能信任多久。实验对比两种重试规则、滑动窗口和全局重置。"
       ]
     }
   },

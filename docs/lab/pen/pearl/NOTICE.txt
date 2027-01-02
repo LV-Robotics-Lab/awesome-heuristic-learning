@@ -1,0 +1,12 @@
+PEARL · Φ7
+Source: https://github.com/chenyiyiagnes-bit/PEARL/tree/e1103cdbca2a054931ccd6a3604e9e424e7bfb2c/02-benchmarks/phi7-dexterous-hand/
+PEARL's policy.py, players and source/old handoff are supplied under the
+Apache License 2.0 in LICENSE.txt. The .py.txt files preserve the original
+bytes. inputs.json lists every path, byte count and SHA-256.
+
+The 365-byte source, evaluator and Unitree scenes come from Jiayi Weng's
+Dex5-S pen-spinning environment. See ../LICENSE.txt for the BSD notice
+and Unitree Robotics terms. The scenes use the gallery's existing loader.
+
+The JavaScript adaptation, inputs with sampled nuisance variables and UI
+are new. Fitting and the reference evaluation are separate from the player.
