@@ -1,0 +1,2011 @@
+{
+  "repo": "ZHT1235456/heuristic-quadcopter",
+  "sha": "78d38702f68c53f734c1dc8f324e39b186f12b88",
+  "reportSHA256": "77534ba86c563557c2dade4bd92a69eb1760e9626a3c84c1e443395e2c13c92c",
+  "mujoco": "4.2.0",
+  "integrator": "RK4",
+  "stepMs": 0.25,
+  "controlMs": 1,
+  "node": "26.15.0",
+  "native": "darwin/arm64",
+  "browser": "159.0.8154.113",
+  "browserSource": {
+    "raw.githubusercontent.com": 14
+  },
+  "paired": 3392,
+  "agreed": 3392,
+  "seededNativeChromeMaxAbs": {
+    "groundMm": 0.00005649217763448178,
+    "rotationDeg": 1.558589701744495e-9,
+    "positionErrorMm": 6.997921478402169e-9,
+    "velocityMmS": 4.416319504541022e-8,
+    "attitudeErrorDeg": 5.806173914053858e-9,
+    "minRotorN": 8.87592950526983e-15,
+    "maxRotorN": 8.494762049338078e-8,
+    "gapMm": 1.8623602660028382e-11,
+    "conservativeGapMm": 1.8489876296712282e-11,
+    "centerErrorDeg": 1.3678775012625189e-8
+  },
+  "seededNativeWasmMaxAbs": {
+    "groundMm": 2.2737367544323206e-13,
+    "rotationDeg": 5.684341886080802e-14,
+    "positionErrorMm": 1.4085954624931674e-15,
+    "velocityMmS": 1.5987211554602254e-14,
+    "attitudeErrorDeg": 1.778280772635199e-9,
+    "minRotorN": 3.5386786605018524e-21,
+    "maxRotorN": 7.105427357601002e-15,
+    "gapMm": 0,
+    "conservativeGapMm": 0,
+    "centerErrorDeg": 0
+  },
+  "seededChromeWasmMaxAbs": {
+    "groundMm": 0.00005649217763448178,
+    "rotationDeg": 1.558589701744495e-9,
+    "positionErrorMm": 6.997921478402169e-9,
+    "velocityMmS": 4.416319504541022e-8,
+    "attitudeErrorDeg": 5.806173914053858e-9,
+    "minRotorN": 8.87592950526983e-15,
+    "maxRotorN": 8.494762049338078e-8,
+    "gapMm": 1.8623602660028382e-11,
+    "conservativeGapMm": 1.8489876296712282e-11,
+    "centerErrorDeg": 1.3678775012625189e-8
+  },
+  "trace": {
+    "ticks": 32993,
+    "quarterTicks": 131972,
+    "stops": 6765706,
+    "total": 858026,
+    "differing": 0,
+    "maximum": 0,
+    "largestWitnessMm": 2.662869924563438e-13,
+    "probes": 1,
+    "observedSites": 121,
+    "byMode": {
+      "back": {
+        "ms": 2620,
+        "phaseCalls": [
+          "f125",
+          "f78",
+          "f53",
+          "f54",
+          "f55",
+          "f87"
+        ],
+        "calibration": {
+          "turn": 4
+        }
+      },
+      "front": {
+        "ms": 2620,
+        "phaseCalls": [
+          "f125",
+          "f78",
+          "f53",
+          "f54",
+          "f55",
+          "f87"
+        ],
+        "calibration": {
+          "turn": 4
+        }
+      },
+      "roll": {
+        "ms": 2620,
+        "phaseCalls": [
+          "f125",
+          "f78",
+          "f53",
+          "f54",
+          "f55",
+          "f87"
+        ],
+        "calibration": {
+          "turn": 4
+        }
+      },
+      "inverted": {
+        "ms": 7030,
+        "phaseCalls": [
+          "f125",
+          "f78",
+          "f53",
+          "f54",
+          "f55",
+          "f82",
+          "f83",
+          "f84",
+          "f87"
+        ],
+        "calibration": {
+          "turn": 4,
+          "exit": 4
+        }
+      },
+      "gate": {
+        "ms": 3580,
+        "phaseCalls": [
+          "f125",
+          "g69",
+          "g38",
+          "g71",
+          "g72",
+          "g73",
+          "g79",
+          "g84"
+        ],
+        "calibration": {
+          "turn": 4,
+          "gate": 4
+        }
+      },
+      "slot": {
+        "ms": 4670,
+        "phaseCalls": [
+          "f125",
+          "v67",
+          "v18",
+          "v26",
+          "v31",
+          "v37",
+          "v74",
+          "v76",
+          "v92"
+        ],
+        "calibration": {
+          "slot": 8
+        }
+      },
+      "slit": {
+        "ms": 5313,
+        "phaseCalls": [
+          "f125",
+          "h97",
+          "h20",
+          "h80",
+          "h29",
+          "h34",
+          "h38",
+          "h107",
+          "h109",
+          "v92"
+        ],
+        "calibration": {
+          "slit": 7
+        }
+      },
+      "forwardRoll": {
+        "ms": 4540,
+        "phaseCalls": [
+          "f125",
+          "f66",
+          "f69",
+          "f53",
+          "f54",
+          "f55",
+          "v92"
+        ],
+        "calibration": {
+          "turn": 4
+        }
+      }
+    }
+  },
+  "trials": [
+    {
+      "mode": "back",
+      "nominal": {
+        "published": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 128.126265,
+          "rotationDeg": -360.014696,
+          "positionErrorMm": 0.0657378941,
+          "velocityMmS": 0.414664265,
+          "attitudeErrorDeg": 0.014695978,
+          "minRotorN": 1.26700289e-13,
+          "maxRotorN": 5.16037025
+        },
+        "native": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 128.12626488527684,
+          "rotationDeg": -360.01469600796173,
+          "positionErrorMm": 0.06573789406708412,
+          "velocityMmS": 0.41466426508392773,
+          "attitudeErrorDeg": 0.014695977981885482,
+          "minRotorN": 1.2670028916879907e-13,
+          "maxRotorN": 5.160370246215399
+        },
+        "chrome": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 128.12626488527695,
+          "rotationDeg": -360.01469600796156,
+          "positionErrorMm": 0.06573789406708253,
+          "velocityMmS": 0.4146642650839207,
+          "attitudeErrorDeg": 0.014695977981885482,
+          "minRotorN": 1.2670028916879907e-13,
+          "maxRotorN": 5.160370246215399
+        },
+        "wasm": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 128.12626488527684,
+          "rotationDeg": -360.01469600796173,
+          "positionErrorMm": 0.06573789406708412,
+          "velocityMmS": 0.41466426508392773,
+          "attitudeErrorDeg": 0.014695977981885482,
+          "minRotorN": 1.2670028916879907e-13,
+          "maxRotorN": 5.160370246215399
+        },
+        "frames": {
+          "scalars": 68146,
+          "hashes": {
+            "native": "652afdb453b999a1dff97488fa5db992808167466da34c331cae3d6429a47b11",
+            "chrome": "f278b295ae98c50986aae531220c88452747e7d873f305e0d1d1de88c5e4f769",
+            "wasm": "652afdb453b999a1dff97488fa5db992808167466da34c331cae3d6429a47b11"
+          },
+          "nativeChrome": {
+            "different": 26006,
+            "maxAbs": {
+              "positionM": 3.0531133177191805e-16,
+              "quaternion": 1.1102230246251565e-15,
+              "velocityMps": 9.992007221626409e-16,
+              "rateRadS": 1.8207657603852567e-14,
+              "rotorPhaseRad": 6.821210263296962e-13,
+              "rotorSpeedRadS": 1.9753088054130785e-12,
+              "meanThrustN": 5.551115123125783e-15,
+              "rotationDeg": 1.7053025658242404e-13
+            }
+          },
+          "nativeWasm": {
+            "different": 0,
+            "maxAbs": {
+              "positionM": 0,
+              "quaternion": 0,
+              "velocityMps": 0,
+              "rateRadS": 0,
+              "rotorPhaseRad": 0,
+              "rotorSpeedRadS": 0,
+              "meanThrustN": 0,
+              "rotationDeg": 0
+            }
+          },
+          "wasmChrome": {
+            "different": 26006,
+            "maxAbs": {
+              "positionM": 3.0531133177191805e-16,
+              "quaternion": 1.1102230246251565e-15,
+              "velocityMps": 9.992007221626409e-16,
+              "rateRadS": 1.8207657603852567e-14,
+              "rotorPhaseRad": 6.821210263296962e-13,
+              "rotorSpeedRadS": 1.9753088054130785e-12,
+              "meanThrustN": 5.551115123125783e-15,
+              "rotationDeg": 1.7053025658242404e-13
+            }
+          }
+        },
+        "maxAbsVsPublished": {
+          "native": {
+            "groundMm": 1.1472315009086742e-7,
+            "rotationDeg": 7.961716619320214e-9,
+            "positionErrorMm": 3.2915878356298833e-11,
+            "velocityMmS": 8.392775363574856e-11,
+            "attitudeErrorDeg": 1.8114518565703897e-11,
+            "minRotorN": 1.6879906810399892e-22,
+            "maxRotorN": 3.784601076972649e-9
+          },
+          "chrome": {
+            "groundMm": 1.147230364040297e-7,
+            "rotationDeg": 7.961546089063631e-9,
+            "positionErrorMm": 3.291747430189673e-11,
+            "velocityMmS": 8.392070371954219e-11,
+            "attitudeErrorDeg": 1.8114518565703897e-11,
+            "minRotorN": 1.6879906810399892e-22,
+            "maxRotorN": 3.784601076972649e-9
+          },
+          "wasm": {
+            "groundMm": 1.1472315009086742e-7,
+            "rotationDeg": 7.961716619320214e-9,
+            "positionErrorMm": 3.2915878356298833e-11,
+            "velocityMmS": 8.392775363574856e-11,
+            "attitudeErrorDeg": 1.8114518565703897e-11,
+            "minRotorN": 1.6879906810399892e-22,
+            "maxRotorN": 3.784601076972649e-9
+          }
+        }
+      },
+      "seeded": {
+        "published": {
+          "mode": "back",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 104.520805,
+          "worstPositionMm": 0.0760501379,
+          "worstVelocityMmS": 0.479714189,
+          "worstAttitudeDeg": 0.0170014694
+        },
+        "native": {
+          "mode": "back",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 104.52080450569768,
+          "worstPositionMm": 0.07605013787590778,
+          "worstVelocityMmS": 0.4797141890542114,
+          "worstAttitudeDeg": 0.017001468582216905
+        },
+        "chrome": {
+          "mode": "back",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 104.52080450569248,
+          "worstPositionMm": 0.07605013787590459,
+          "worstVelocityMmS": 0.47971418905421875,
+          "worstAttitudeDeg": 0.017001468925212895
+        },
+        "wasm": {
+          "mode": "back",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 104.52080450569768,
+          "worstPositionMm": 0.07605013787590778,
+          "worstVelocityMmS": 0.4797141890542114,
+          "worstAttitudeDeg": 0.017001468582216905
+        },
+        "nativeChromeMaxAbs": {
+          "groundMm": 6.551204023708124e-12,
+          "rotationDeg": 6.821210263296962e-13,
+          "positionErrorMm": 8.93729534823251e-15,
+          "velocityMmS": 3.6415315207705135e-14,
+          "attitudeErrorDeg": 8.234446683547114e-10,
+          "minRotorN": 3.867830369848953e-19,
+          "maxRotorN": 3.552713678800501e-15
+        }
+      }
+    },
+    {
+      "mode": "front",
+      "nominal": {
+        "published": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 128.126265,
+          "rotationDeg": 360.014696,
+          "positionErrorMm": 0.0657378941,
+          "velocityMmS": 0.414664265,
+          "attitudeErrorDeg": 0.0146959785,
+          "minRotorN": 1.26700289e-13,
+          "maxRotorN": 5.16037025
+        },
+        "native": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 128.12626488527673,
+          "rotationDeg": 360.01469600796156,
+          "positionErrorMm": 0.06573789406708433,
+          "velocityMmS": 0.4146642650839148,
+          "attitudeErrorDeg": 0.01469597847789155,
+          "minRotorN": 1.2670028916879907e-13,
+          "maxRotorN": 5.160370246215399
+        },
+        "chrome": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 128.12626488527698,
+          "rotationDeg": 360.01469600796156,
+          "positionErrorMm": 0.06573789406708533,
+          "velocityMmS": 0.41466426508393245,
+          "attitudeErrorDeg": 0.01469597818028791,
+          "minRotorN": 1.2670028916879907e-13,
+          "maxRotorN": 5.160370246215399
+        },
+        "wasm": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 128.12626488527673,
+          "rotationDeg": 360.01469600796156,
+          "positionErrorMm": 0.06573789406708433,
+          "velocityMmS": 0.4146642650839148,
+          "attitudeErrorDeg": 0.01469597847789155,
+          "minRotorN": 1.2670028916879907e-13,
+          "maxRotorN": 5.160370246215399
+        },
+        "frames": {
+          "scalars": 68146,
+          "hashes": {
+            "native": "2df6699b59741e494b78202fa4e5fd3db37118d502bf8d81312977128fac96c6",
+            "chrome": "5c77d2375a0665d25736ec64dbf6615b2fb4edd6f2af18bef8715aab308ca469",
+            "wasm": "2df6699b59741e494b78202fa4e5fd3db37118d502bf8d81312977128fac96c6"
+          },
+          "nativeChrome": {
+            "different": 33637,
+            "maxAbs": {
+              "positionM": 8.881784197001252e-16,
+              "quaternion": 9.992007221626409e-16,
+              "velocityMps": 4.347542291449624e-15,
+              "rateRadS": 2.3092638912203256e-14,
+              "rotorPhaseRad": 5.684341886080801e-13,
+              "rotorSpeedRadS": 3.069544618483633e-12,
+              "meanThrustN": 1.709743457922741e-14,
+              "rotationDeg": 1.7053025658242404e-13
+            }
+          },
+          "nativeWasm": {
+            "different": 0,
+            "maxAbs": {
+              "positionM": 0,
+              "quaternion": 0,
+              "velocityMps": 0,
+              "rateRadS": 0,
+              "rotorPhaseRad": 0,
+              "rotorSpeedRadS": 0,
+              "meanThrustN": 0,
+              "rotationDeg": 0
+            }
+          },
+          "wasmChrome": {
+            "different": 33637,
+            "maxAbs": {
+              "positionM": 8.881784197001252e-16,
+              "quaternion": 9.992007221626409e-16,
+              "velocityMps": 4.347542291449624e-15,
+              "rateRadS": 2.3092638912203256e-14,
+              "rotorPhaseRad": 5.684341886080801e-13,
+              "rotorSpeedRadS": 3.069544618483633e-12,
+              "meanThrustN": 1.709743457922741e-14,
+              "rotationDeg": 1.7053025658242404e-13
+            }
+          }
+        },
+        "maxAbsVsPublished": {
+          "native": {
+            "groundMm": 1.1472326377770514e-7,
+            "rotationDeg": 7.961546089063631e-9,
+            "positionErrorMm": 3.2915670189481716e-11,
+            "velocityMmS": 8.391481953751168e-11,
+            "attitudeErrorDeg": 2.210845048700172e-11,
+            "minRotorN": 1.6879906810399892e-22,
+            "maxRotorN": 3.784601076972649e-9
+          },
+          "chrome": {
+            "groundMm": 1.1472300798232027e-7,
+            "rotationDeg": 7.961546089063631e-9,
+            "positionErrorMm": 3.2914670988759553e-11,
+            "velocityMmS": 8.393247208360322e-11,
+            "attitudeErrorDeg": 3.197120901354822e-10,
+            "minRotorN": 1.6879906810399892e-22,
+            "maxRotorN": 3.784601076972649e-9
+          },
+          "wasm": {
+            "groundMm": 1.1472326377770514e-7,
+            "rotationDeg": 7.961546089063631e-9,
+            "positionErrorMm": 3.2915670189481716e-11,
+            "velocityMmS": 8.391481953751168e-11,
+            "attitudeErrorDeg": 2.210845048700172e-11,
+            "minRotorN": 1.6879906810399892e-22,
+            "maxRotorN": 3.784601076972649e-9
+          }
+        }
+      },
+      "seeded": {
+        "published": {
+          "mode": "front",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 97.908661,
+          "worstPositionMm": 0.075462582,
+          "worstVelocityMmS": 0.476008004,
+          "worstAttitudeDeg": 0.0168702233
+        },
+        "native": {
+          "mode": "front",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 97.90866100521173,
+          "worstPositionMm": 0.07546258195755129,
+          "worstVelocityMmS": 0.47600800403698207,
+          "worstAttitudeDeg": 0.016870222986936495
+        },
+        "chrome": {
+          "mode": "front",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 97.9086610052108,
+          "worstPositionMm": 0.07546258195755279,
+          "worstVelocityMmS": 0.47600800403699667,
+          "worstAttitudeDeg": 0.016870223678265284
+        },
+        "wasm": {
+          "mode": "front",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 97.90866100521173,
+          "worstPositionMm": 0.07546258195755129,
+          "worstVelocityMmS": 0.47600800403698207,
+          "worstAttitudeDeg": 0.016870222986936495
+        },
+        "nativeChromeMaxAbs": {
+          "groundMm": 5.5990767577895895e-12,
+          "rotationDeg": 1.0231815394945443e-12,
+          "positionErrorMm": 6.4254157550180935e-15,
+          "velocityMmS": 5.295763827461997e-14,
+          "attitudeErrorDeg": 7.423213328749956e-10,
+          "minRotorN": 3.3811172974227517e-19,
+          "maxRotorN": 4.440892098500626e-15
+        }
+      }
+    },
+    {
+      "mode": "roll",
+      "nominal": {
+        "published": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 128.645644,
+          "rotationDeg": 360.013021,
+          "positionErrorMm": 0.0582402754,
+          "velocityMmS": 0.36739142,
+          "attitudeErrorDeg": 0.0130213752,
+          "minRotorN": 7.32209571e-13,
+          "maxRotorN": 5.27100204
+        },
+        "native": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 128.64755372512022,
+          "rotationDeg": 360.0130204150887,
+          "positionErrorMm": 0.058235857983228174,
+          "velocityMmS": 0.3673635543080511,
+          "attitudeErrorDeg": 0.013020387377973017,
+          "minRotorN": 2.0108680212927563e-11,
+          "maxRotorN": 5.271009612288378
+        },
+        "chrome": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 128.64707033423784,
+          "rotationDeg": 360.01302140620237,
+          "positionErrorMm": 0.05824029066855363,
+          "velocityMmS": 0.3673915159616078,
+          "attitudeErrorDeg": 0.013021378139773016,
+          "minRotorN": 1.299164312119857e-12,
+          "maxRotorN": 5.271009527513629
+        },
+        "wasm": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 128.64755372512022,
+          "rotationDeg": 360.0130204150887,
+          "positionErrorMm": 0.058235857983228174,
+          "velocityMmS": 0.3673635543080511,
+          "attitudeErrorDeg": 0.013020387377973017,
+          "minRotorN": 2.0108680212927563e-11,
+          "maxRotorN": 5.271009612288378
+        },
+        "frames": {
+          "scalars": 68146,
+          "hashes": {
+            "native": "b7042809f7eee8cb950c300f08b3ed65102df115e76bdac793340face4415fb2",
+            "chrome": "d880e7271d1b2e14c2ad7ffe1d6115d648ba8ca81245156285571871f3d46b80",
+            "wasm": "b7042809f7eee8cb950c300f08b3ed65102df115e76bdac793340face4415fb2"
+          },
+          "nativeChrome": {
+            "different": 58217,
+            "maxAbs": {
+              "positionM": 0.000008225274147566353,
+              "quaternion": 0.000011908508530084072,
+              "velocityMps": 0.000025897405077413005,
+              "rateRadS": 0.0002594790242902434,
+              "rotorPhaseRad": 0.039556225805370104,
+              "rotorSpeedRadS": 0.86230342607504,
+              "meanThrustN": 0.0001947389443801642,
+              "rotationDeg": 0.0013782827145973897
+            }
+          },
+          "nativeWasm": {
+            "different": 0,
+            "maxAbs": {
+              "positionM": 0,
+              "quaternion": 0,
+              "velocityMps": 0,
+              "rateRadS": 0,
+              "rotorPhaseRad": 0,
+              "rotorSpeedRadS": 0,
+              "meanThrustN": 0,
+              "rotationDeg": 0
+            }
+          },
+          "wasmChrome": {
+            "different": 58217,
+            "maxAbs": {
+              "positionM": 0.000008225274147566353,
+              "quaternion": 0.000011908508530084072,
+              "velocityMps": 0.000025897405077413005,
+              "rateRadS": 0.0002594790242902434,
+              "rotorPhaseRad": 0.039556225805370104,
+              "rotorSpeedRadS": 0.86230342607504,
+              "meanThrustN": 0.0001947389443801642,
+              "rotationDeg": 0.0013782827145973897
+            }
+          }
+        },
+        "maxAbsVsPublished": {
+          "native": {
+            "groundMm": 0.0019097251202140342,
+            "rotationDeg": 5.849112767464248e-7,
+            "positionErrorMm": 0.000004417416771825,
+            "velocityMmS": 0.00002786569194890287,
+            "attitudeErrorDeg": 9.878220269821103e-7,
+            "minRotorN": 1.9376470641927562e-11,
+            "maxRotorN": 0.000007572288377666325
+          },
+          "chrome": {
+            "groundMm": 0.0014263342378342259,
+            "rotationDeg": 4.0620238905830774e-7,
+            "positionErrorMm": 1.526855362976587e-8,
+            "velocityMmS": 9.596160777114449e-8,
+            "attitudeErrorDeg": 2.939773017032743e-9,
+            "minRotorN": 5.669547411198569e-13,
+            "maxRotorN": 0.000007487513628667841
+          },
+          "wasm": {
+            "groundMm": 0.0019097251202140342,
+            "rotationDeg": 5.849112767464248e-7,
+            "positionErrorMm": 0.000004417416771825,
+            "velocityMmS": 0.00002786569194890287,
+            "attitudeErrorDeg": 9.878220269821103e-7,
+            "minRotorN": 1.9376470641927562e-11,
+            "maxRotorN": 0.000007572288377666325
+          }
+        }
+      },
+      "seeded": {
+        "published": {
+          "mode": "roll",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 97.2274757,
+          "worstPositionMm": 0.0680194229,
+          "worstVelocityMmS": 0.429079552,
+          "worstAttitudeDeg": 0.0152077296
+        },
+        "native": {
+          "mode": "roll",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 97.22905108758796,
+          "worstPositionMm": 0.06801930675227427,
+          "worstVelocityMmS": 0.4290788191748699,
+          "worstAttitudeDeg": 0.015207703119417252
+        },
+        "chrome": {
+          "mode": "roll",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 97.2291075797656,
+          "worstPositionMm": 0.06801929988058988,
+          "worstVelocityMmS": 0.42907877581257176,
+          "worstAttitudeDeg": 0.015207702352511737
+        },
+        "wasm": {
+          "mode": "roll",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 97.22905108758796,
+          "worstPositionMm": 0.06801930675227427,
+          "worstVelocityMmS": 0.4290788191748699,
+          "worstAttitudeDeg": 0.015207703119417252
+        },
+        "nativeChromeMaxAbs": {
+          "groundMm": 0.00005649217763448178,
+          "rotationDeg": 1.558589701744495e-9,
+          "positionErrorMm": 6.997921478402169e-9,
+          "velocityMmS": 4.416319504541022e-8,
+          "attitudeErrorDeg": 2.424196329786632e-9,
+          "minRotorN": 2.857260736830077e-16,
+          "maxRotorN": 8.486638503057975e-8
+        }
+      }
+    },
+    {
+      "mode": "inverted",
+      "nominal": {
+        "published": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 101.428722,
+          "rotationDeg": 360.018565,
+          "positionErrorMm": 0.0698849652,
+          "velocityMmS": 0.440848823,
+          "attitudeErrorDeg": 0.0156249359,
+          "minRotorN": -2.7647297,
+          "maxRotorN": 2.76315543
+        },
+        "native": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 101.42872171192755,
+          "rotationDeg": 360.0185654080213,
+          "positionErrorMm": 0.06988496523378838,
+          "velocityMmS": 0.4408488225990207,
+          "attitudeErrorDeg": 0.015624936494145944,
+          "minRotorN": -2.7647296999828495,
+          "maxRotorN": 2.763155430725061
+        },
+        "chrome": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 101.42872171192747,
+          "rotationDeg": 360.01856540802135,
+          "positionErrorMm": 0.06988496523378816,
+          "velocityMmS": 0.4408488225990234,
+          "attitudeErrorDeg": 0.015624936400842594,
+          "minRotorN": -2.764729699982848,
+          "maxRotorN": 2.763155430725061
+        },
+        "wasm": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 101.42872171192755,
+          "rotationDeg": 360.0185654080213,
+          "positionErrorMm": 0.06988496523378838,
+          "velocityMmS": 0.4408488225990207,
+          "attitudeErrorDeg": 0.015624936494145944,
+          "minRotorN": -2.7647296999828495,
+          "maxRotorN": 2.763155430725061
+        },
+        "frames": {
+          "scalars": 182806,
+          "hashes": {
+            "native": "1f14f35739df5d3f3d6146d4c96ca11634b71b2a22a67b1f504da8355b36736d",
+            "chrome": "558590847ee2902af9525dca168e01c611afd3b6d7eb186528bf4db728dfaa64",
+            "wasm": "1f14f35739df5d3f3d6146d4c96ca11634b71b2a22a67b1f504da8355b36736d"
+          },
+          "nativeChrome": {
+            "different": 123909,
+            "maxAbs": {
+              "positionM": 4.996003610813204e-16,
+              "quaternion": 9.992007221626409e-16,
+              "velocityMps": 2.014013955609073e-15,
+              "rateRadS": 1.0658141036401503e-14,
+              "rotorPhaseRad": 4.547473508864641e-13,
+              "rotorSpeedRadS": 1.4495071809506044e-12,
+              "meanThrustN": 7.549516567451064e-15,
+              "rotationDeg": 1.7053025658242404e-13
+            }
+          },
+          "nativeWasm": {
+            "different": 0,
+            "maxAbs": {
+              "positionM": 0,
+              "quaternion": 0,
+              "velocityMps": 0,
+              "rateRadS": 0,
+              "rotorPhaseRad": 0,
+              "rotorSpeedRadS": 0,
+              "meanThrustN": 0,
+              "rotationDeg": 0
+            }
+          },
+          "wasmChrome": {
+            "different": 123909,
+            "maxAbs": {
+              "positionM": 4.996003610813204e-16,
+              "quaternion": 9.992007221626409e-16,
+              "velocityMps": 2.014013955609073e-15,
+              "rateRadS": 1.0658141036401503e-14,
+              "rotorPhaseRad": 4.547473508864641e-13,
+              "rotorSpeedRadS": 1.4495071809506044e-12,
+              "meanThrustN": 7.549516567451064e-15,
+              "rotationDeg": 1.7053025658242404e-13
+            }
+          }
+        },
+        "maxAbsVsPublished": {
+          "native": {
+            "groundMm": 2.880724423448555e-7,
+            "rotationDeg": 4.080212647750159e-7,
+            "positionErrorMm": 3.3788388753563936e-11,
+            "velocityMmS": 4.00979305315019e-10,
+            "attitudeErrorDeg": 5.941459442493358e-10,
+            "minRotorN": 1.7150725284409418e-11,
+            "maxRotorN": 7.250613442977283e-10
+          },
+          "chrome": {
+            "groundMm": 2.880725276099838e-7,
+            "rotationDeg": 4.0802132161843474e-7,
+            "positionErrorMm": 3.378816670895901e-11,
+            "velocityMmS": 4.009765852686087e-10,
+            "attitudeErrorDeg": 5.00842594827744e-10,
+            "minRotorN": 1.715205755203897e-11,
+            "maxRotorN": 7.250613442977283e-10
+          },
+          "wasm": {
+            "groundMm": 2.880724423448555e-7,
+            "rotationDeg": 4.080212647750159e-7,
+            "positionErrorMm": 3.3788388753563936e-11,
+            "velocityMmS": 4.00979305315019e-10,
+            "attitudeErrorDeg": 5.941459442493358e-10,
+            "minRotorN": 1.7150725284409418e-11,
+            "maxRotorN": 7.250613442977283e-10
+          }
+        }
+      },
+      "seeded": {
+        "published": {
+          "mode": "inverted",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 75.9658824,
+          "worstPositionMm": 0.0698849652,
+          "worstVelocityMmS": 0.440848823,
+          "worstAttitudeDeg": 0.0156249365
+        },
+        "native": {
+          "mode": "inverted",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 75.96588244530086,
+          "worstPositionMm": 0.06988496523597755,
+          "worstVelocityMmS": 0.44084882261282193,
+          "worstAttitudeDeg": 0.015624936494145944
+        },
+        "chrome": {
+          "mode": "inverted",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 75.96588244530086,
+          "worstPositionMm": 0.06988496523597451,
+          "worstVelocityMmS": 0.44084882261281017,
+          "worstAttitudeDeg": 0.015624936494145944
+        },
+        "wasm": {
+          "mode": "inverted",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 75.96588244530086,
+          "worstPositionMm": 0.06988496523597755,
+          "worstVelocityMmS": 0.44084882261282193,
+          "worstAttitudeDeg": 0.015624936494145944
+        },
+        "nativeChromeMaxAbs": {
+          "groundMm": 3.126388037344441e-13,
+          "rotationDeg": 3.410605131648481e-13,
+          "positionErrorMm": 3.941291737419306e-15,
+          "velocityMmS": 2.09277040141842e-14,
+          "attitudeErrorDeg": 8.397301534679436e-10,
+          "minRotorN": 2.220446049250313e-15,
+          "maxRotorN": 1.7763568394002505e-15
+        }
+      }
+    },
+    {
+      "mode": "gate",
+      "nominal": {
+        "published": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 117.993373,
+          "gapMm": 0.5,
+          "conservativeGapMm": 0.499,
+          "centerErrorDeg": 0.00347394695,
+          "rotationDeg": 359.996373,
+          "positionErrorMm": 0.0162319876,
+          "velocityMmS": 0.102387801,
+          "attitudeErrorDeg": 0.00362724847,
+          "minRotorN": 1.29922613e-13,
+          "maxRotorN": 5.3224788
+        },
+        "native": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 117.99337316423915,
+          "gapMm": 0.4999999999997784,
+          "conservativeGapMm": 0.49899999999998657,
+          "centerErrorDeg": 0.003473946950323665,
+          "rotationDeg": 359.9963726683484,
+          "positionErrorMm": 0.01623198755060115,
+          "velocityMmS": 0.10238780076186595,
+          "attitudeErrorDeg": 0.0036272488708501706,
+          "minRotorN": 1.29922613253017e-13,
+          "maxRotorN": 5.3224788036074635
+        },
+        "chrome": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 117.99337316423915,
+          "gapMm": 0.4999999999997784,
+          "conservativeGapMm": 0.49899999999998657,
+          "centerErrorDeg": 0.003473946950323665,
+          "rotationDeg": 359.9963726683481,
+          "positionErrorMm": 0.016231987550712174,
+          "velocityMmS": 0.10238780076225928,
+          "attitudeErrorDeg": 0.0036272480670128315,
+          "minRotorN": 1.2992261325301634e-13,
+          "maxRotorN": 5.322478803607462
+        },
+        "wasm": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 117.99337316423915,
+          "gapMm": 0.4999999999997784,
+          "conservativeGapMm": 0.49899999999998657,
+          "centerErrorDeg": 0.003473946950323665,
+          "rotationDeg": 359.9963726683484,
+          "positionErrorMm": 0.01623198755060115,
+          "velocityMmS": 0.10238780076186595,
+          "attitudeErrorDeg": 0.0036272488708501706,
+          "minRotorN": 1.29922613253017e-13,
+          "maxRotorN": 5.3224788036074635
+        },
+        "frames": {
+          "scalars": 93106,
+          "hashes": {
+            "native": "b4f3ecb002ca43278f6b39484cb266f0a1884ccb372ee426ee4cf1f92129bf3b",
+            "chrome": "9beee7ca77eaa34e4b7bd7155830229792ca811bc8f00a73de04416762f95e5a",
+            "wasm": "b4f3ecb002ca43278f6b39484cb266f0a1884ccb372ee426ee4cf1f92129bf3b"
+          },
+          "nativeChrome": {
+            "different": 39806,
+            "maxAbs": {
+              "positionM": 2.7755575615628914e-16,
+              "quaternion": 9.992007221626409e-16,
+              "velocityMps": 1.27675647831893e-15,
+              "rateRadS": 2.1760371282653068e-14,
+              "rotorPhaseRad": 4.547473508864641e-13,
+              "rotorSpeedRadS": 1.6768808563938364e-12,
+              "meanThrustN": 8.43769498715119e-15,
+              "rotationDeg": 2.8421709430404007e-13
+            }
+          },
+          "nativeWasm": {
+            "different": 0,
+            "maxAbs": {
+              "positionM": 0,
+              "quaternion": 0,
+              "velocityMps": 0,
+              "rateRadS": 0,
+              "rotorPhaseRad": 0,
+              "rotorSpeedRadS": 0,
+              "meanThrustN": 0,
+              "rotationDeg": 0
+            }
+          },
+          "wasmChrome": {
+            "different": 39806,
+            "maxAbs": {
+              "positionM": 2.7755575615628914e-16,
+              "quaternion": 9.992007221626409e-16,
+              "velocityMps": 1.27675647831893e-15,
+              "rateRadS": 2.1760371282653068e-14,
+              "rotorPhaseRad": 4.547473508864641e-13,
+              "rotorSpeedRadS": 1.6768808563938364e-12,
+              "meanThrustN": 8.43769498715119e-15,
+              "rotationDeg": 2.8421709430404007e-13
+            }
+          }
+        },
+        "maxAbsVsPublished": {
+          "native": {
+            "groundMm": 1.6423913962171355e-7,
+            "gapMm": 2.2160051571518125e-13,
+            "conservativeGapMm": 1.3433698597964394e-14,
+            "centerErrorDeg": 3.2366513982862166e-13,
+            "rotationDeg": 3.3165161994475056e-7,
+            "positionErrorMm": 4.9398849594206595e-11,
+            "velocityMmS": 2.3813405414241373e-10,
+            "attitudeErrorDeg": 4.0085017076474383e-10,
+            "minRotorN": 2.5301700006472926e-22,
+            "maxRotorN": 3.6074636611260757e-9
+          },
+          "chrome": {
+            "groundMm": 1.6423913962171355e-7,
+            "gapMm": 2.2160051571518125e-13,
+            "conservativeGapMm": 1.3433698597964394e-14,
+            "centerErrorDeg": 3.2366513982862166e-13,
+            "rotationDeg": 3.3165190416184487e-7,
+            "positionErrorMm": 4.928782729174408e-11,
+            "velocityMmS": 2.3774071600257685e-10,
+            "attitudeErrorDeg": 4.0298716837486315e-10,
+            "minRotorN": 2.530163437324561e-22,
+            "maxRotorN": 3.6074618847692363e-9
+          },
+          "wasm": {
+            "groundMm": 1.6423913962171355e-7,
+            "gapMm": 2.2160051571518125e-13,
+            "conservativeGapMm": 1.3433698597964394e-14,
+            "centerErrorDeg": 3.2366513982862166e-13,
+            "rotationDeg": 3.3165161994475056e-7,
+            "positionErrorMm": 4.9398849594206595e-11,
+            "velocityMmS": 2.3813405414241373e-10,
+            "attitudeErrorDeg": 4.0085017076474383e-10,
+            "minRotorN": 2.5301700006472926e-22,
+            "maxRotorN": 3.6074636611260757e-9
+          }
+        }
+      },
+      "seeded": {
+        "published": {
+          "mode": "gate",
+          "count": 1024,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 117.533089,
+          "worstPositionMm": 0.016269622,
+          "worstVelocityMmS": 0.102625099,
+          "worstAttitudeDeg": 0.00363564368,
+          "minGateGapMm": 0.392845792,
+          "worstGapSeed": 817,
+          "maxCenterErrorDeg": 0.115391983
+        },
+        "native": {
+          "mode": "gate",
+          "count": 1024,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 117.53308871222582,
+          "worstPositionMm": 0.0162696219512806,
+          "worstVelocityMmS": 0.10262509872749814,
+          "worstAttitudeDeg": 0.0036356440778506274,
+          "minGateGapMm": 0.3928457923947081,
+          "worstGapSeed": 817,
+          "maxCenterErrorDeg": 0.1153919826361223
+        },
+        "chrome": {
+          "mode": "gate",
+          "count": 1024,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 117.53308871222582,
+          "worstPositionMm": 0.016269621951169454,
+          "worstVelocityMmS": 0.10262509872709075,
+          "worstAttitudeDeg": 0.003635643676860066,
+          "minGateGapMm": 0.39284579239484696,
+          "worstGapSeed": 817,
+          "maxCenterErrorDeg": 0.1153919826487563
+        },
+        "wasm": {
+          "mode": "gate",
+          "count": 1024,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 117.53308871222582,
+          "worstPositionMm": 0.0162696219512806,
+          "worstVelocityMmS": 0.10262509872749814,
+          "worstAttitudeDeg": 0.0036356440778506274,
+          "minGateGapMm": 0.3928457923947081,
+          "worstGapSeed": 817,
+          "maxCenterErrorDeg": 0.1153919826361223
+        },
+        "nativeChromeMaxAbs": {
+          "groundMm": 0,
+          "gapMm": 9.545919610332021e-12,
+          "conservativeGapMm": 4.9176773764259e-12,
+          "centerErrorDeg": 1.3678775012625189e-8,
+          "rotationDeg": 2.6716406864579767e-12,
+          "positionErrorMm": 4.4408574040311066e-13,
+          "velocityMmS": 1.6404655411861313e-12,
+          "attitudeErrorDeg": 3.621641395199632e-9,
+          "minRotorN": 2.2189072234432896e-16,
+          "maxRotorN": 5.329070518200751e-15
+        }
+      }
+    },
+    {
+      "mode": "slot",
+      "nominal": {
+        "published": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 81.8769109,
+          "gapMm": 0.292760376,
+          "conservativeGapMm": 0.279525102,
+          "centerErrorDeg": 0.000943533065,
+          "rotationDeg": 360.001332,
+          "positionErrorMm": 0.014668216,
+          "velocityMmS": 0.0925298842,
+          "attitudeErrorDeg": 0.00327931735,
+          "minRotorN": 1.83441583e-8,
+          "maxRotorN": 6.47534021
+        },
+        "native": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 81.87691092447191,
+          "gapMm": 0.2927603755204372,
+          "conservativeGapMm": 0.27952510248197954,
+          "centerErrorDeg": 0.0009435338374964665,
+          "rotationDeg": 360.00133228882646,
+          "positionErrorMm": 0.014668215976234989,
+          "velocityMmS": 0.09252988419909934,
+          "attitudeErrorDeg": 0.0032793177906351605,
+          "minRotorN": 1.8344158277872374e-8,
+          "maxRotorN": 6.475340208086384
+        },
+        "chrome": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 81.8769109244718,
+          "gapMm": 0.29276037552038864,
+          "conservativeGapMm": 0.279525102481751,
+          "centerErrorDeg": 0.0009435342237726448,
+          "rotationDeg": 360.00133228882646,
+          "positionErrorMm": 0.01466821597623557,
+          "velocityMmS": 0.0925298841991196,
+          "attitudeErrorDeg": 0.0032793191243197938,
+          "minRotorN": 1.8344158277862325e-8,
+          "maxRotorN": 6.475340208086374
+        },
+        "wasm": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 81.87691092447191,
+          "gapMm": 0.2927603755204372,
+          "conservativeGapMm": 0.27952510248197954,
+          "centerErrorDeg": 0.0009435338374964665,
+          "rotationDeg": 360.00133228882646,
+          "positionErrorMm": 0.014668215976234989,
+          "velocityMmS": 0.09252988419909934,
+          "attitudeErrorDeg": 0.0032793177906351605,
+          "minRotorN": 1.8344158277872374e-8,
+          "maxRotorN": 6.475340208086384
+        },
+        "frames": {
+          "scalars": 121446,
+          "hashes": {
+            "native": "521c7184db3607643070f380a395c80c83d06864dd6c027bb858bdce794a9a15",
+            "chrome": "d41a0d60da7b232cbcdd24e87d3016861283b32c9ebe21839f2d58c10823e7d6",
+            "wasm": "521c7184db3607643070f380a395c80c83d06864dd6c027bb858bdce794a9a15"
+          },
+          "nativeChrome": {
+            "different": 95664,
+            "maxAbs": {
+              "positionM": 8.326672684688674e-16,
+              "quaternion": 9.992007221626409e-16,
+              "velocityMps": 3.219646771412954e-15,
+              "rateRadS": 3.907985046680551e-14,
+              "rotorPhaseRad": 2.2737367544323206e-12,
+              "rotorSpeedRadS": 5.150724291524966e-11,
+              "meanThrustN": 4.948819132266635e-14,
+              "rotationDeg": 1.2789769243681803e-13
+            }
+          },
+          "nativeWasm": {
+            "different": 0,
+            "maxAbs": {
+              "positionM": 0,
+              "quaternion": 0,
+              "velocityMps": 0,
+              "rateRadS": 0,
+              "rotorPhaseRad": 0,
+              "rotorSpeedRadS": 0,
+              "meanThrustN": 0,
+              "rotationDeg": 0
+            }
+          },
+          "wasmChrome": {
+            "different": 95664,
+            "maxAbs": {
+              "positionM": 8.326672684688674e-16,
+              "quaternion": 9.992007221626409e-16,
+              "velocityMps": 3.219646771412954e-15,
+              "rateRadS": 3.907985046680551e-14,
+              "rotorPhaseRad": 2.2737367544323206e-12,
+              "rotorSpeedRadS": 5.150724291524966e-11,
+              "meanThrustN": 4.948819132266635e-14,
+              "rotationDeg": 1.2789769243681803e-13
+            }
+          }
+        },
+        "maxAbsVsPublished": {
+          "native": {
+            "groundMm": 2.4471916049151332e-8,
+            "gapMm": 4.795627783771295e-10,
+            "conservativeGapMm": 4.819795118571335e-10,
+            "centerErrorDeg": 7.724964664257081e-10,
+            "rotationDeg": 2.8882647029604414e-7,
+            "positionErrorMm": 2.3765010792597963e-11,
+            "velocityMmS": 9.006545509393504e-13,
+            "attitudeErrorDeg": 4.4063516073736264e-10,
+            "minRotorN": 2.2127627324997775e-17,
+            "maxRotorN": 1.913615932380708e-9
+          },
+          "chrome": {
+            "groundMm": 2.447180236231361e-8,
+            "gapMm": 4.796113506344568e-10,
+            "conservativeGapMm": 4.817509724475144e-10,
+            "centerErrorDeg": 1.1587726447869276e-9,
+            "rotationDeg": 2.8882647029604414e-7,
+            "positionErrorMm": 2.376442966023351e-11,
+            "velocityMmS": 8.803929807399413e-13,
+            "attitudeErrorDeg": 1.7743197939547317e-9,
+            "minRotorN": 2.213767591507907e-17,
+            "maxRotorN": 1.9136257023433245e-9
+          },
+          "wasm": {
+            "groundMm": 2.4471916049151332e-8,
+            "gapMm": 4.795627783771295e-10,
+            "conservativeGapMm": 4.819795118571335e-10,
+            "centerErrorDeg": 7.724964664257081e-10,
+            "rotationDeg": 2.8882647029604414e-7,
+            "positionErrorMm": 2.3765010792597963e-11,
+            "velocityMmS": 9.006545509393504e-13,
+            "attitudeErrorDeg": 4.4063516073736264e-10,
+            "minRotorN": 2.2127627324997775e-17,
+            "maxRotorN": 1.913615932380708e-9
+          }
+        }
+      },
+      "seeded": {
+        "published": {
+          "mode": "slot",
+          "count": 1024,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 81.1689355,
+          "worstPositionMm": 0.0146694085,
+          "worstVelocityMmS": 0.0925374072,
+          "worstAttitudeDeg": 0.00327958274,
+          "minGateGapMm": 0.271007352,
+          "worstGapSeed": 628,
+          "maxCenterErrorDeg": 0.000968713341
+        },
+        "native": {
+          "mode": "slot",
+          "count": 1024,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 81.16893551646379,
+          "worstPositionMm": 0.014669408477654392,
+          "worstVelocityMmS": 0.09253740720979722,
+          "worstAttitudeDeg": 0.003279583183192175,
+          "minGateGapMm": 0.2710073521378156,
+          "worstGapSeed": 628,
+          "maxCenterErrorDeg": 0.0009687137170123361
+        },
+        "chrome": {
+          "mode": "slot",
+          "count": 1024,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 81.16893551646373,
+          "worstPositionMm": 0.014669408476843497,
+          "worstVelocityMmS": 0.09253740720979603,
+          "worstAttitudeDeg": 0.0032795840722433744,
+          "minGateGapMm": 0.27100735213853727,
+          "worstGapSeed": 628,
+          "maxCenterErrorDeg": 0.0009687133407765257
+        },
+        "wasm": {
+          "mode": "slot",
+          "count": 1024,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 81.16893551646379,
+          "worstPositionMm": 0.014669408477654392,
+          "worstVelocityMmS": 0.09253740720979722,
+          "worstAttitudeDeg": 0.003279583183192175,
+          "minGateGapMm": 0.2710073521378156,
+          "worstGapSeed": 628,
+          "maxCenterErrorDeg": 0.0009687137170123361
+        },
+        "nativeChromeMaxAbs": {
+          "groundMm": 3.694822225952521e-13,
+          "gapMm": 2.615907490621794e-12,
+          "conservativeGapMm": 2.816635813474022e-12,
+          "centerErrorDeg": 2.411417964506661e-9,
+          "rotationDeg": 5.684341886080802e-14,
+          "positionErrorMm": 2.4356957423199432e-12,
+          "velocityMmS": 5.827227589350059e-12,
+          "attitudeErrorDeg": 4.0012540620214254e-9,
+          "minRotorN": 1.0596514519049306e-19,
+          "maxRotorN": 5.595524044110789e-14
+        }
+      }
+    },
+    {
+      "mode": "slit",
+      "nominal": {
+        "published": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 84.2775262,
+          "gapMm": 0.40120203,
+          "conservativeGapMm": 0.352381772,
+          "centerErrorDeg": 0.00108073176,
+          "rotationDeg": 359.997053,
+          "positionErrorMm": 0.0131815661,
+          "velocityMmS": 0.0831493264,
+          "attitudeErrorDeg": 0.00294696544,
+          "minRotorN": 0.00100165178,
+          "maxRotorN": 6.42829106
+        },
+        "native": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 84.27752617885753,
+          "gapMm": 0.401202030467633,
+          "conservativeGapMm": 0.3523817719449441,
+          "centerErrorDeg": 0.001080731758812024,
+          "rotationDeg": 359.9970534828884,
+          "positionErrorMm": 0.013181566081130384,
+          "velocityMmS": 0.08314932642548553,
+          "attitudeErrorDeg": 0.002946963459004525,
+          "minRotorN": 0.0010016517819944934,
+          "maxRotorN": 6.428291055688592
+        },
+        "chrome": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 84.27752617885726,
+          "gapMm": 0.40120203046595343,
+          "conservativeGapMm": 0.3523817719432647,
+          "centerErrorDeg": 0.001080731758812024,
+          "rotationDeg": 359.997053482889,
+          "positionErrorMm": 0.013181566081130412,
+          "velocityMmS": 0.08314932642550457,
+          "attitudeErrorDeg": 0.002946963459004525,
+          "minRotorN": 0.0010016517819944934,
+          "maxRotorN": 6.428291055688582
+        },
+        "wasm": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 84.27752617885753,
+          "gapMm": 0.401202030467633,
+          "conservativeGapMm": 0.3523817719449441,
+          "centerErrorDeg": 0.001080731758812024,
+          "rotationDeg": 359.9970534828884,
+          "positionErrorMm": 0.013181566081130384,
+          "velocityMmS": 0.08314932642548553,
+          "attitudeErrorDeg": 0.002946963459004525,
+          "minRotorN": 0.0010016517819944934,
+          "maxRotorN": 6.428291055688592
+        },
+        "frames": {
+          "scalars": 138164,
+          "hashes": {
+            "native": "df36a6dc3b0da5984b2970946b4270e6e1b2deea2ffefab4d9ab780c1e570ee1",
+            "chrome": "1f4314eb1f8c19be1ab03e984e7bc5eaa619ad615470fbcff564f061ef066f33",
+            "wasm": "df36a6dc3b0da5984b2970946b4270e6e1b2deea2ffefab4d9ab780c1e570ee1"
+          },
+          "nativeChrome": {
+            "different": 74187,
+            "maxAbs": {
+              "positionM": 6.9111383282915995e-15,
+              "quaternion": 3.656797087359109e-15,
+              "velocityMps": 1.7194579093882112e-14,
+              "rateRadS": 1.7408297026122455e-13,
+              "rotorPhaseRad": 1.3642420526593924e-12,
+              "rotorSpeedRadS": 2.8819613362429664e-11,
+              "meanThrustN": 9.9253938401489e-14,
+              "rotationDeg": 8.526512829121202e-13
+            }
+          },
+          "nativeWasm": {
+            "different": 0,
+            "maxAbs": {
+              "positionM": 0,
+              "quaternion": 0,
+              "velocityMps": 0,
+              "rateRadS": 0,
+              "rotorPhaseRad": 0,
+              "rotorSpeedRadS": 0,
+              "meanThrustN": 0,
+              "rotationDeg": 0
+            }
+          },
+          "wasmChrome": {
+            "different": 74187,
+            "maxAbs": {
+              "positionM": 6.9111383282915995e-15,
+              "quaternion": 3.656797087359109e-15,
+              "velocityMps": 1.7194579093882112e-14,
+              "rateRadS": 1.7408297026122455e-13,
+              "rotorPhaseRad": 1.3642420526593924e-12,
+              "rotorSpeedRadS": 2.8819613362429664e-11,
+              "meanThrustN": 9.9253938401489e-14,
+              "rotationDeg": 8.526512829121202e-13
+            }
+          }
+        },
+        "maxAbsVsPublished": {
+          "native": {
+            "groundMm": 2.114246910878137e-8,
+            "gapMm": 4.676329878883223e-10,
+            "conservativeGapMm": 5.505590428001028e-11,
+            "centerErrorDeg": 1.187975932903651e-12,
+            "rotationDeg": 4.828884243579523e-7,
+            "positionErrorMm": 1.8869615939220985e-11,
+            "velocityMmS": 2.548553035275347e-11,
+            "attitudeErrorDeg": 1.980995475298064e-9,
+            "minRotorN": 1.9944933291743405e-12,
+            "maxRotorN": 4.311408119406224e-9
+          },
+          "chrome": {
+            "groundMm": 2.114273911502096e-8,
+            "gapMm": 4.659534424966694e-10,
+            "conservativeGapMm": 5.6735283138209525e-11,
+            "centerErrorDeg": 1.187975932903651e-12,
+            "rotationDeg": 4.828889927921409e-7,
+            "positionErrorMm": 1.886958818364537e-11,
+            "velocityMmS": 2.5504570677625793e-11,
+            "attitudeErrorDeg": 1.980995475298064e-9,
+            "minRotorN": 1.9944933291743405e-12,
+            "maxRotorN": 4.31141788936884e-9
+          },
+          "wasm": {
+            "groundMm": 2.114246910878137e-8,
+            "gapMm": 4.676329878883223e-10,
+            "conservativeGapMm": 5.505590428001028e-11,
+            "centerErrorDeg": 1.187975932903651e-12,
+            "rotationDeg": 4.828884243579523e-7,
+            "positionErrorMm": 1.8869615939220985e-11,
+            "velocityMmS": 2.548553035275347e-11,
+            "attitudeErrorDeg": 1.980995475298064e-9,
+            "minRotorN": 1.9944933291743405e-12,
+            "maxRotorN": 4.311408119406224e-9
+          }
+        }
+      },
+      "seeded": {
+        "published": {
+          "mode": "slit",
+          "count": 1024,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 84.2213141,
+          "worstPositionMm": 0.0131816456,
+          "worstVelocityMmS": 0.0831498279,
+          "worstAttitudeDeg": 0.00294698424,
+          "minGateGapMm": 0.397512596,
+          "worstGapSeed": 905,
+          "maxCenterErrorDeg": 0.00109153016
+        },
+        "native": {
+          "mode": "slit",
+          "count": 1024,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 84.22131411055175,
+          "worstPositionMm": 0.01318164557663093,
+          "worstVelocityMmS": 0.08314982793830925,
+          "worstAttitudeDeg": 0.0029469852256652387,
+          "minGateGapMm": 0.3975125962356198,
+          "worstGapSeed": 905,
+          "maxCenterErrorDeg": 0.0010915314927074698
+        },
+        "chrome": {
+          "mode": "slit",
+          "count": 1024,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 84.22131411055149,
+          "worstPositionMm": 0.013181645576630959,
+          "worstVelocityMmS": 0.08314982793831317,
+          "worstAttitudeDeg": 0.0029469847309701895,
+          "minGateGapMm": 0.39751259623561996,
+          "worstGapSeed": 905,
+          "maxCenterErrorDeg": 0.001091530157098026
+        },
+        "wasm": {
+          "mode": "slit",
+          "count": 1024,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 84.22131411055175,
+          "worstPositionMm": 0.01318164557663093,
+          "worstVelocityMmS": 0.08314982793830925,
+          "worstAttitudeDeg": 0.0029469852256652387,
+          "minGateGapMm": 0.3975125962356198,
+          "worstGapSeed": 905,
+          "maxCenterErrorDeg": 0.0010915314927074698
+        },
+        "nativeChromeMaxAbs": {
+          "groundMm": 6.110667527536862e-13,
+          "gapMm": 1.8623602660028382e-11,
+          "conservativeGapMm": 1.8489876296712282e-11,
+          "centerErrorDeg": 1.3505112867861352e-9,
+          "rotationDeg": 3.296918293926865e-12,
+          "positionErrorMm": 3.5527986802508238e-12,
+          "velocityMmS": 1.2023437800934289e-11,
+          "attitudeErrorDeg": 4.45234139183695e-9,
+          "minRotorN": 8.87592950526983e-15,
+          "maxRotorN": 1.4477308241112041e-13
+        }
+      }
+    },
+    {
+      "mode": "forwardRoll",
+      "nominal": {
+        "published": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 98.0503599,
+          "rotationDeg": 360.000782,
+          "positionErrorMm": 0.0101079367,
+          "velocityMmS": 0.0637614171,
+          "attitudeErrorDeg": 0.00225981611,
+          "minRotorN": 7.88915499e-9,
+          "maxRotorN": 5.419467
+        },
+        "native": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 98.05035994863033,
+          "rotationDeg": 360.0007819949858,
+          "positionErrorMm": 0.010107934454734414,
+          "velocityMmS": 0.06376140315984995,
+          "attitudeErrorDeg": 0.002259814175017029,
+          "minRotorN": 7.889142396021147e-9,
+          "maxRotorN": 5.419474585298294
+        },
+        "chrome": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 98.05035994863036,
+          "rotationDeg": 360.00078199496573,
+          "positionErrorMm": 0.010107934390808222,
+          "velocityMmS": 0.06376140276669401,
+          "attitudeErrorDeg": 0.002259814175017029,
+          "minRotorN": 7.889142536736172e-9,
+          "maxRotorN": 5.41947450035077
+        },
+        "wasm": {
+          "pass": true,
+          "contacts": 0,
+          "groundMm": 98.05035994863033,
+          "rotationDeg": 360.0007819949858,
+          "positionErrorMm": 0.010107934454734414,
+          "velocityMmS": 0.06376140315984995,
+          "attitudeErrorDeg": 0.002259814175017029,
+          "minRotorN": 7.889142396021147e-9,
+          "maxRotorN": 5.419474585298294
+        },
+        "frames": {
+          "scalars": 118066,
+          "hashes": {
+            "native": "e30c15a02f471fc82d9c224001acfac0732ac202fd1abe2ca54952f42f7b010b",
+            "chrome": "788189d82ef9487287c5289653ff63b428e166805d5cc2aec234acabcc7ddd83",
+            "wasm": "e30c15a02f471fc82d9c224001acfac0732ac202fd1abe2ca54952f42f7b010b"
+          },
+          "nativeChrome": {
+            "different": 93279,
+            "maxAbs": {
+              "positionM": 9.471439332831011e-8,
+              "quaternion": 5.497404998583422e-8,
+              "velocityMps": 9.6369613614318e-7,
+              "rateRadS": 0.000002662677233811195,
+              "rotorPhaseRad": 0.000020634834299926297,
+              "rotorSpeedRadS": 0.00047395676955375166,
+              "meanThrustN": 0.000002112736199322285,
+              "rotationDeg": 0.0000013351238976611057
+            }
+          },
+          "nativeWasm": {
+            "different": 0,
+            "maxAbs": {
+              "positionM": 0,
+              "quaternion": 0,
+              "velocityMps": 0,
+              "rateRadS": 0,
+              "rotorPhaseRad": 0,
+              "rotorSpeedRadS": 0,
+              "meanThrustN": 0,
+              "rotationDeg": 0
+            }
+          },
+          "wasmChrome": {
+            "different": 93279,
+            "maxAbs": {
+              "positionM": 9.471439332831011e-8,
+              "quaternion": 5.497404998583422e-8,
+              "velocityMps": 9.6369613614318e-7,
+              "rateRadS": 0.000002662677233811195,
+              "rotorPhaseRad": 0.000020634834299926297,
+              "rotorSpeedRadS": 0.00047395676955375166,
+              "meanThrustN": 0.000002112736199322285,
+              "rotationDeg": 0.0000013351238976611057
+            }
+          }
+        },
+        "maxAbsVsPublished": {
+          "native": {
+            "groundMm": 4.863032643243059e-8,
+            "rotationDeg": 5.014214821130736e-9,
+            "positionErrorMm": 2.245265586300893e-9,
+            "velocityMmS": 1.3940150048186162e-8,
+            "attitudeErrorDeg": 1.9349829711613753e-9,
+            "minRotorN": 1.2593978853767349e-14,
+            "maxRotorN": 0.000007585298294365828
+          },
+          "chrome": {
+            "groundMm": 4.863035485414002e-8,
+            "rotationDeg": 5.034280547988601e-9,
+            "positionErrorMm": 2.3091917787654292e-9,
+            "velocityMmS": 1.4333305986546918e-8,
+            "attitudeErrorDeg": 1.9349829711613753e-9,
+            "minRotorN": 1.2453263827882446e-14,
+            "maxRotorN": 0.000007500350769795716
+          },
+          "wasm": {
+            "groundMm": 4.863032643243059e-8,
+            "rotationDeg": 5.014214821130736e-9,
+            "positionErrorMm": 2.245265586300893e-9,
+            "velocityMmS": 1.3940150048186162e-8,
+            "attitudeErrorDeg": 1.9349829711613753e-9,
+            "minRotorN": 1.2593978853767349e-14,
+            "maxRotorN": 0.000007585298294365828
+          }
+        }
+      },
+      "seeded": {
+        "published": {
+          "mode": "forwardRoll",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 97.9689283,
+          "worstPositionMm": 0.0101081895,
+          "worstVelocityMmS": 0.0637630118,
+          "worstAttitudeDeg": 0.00225987417,
+          "minRollAdvanceM": 2.46656403,
+          "minRollSpeedMps": 3.83346447
+        },
+        "native": {
+          "mode": "forwardRoll",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 97.96892830048968,
+          "worstPositionMm": 0.010108187263395067,
+          "worstVelocityMmS": 0.06376299794354959,
+          "worstAttitudeDeg": 0.002259876751115038,
+          "minRollAdvanceM": 2.4665640208755475,
+          "minRollSpeedMps": 3.8334644782300793
+        },
+        "chrome": {
+          "mode": "forwardRoll",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 97.96892830048958,
+          "worstPositionMm": 0.01010818720155155,
+          "worstVelocityMmS": 0.06376299754650154,
+          "worstAttitudeDeg": 0.002259876106009465,
+          "minRollAdvanceM": 2.466564016711216,
+          "minRollSpeedMps": 3.8334644791626022
+        },
+        "wasm": {
+          "mode": "forwardRoll",
+          "count": 64,
+          "failed": [],
+          "contactRuns": 0,
+          "minGroundMm": 97.96892830048968,
+          "worstPositionMm": 0.010108187263395067,
+          "worstVelocityMmS": 0.06376299794354959,
+          "worstAttitudeDeg": 0.002259876751115038,
+          "minRollAdvanceM": 2.4665640208755475,
+          "minRollSpeedMps": 3.8334644782300793
+        },
+        "nativeChromeMaxAbs": {
+          "groundMm": 2.5579538487363607e-13,
+          "rotationDeg": 2.006572685786523e-11,
+          "positionErrorMm": 7.225576560687674e-11,
+          "velocityMmS": 4.343399667705583e-10,
+          "attitudeErrorDeg": 5.806173914053858e-9,
+          "minRotorN": 1.4157410919932087e-16,
+          "maxRotorN": 8.494762049338078e-8
+        }
+      }
+    }
+  ],
+  "measurementOrder": [
+    "published",
+    "native",
+    "chrome",
+    "wasm"
+  ],
+  "negative": [
+    {
+      "mode": "slit",
+      "axis": "height",
+      "sizeMm": 93,
+      "pair": [
+        "rail-1",
+        "chassis"
+      ],
+      "firstContactMs": [
+        2180,
+        2180.0000000001514,
+        2180.0000000001514,
+        2180.0000000001514
+      ],
+      "signedDistanceMm": [
+        -0.0252639437,
+        -0.025263943686279704,
+        -0.02526394368468929,
+        -0.025263943686279704
+      ]
+    },
+    {
+      "mode": "slot",
+      "axis": "width",
+      "sizeMm": 93,
+      "pair": [
+        "post-1",
+        "chassis"
+      ],
+      "firstContactMs": [
+        1753.75,
+        1753.7500000001694,
+        1753.7500000001694,
+        1753.7500000001694
+      ],
+      "signedDistanceMm": [
+        -0.0491856553,
+        -0.04918565528776942,
+        -0.04918565528795072,
+        -0.04918565528776942
+      ]
+    },
+    {
+      "mode": "gate",
+      "axis": "width",
+      "sizeMm": 361,
+      "pair": [
+        "disc2",
+        "post1"
+      ],
+      "firstContactMs": [
+        1329.25,
+        1329.2500000000275,
+        1329.2500000000275,
+        1329.2500000000275
+      ],
+      "signedDistanceMm": [
+        -0.18575786,
+        -0.18575785994180288,
+        -0.1857578687447083,
+        -0.18575785994180288
+      ]
+    }
+  ],
+  "sensitivity": [
+    {
+      "mode": "slit",
+      "seed": null,
+      "rows": [
+        {
+          "stepMs": 0.5,
+          "gapMm": [
+            0.404054997,
+            0.4040549969659179,
+            0.4040549969644914,
+            0.4040549969659179
+          ],
+          "centerMs": [
+            2193.00288,
+            2193.002882700189,
+            2193.002882700189,
+            2193.002882700189
+          ]
+        },
+        {
+          "stepMs": 0.25,
+          "gapMm": [
+            0.40120203,
+            0.401202030467633,
+            0.40120203046595343,
+            0.401202030467633
+          ],
+          "centerMs": [
+            2193.00315,
+            2193.00315013208,
+            2193.00315013208,
+            2193.00315013208
+          ]
+        },
+        {
+          "stepMs": 0.125,
+          "gapMm": [
+            0.400492625,
+            0.4004926249799903,
+            0.40049262498043436,
+            0.4004926249799903
+          ],
+          "centerMs": [
+            2193.00322,
+            2193.0032170687705,
+            2193.0032170687705,
+            2193.0032170687705
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "slot",
+      "seed": null,
+      "rows": [
+        {
+          "stepMs": 0.5,
+          "gapMm": [
+            0.300984984,
+            0.3009849841780765,
+            0.3009849841785553,
+            0.3009849841780765
+          ],
+          "centerMs": [
+            1785.00045,
+            1785.0004519755971,
+            1785.0004519755971,
+            1785.0004519755971
+          ]
+        },
+        {
+          "stepMs": 0.25,
+          "gapMm": [
+            0.292760376,
+            0.2927603755204372,
+            0.29276037552038864,
+            0.2927603755204372
+          ],
+          "centerMs": [
+            1785.00046,
+            1785.000457647242,
+            1785.000457647242,
+            1785.000457647242
+          ]
+        },
+        {
+          "stepMs": 0.125,
+          "gapMm": [
+            0.292022799,
+            0.29202279886707955,
+            0.2920227988674265,
+            0.29202279886707955
+          ],
+          "centerMs": [
+            1785.00046,
+            1785.000459076128,
+            1785.000459076128,
+            1785.000459076128
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "gate",
+      "seed": null,
+      "rows": [
+        {
+          "stepMs": 0.5,
+          "gapMm": [
+            0.5,
+            0.4999999999997784,
+            0.4999999999997784,
+            0.4999999999997784
+          ],
+          "centerMs": [
+            1384.55233,
+            1384.552326274556,
+            1384.552326274556,
+            1384.552326274556
+          ]
+        },
+        {
+          "stepMs": 0.25,
+          "gapMm": [
+            0.5,
+            0.4999999999997784,
+            0.4999999999997784,
+            0.4999999999997784
+          ],
+          "centerMs": [
+            1384.55225,
+            1384.5522489337766,
+            1384.5522489337766,
+            1384.5522489337766
+          ]
+        },
+        {
+          "stepMs": 0.125,
+          "gapMm": [
+            0.5,
+            0.49999999999961187,
+            0.49999999999961187,
+            0.49999999999961187
+          ],
+          "centerMs": [
+            1384.55223,
+            1384.552229613389,
+            1384.552229613389,
+            1384.552229613389
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "slit",
+      "seed": 610,
+      "rows": [
+        {
+          "stepMs": 0.5,
+          "gapMm": [
+            0.405107318,
+            0.40510731768598324,
+            0.405107317683541,
+            0.40510731768598324
+          ],
+          "centerMs": [
+            2193.00296,
+            2193.0029597374787,
+            2193.002959737479,
+            2193.0029597374787
+          ]
+        },
+        {
+          "stepMs": 0.25,
+          "gapMm": [
+            0.402253797,
+            0.402253796571797,
+            0.4022537965692577,
+            0.402253796571797
+          ],
+          "centerMs": [
+            2193.00323,
+            2193.003227158969,
+            2193.003227158969,
+            2193.003227158969
+          ]
+        },
+        {
+          "stepMs": 0.125,
+          "gapMm": [
+            0.401544611,
+            0.40154461120251705,
+            0.4015446112086079,
+            0.40154461120251705
+          ],
+          "centerMs": [
+            2193.00329,
+            2193.0032940930646,
+            2193.0032940930646,
+            2193.0032940930646
+          ]
+        },
+        {
+          "stepMs": 0.0625,
+          "gapMm": [
+            0.401362353,
+            0.4013623532729176,
+            0.40136235327469383,
+            0.4013623532729176
+          ],
+          "centerMs": [
+            2193.00331,
+            2193.0033108315315,
+            2193.003310831531,
+            2193.0033108315315
+          ]
+        }
+      ]
+    }
+  ]
+}

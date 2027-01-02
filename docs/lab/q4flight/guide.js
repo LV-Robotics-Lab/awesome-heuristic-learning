@@ -47,7 +47,7 @@ export function lines(t){
   const files={a:'airframe',m:'mujoco',c:'circuit'};
   return statements.map(([group,key,en,zh,begin])=>{
     const end=Number(key.slice(1));
-    return {key,group,begin:begin||end,end,label:t(en,zh),file:'src/sim/'+files[key[0]]+'.ts'};
+    return {key,group,begin:begin||end,end:key==='m128'?129:end,label:t(en,zh),file:'src/sim/'+files[key[0]]+'.ts'};
   });
 }
 export function guide(t){

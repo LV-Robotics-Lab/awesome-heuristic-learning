@@ -169,8 +169,9 @@ function flightComparisons(){
       'Xijie Huang 的飞控每秒读取 100 次状态和两道门的信息。遇到同一阵风，一架飞机重算四路油门，另一架按原样放指令。')+'</p>'+
     '<p>'+link('control=drone&amp;policy=live&amp;seed=250000#kori-locomotion','LSY Drone Racing')+' '+
     tr('Watch the pilot correct its route when a gate moves.','看第二扇门偏离地图后，飞控怎样修正航线。')+'</p>'+
-    '<p>'+link('q4At=2687&amp;q4Cam=slot#q4flight','Q4')+' '+
-    tr('Inspect the 2.929 mm gap between the drone and a tilted gate.','从侧面观察机身与斜门之间 2.929 毫米的间隙。')+'</p></section>';
+    '<p>'+link('q4Mode=slit&amp;q4At=2193&amp;q4Cam=slot#q4flight',tr('Q4 · 94 mm slit','Q4 · 94 毫米横缝'))+' · '+
+    link('q4Mode=slit-tight&amp;q4At=5313&amp;q4Cam=slot#q4flight',tr('93 mm slit','93 毫米横缝'))+' '+
+    tr('The same controller clears the first gap by 0.401 mm and clips the second frame.','同一飞控在第一种开口里只剩 0.401 毫米净空，第二种就会擦到门框。')+'</p></section>';
 }
 function studyLink(e){
   if(e.id==='kori')return '<a class="notes-run" href="'+guideHref('experiments')+'">'+tr('Browse 39 tasks ↗','浏览 39 项任务 ↗')+'</a>';

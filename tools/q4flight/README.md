@@ -4,6 +4,10 @@
 
 [作者的四旋翼程序][repo]一圈飞行 24 秒，穿过 16 道斜门，同时横滚 101 周。[校正程序][tune]用每道门处测得的机体包络偏差，反复调整六个加速度系数。飞控每毫秒读取仿真位姿和速度，门框始终固定。
 
+[Eight additional Q4 flights](../q4-acro/README.md) share this selector. A 94 mm slit in a straight run and a 94 mm opening on the rolling circuit have different controllers, orientations and initial conditions.
+
+[八项单独飞行动作](../q4-acro/README.md)共用同一菜单。直线航道的 94 毫米横缝和环形赛道的 94 毫米开口采用不同飞控、角度和初始条件。
+
 ## Try the comparison / 亲自对照
 
 - Open `#q4flight`. Select gate 1 to integrate to its scheduled time. While paused, choose **No trim** or **94 mm**. Each change restarts the physical model, applies the selected perturbation and runs to the requested millisecond or the first contact. The controller settles a separate aircraft for two laps to obtain each flying start. A matched seed keeps the same additive perturbation. Changing the coefficients also changes the settled state.
@@ -82,7 +86,7 @@ git init -q source
 git -C source remote add origin https://github.com/ZHT1235456/heuristic-quadcopter.git
 PIN=78d38702f68c53f734c1dc8f324e39b186f12b88
 git -C source fetch --filter=blob:none --depth=1 origin "$PIN"
-git -C source checkout "$PIN" -- src/sim tests/audit.mjs tests/verify-circuit.mjs scripts/tune-circuit.mjs reports/circuit.json reports/circuit-tuning.json
+git -C source checkout "$PIN" -- src/sim tests/audit.mjs tests/verify-circuit.mjs tests/verify-mujoco.mjs scripts/tune-circuit.mjs reports/mujoco.json reports/circuit.json reports/circuit-tuning.json
 npm install --ignore-scripts --no-audit --no-fund --no-save three@0.188.0 @mujoco/mujoco@4.2.0 playwright-core@1.56.1
 python3 -m venv .venv
 .venv/bin/python -m pip install 'mujoco==4.2.0'
@@ -103,9 +107,9 @@ The browser tests use a new headless profile and one worker. The default source 
 
 ## Source and terms / 来源与许可
 
-The pinned [repository][repo] lists third-party notices. We found no root redistribution grant for its original code. The page retrieves 13 files on demand from the pinned GitHub URLs or the same revision on jsDelivr, verifies each SHA-256 before importing it, erases TypeScript types and adds observable generator variants. The original view shows the verified files. Command-line output goes to memory during checks. The adapters leave the controller and physical equations in those files. Geometry in the viewer is newly constructed from measured dimensions and the original runtime’s shape descriptions. No upstream source, flight records, desktop assets or video are bundled as runtime inputs.
+The pinned [repository][repo] lists third-party notices. We found no root redistribution grant for its original code. The page retrieves 14 files on demand from the pinned GitHub URLs or the same revision on jsDelivr, verifies each SHA-256 before importing it, erases TypeScript types and adds observable generator variants. The original view shows the verified files. Command-line output goes to memory during checks. The adapters leave the controller and physical equations in those files. Geometry in the viewer is newly constructed from measured dimensions and the original runtime’s shape descriptions. No upstream source, flight records, desktop assets or video are bundled as runtime inputs.
 
-[固定版本][repo]列出第三方许可，未见作者程序的根目录再分发授权。页面按需从固定 GitHub 地址或同一提交的 jsDelivr 读取 13 个源文件，逐一核验 SHA-256，再去除类型并加入可停顿的执行分支。原文面板显示已核验文本。批量测试将原命令行的文件输出改存内存，控制与动力学公式均取自原文件。展示几何依据尺寸和运行时给出的碰撞体自建。运行包未内置作者源码、飞行记录、桌面素材或视频。
+[固定版本][repo]列出第三方许可，未见作者程序的根目录再分发授权。页面按需从固定 GitHub 地址或同一提交的 jsDelivr 读取 14 个源文件，逐一核验 SHA-256，再去除类型并加入可停顿的执行分支。原文面板显示已核验文本。批量测试将原命令行的文件输出改存内存，控制与动力学公式均取自原文件。展示几何依据尺寸和运行时给出的碰撞体自建。运行包未内置作者源码、飞行记录、桌面素材或视频。
 
 The [Three.js r188 math subset](../../docs/lab/q4flight/math188.js) keeps its [MIT notice](../../docs/lab/q4flight/THREE-LICENSE.txt). The site’s shared MuJoCo binary uses the [Apache-2.0 license](../../docs/lab/vendor/mujoco-LICENSE.txt) and the upstream [third-party notices][third]. To rebuild the math module in the same scratch installation, run the following after the comparisons.
 

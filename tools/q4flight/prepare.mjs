@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 
 const root=resolve(process.argv[2]), pin='78d38702f68c53f734c1dc8f324e39b186f12b88';
 const paths=['airframe','course','circuit','controller','gate','slot','slit','ring-check','flight','mujoco'].map(k=>'src/sim/'+k+'.ts')
-  .concat('tests/audit.mjs','scripts/tune-circuit.mjs','tests/verify-circuit.mjs');
+  .concat('tests/audit.mjs','scripts/tune-circuit.mjs','tests/verify-circuit.mjs','tests/verify-mujoco.mjs');
 const files={};
 for(const path of paths){
   const data=readFileSync(resolve(root,path));

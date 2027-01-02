@@ -1,0 +1,705 @@
+{
+  "browser": "159.0.8154.113",
+  "source": "public HTTPS",
+  "widths": [
+    {
+      "language": "en",
+      "width": 1440,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 1440,
+      "frame": [
+        682,
+        338
+      ],
+      "buffer": [
+        682,
+        338
+      ]
+    },
+    {
+      "language": "en",
+      "width": 1024,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 1024,
+      "frame": [
+        495,
+        323
+      ],
+      "buffer": [
+        495,
+        323
+      ]
+    },
+    {
+      "language": "en",
+      "width": 830,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 830,
+      "frame": [
+        401,
+        323
+      ],
+      "buffer": [
+        401,
+        323
+      ]
+    },
+    {
+      "language": "en",
+      "width": 768,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 768,
+      "frame": [
+        699,
+        383
+      ],
+      "buffer": [
+        699,
+        383
+      ]
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 390,
+      "frame": [
+        355,
+        277
+      ],
+      "buffer": [
+        355,
+        277
+      ]
+    },
+    {
+      "language": "en",
+      "width": 375,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 375,
+      "frame": [
+        341,
+        277
+      ],
+      "buffer": [
+        341,
+        277
+      ]
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 320,
+      "frame": [
+        293,
+        277
+      ],
+      "buffer": [
+        293,
+        277
+      ]
+    },
+    {
+      "language": "zh",
+      "width": 1440,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 1440,
+      "frame": [
+        682,
+        338
+      ],
+      "buffer": [
+        682,
+        338
+      ]
+    },
+    {
+      "language": "zh",
+      "width": 1024,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 1024,
+      "frame": [
+        495,
+        323
+      ],
+      "buffer": [
+        495,
+        323
+      ]
+    },
+    {
+      "language": "zh",
+      "width": 830,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 830,
+      "frame": [
+        401,
+        323
+      ],
+      "buffer": [
+        401,
+        323
+      ]
+    },
+    {
+      "language": "zh",
+      "width": 768,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 768,
+      "frame": [
+        699,
+        383
+      ],
+      "buffer": [
+        699,
+        383
+      ]
+    },
+    {
+      "language": "zh",
+      "width": 390,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 390,
+      "frame": [
+        355,
+        277
+      ],
+      "buffer": [
+        355,
+        277
+      ]
+    },
+    {
+      "language": "zh",
+      "width": 375,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 375,
+      "frame": [
+        341,
+        277
+      ],
+      "buffer": [
+        341,
+        277
+      ]
+    },
+    {
+      "language": "zh",
+      "width": 320,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 320,
+      "frame": [
+        293,
+        277
+      ],
+      "buffer": [
+        293,
+        277
+      ]
+    },
+    {
+      "language": "inverted",
+      "width": 1440,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 1440,
+      "frame": [
+        682,
+        338
+      ],
+      "buffer": [
+        682,
+        338
+      ]
+    },
+    {
+      "language": "inverted",
+      "width": 1024,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 1024,
+      "frame": [
+        495,
+        323
+      ],
+      "buffer": [
+        495,
+        323
+      ]
+    },
+    {
+      "language": "inverted",
+      "width": 830,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 830,
+      "frame": [
+        401,
+        323
+      ],
+      "buffer": [
+        401,
+        323
+      ]
+    },
+    {
+      "language": "inverted",
+      "width": 768,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 768,
+      "frame": [
+        699,
+        383
+      ],
+      "buffer": [
+        699,
+        383
+      ]
+    },
+    {
+      "language": "inverted",
+      "width": 390,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 390,
+      "frame": [
+        355,
+        277
+      ],
+      "buffer": [
+        355,
+        277
+      ]
+    },
+    {
+      "language": "inverted",
+      "width": 375,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 375,
+      "frame": [
+        341,
+        277
+      ],
+      "buffer": [
+        341,
+        277
+      ]
+    },
+    {
+      "language": "inverted",
+      "width": 320,
+      "overflow": [],
+      "overlap": false,
+      "badLabels": false,
+      "screen": 320,
+      "frame": [
+        293,
+        277
+      ],
+      "buffer": [
+        293,
+        277
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "name": "trim lift",
+      "ms": 1561,
+      "gates": 0,
+      "outcome": "",
+      "stop": "p59",
+      "active": "h80",
+      "gap": "To gate 6.49 m"
+    },
+    {
+      "name": "slit landmark",
+      "ms": 2193,
+      "gates": 0,
+      "outcome": "",
+      "stop": "p59",
+      "active": "m128",
+      "gap": "Min 0.401 mm −"
+    },
+    {
+      "name": "slit nominal",
+      "ms": 5313,
+      "gates": 1,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Min 0.401 mm +"
+    },
+    {
+      "name": "slit seed 905",
+      "ms": 5313,
+      "gates": 1,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Min 0.398 mm +"
+    },
+    {
+      "name": "slit contact",
+      "ms": 2180.0000000001514,
+      "gates": 0,
+      "outcome": "contact",
+      "stop": "m137",
+      "active": "m137",
+      "gap": "Contact 2180.00 ms −"
+    },
+    {
+      "name": "slit preceding tick",
+      "ms": 2179,
+      "gates": 0,
+      "outcome": "",
+      "stop": "p59",
+      "active": "h38",
+      "gap": "Min 2.642 mm +"
+    },
+    {
+      "name": "slit impact again",
+      "ms": 2180.0000000001514,
+      "gates": 0,
+      "outcome": "contact",
+      "stop": "m137",
+      "active": "m137",
+      "gap": "Contact 2180.00 ms −"
+    },
+    {
+      "name": "slit normal opening",
+      "ms": 2180,
+      "gates": 0,
+      "outcome": "",
+      "stop": "p59",
+      "active": "m128",
+      "gap": "Min 0.473 mm +"
+    },
+    {
+      "name": "slot landmark",
+      "ms": 1754,
+      "gates": 0,
+      "outcome": "",
+      "stop": "p59",
+      "active": "m128",
+      "gap": "Min 0.293 mm −"
+    },
+    {
+      "name": "slot nominal",
+      "ms": 4670,
+      "gates": 1,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Min 0.293 mm +"
+    },
+    {
+      "name": "slot seed 628",
+      "ms": 4670,
+      "gates": 1,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Min 0.271 mm +"
+    },
+    {
+      "name": "slot contact",
+      "ms": 1753.7500000001694,
+      "gates": 0,
+      "outcome": "contact",
+      "stop": "m137",
+      "active": "m137",
+      "gap": "Contact 1753.75 ms −"
+    },
+    {
+      "name": "slot preceding tick",
+      "ms": 1753,
+      "gates": 0,
+      "outcome": "",
+      "stop": "p59",
+      "active": "m128",
+      "gap": "Min 3.073 mm +"
+    },
+    {
+      "name": "slot impact again",
+      "ms": 1753.7500000001694,
+      "gates": 0,
+      "outcome": "contact",
+      "stop": "m137",
+      "active": "m137",
+      "gap": "Contact 1753.75 ms −"
+    },
+    {
+      "name": "slot normal opening",
+      "ms": 1754,
+      "gates": 0,
+      "outcome": "",
+      "stop": "p59",
+      "active": "m128",
+      "gap": "Min 0.293 mm +"
+    },
+    {
+      "name": "gate landmark",
+      "ms": 1438,
+      "gates": 1,
+      "outcome": "",
+      "stop": "p59",
+      "active": "m128",
+      "gap": "Min 0.500 mm −"
+    },
+    {
+      "name": "gate nominal",
+      "ms": 3580,
+      "gates": 1,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Min 0.500 mm +"
+    },
+    {
+      "name": "gate seed 817",
+      "ms": 3580,
+      "gates": 1,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Min 0.393 mm +"
+    },
+    {
+      "name": "gate contact",
+      "ms": 1329.2500000000275,
+      "gates": 0,
+      "outcome": "contact",
+      "stop": "m137",
+      "active": "m137",
+      "gap": "Contact 1329.25 ms −"
+    },
+    {
+      "name": "gate preceding tick",
+      "ms": 1329,
+      "gates": 0,
+      "outcome": "",
+      "stop": "p59",
+      "active": "m128",
+      "gap": "Min 0.034 mm +"
+    },
+    {
+      "name": "gate impact again",
+      "ms": 1329.2500000000275,
+      "gates": 0,
+      "outcome": "contact",
+      "stop": "m137",
+      "active": "m137",
+      "gap": "Contact 1329.25 ms −"
+    },
+    {
+      "name": "gate normal opening",
+      "ms": 1330,
+      "gates": 0,
+      "outcome": "",
+      "stop": "p59",
+      "active": "m128",
+      "gap": "Min 0.503 mm +"
+    },
+    {
+      "name": "inverted landmark",
+      "ms": 2930,
+      "gates": 0,
+      "outcome": "",
+      "stop": "p59",
+      "active": "f83",
+      "gap": "Vertical 0.00 m/s"
+    },
+    {
+      "name": "inverted nominal",
+      "ms": 7030,
+      "gates": 0,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Inverted 1.14 m"
+    },
+    {
+      "name": "inverted seed 5",
+      "ms": 7030,
+      "gates": 0,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Inverted 1.14 m"
+    },
+    {
+      "name": "forwardRoll landmark",
+      "ms": 1825,
+      "gates": 0,
+      "outcome": "",
+      "stop": "p59",
+      "active": "f54",
+      "gap": "Vertical 0.05 m/s"
+    },
+    {
+      "name": "forwardRoll nominal",
+      "ms": 4540,
+      "gates": 0,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Roll 2.47 m"
+    },
+    {
+      "name": "forwardRoll seed 6",
+      "ms": 4540,
+      "gates": 0,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Roll 2.47 m"
+    },
+    {
+      "name": "front landmark",
+      "ms": 725,
+      "gates": 0,
+      "outcome": "",
+      "stop": "p59",
+      "active": "f54",
+      "gap": "Vertical 0.04 m/s"
+    },
+    {
+      "name": "front nominal",
+      "ms": 2620,
+      "gates": 0,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Vertical 0.00 m/s"
+    },
+    {
+      "name": "front seed 7",
+      "ms": 2620,
+      "gates": 0,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Vertical 0.00 m/s"
+    },
+    {
+      "name": "back landmark",
+      "ms": 725,
+      "gates": 0,
+      "outcome": "",
+      "stop": "p59",
+      "active": "f54",
+      "gap": "Vertical 0.04 m/s"
+    },
+    {
+      "name": "back nominal",
+      "ms": 2620,
+      "gates": 0,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Vertical 0.00 m/s"
+    },
+    {
+      "name": "back seed 8",
+      "ms": 2620,
+      "gates": 0,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Vertical 0.00 m/s"
+    },
+    {
+      "name": "roll landmark",
+      "ms": 725,
+      "gates": 0,
+      "outcome": "",
+      "stop": "p59",
+      "active": "f54",
+      "gap": "Vertical 0.05 m/s"
+    },
+    {
+      "name": "roll nominal",
+      "ms": 2620,
+      "gates": 0,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Vertical 0.00 m/s"
+    },
+    {
+      "name": "roll seed 9",
+      "ms": 2620,
+      "gates": 0,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Vertical 0.00 m/s"
+    },
+    {
+      "name": "original circuit",
+      "ms": 2687,
+      "gates": 2,
+      "outcome": "",
+      "stop": "c102",
+      "active": "m128",
+      "gap": "G2 · 2.929 mm −"
+    },
+    {
+      "name": "continuous front flip",
+      "ms": 2620,
+      "gates": 0,
+      "outcome": "pass",
+      "stop": "j26",
+      "active": "j26",
+      "gap": "Vertical 0.00 m/s"
+    },
+    {
+      "name": "continuous contact",
+      "ms": 2180.0000000001514,
+      "gates": 0,
+      "outcome": "contact",
+      "stop": "m137",
+      "active": "m137",
+      "gap": "Contact 2180.00 ms −"
+    }
+  ],
+  "digestMismatchBlocked": true
+}

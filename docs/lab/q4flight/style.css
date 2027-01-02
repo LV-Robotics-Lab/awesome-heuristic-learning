@@ -147,3 +147,44 @@
  .q4 .stage-head .q4-seed{flex:0 0 68px;width:68px;min-width:68px;max-width:68px;padding-right:12px}
  .q4 .stage-head .pool-scene{flex:1}
 }
+
+/* The same strip lets readers seek a stage in a standalone maneuver. */
+.q4 .q4-gates{grid-template-columns:repeat(var(--stages,16),minmax(0,1fr));container-type:inline-size}
+.q4 .q4-gates button[hidden]{display:none}
+.q4 .q4-gates button i{font-style:normal;display:none}
+.q4 .q4-gates button span{font:500 11px/1.2 system-ui,sans-serif}
+.q4[data-outcome=pass] .q4-bottom span{color:#b1ffe7;border-color:#76e1c6;background:#143833e8}
+.q4[data-outcome=check] .q4-bottom span{color:#ffd79b;border-color:#ce985b;background:#382413e8}
+.q4 .q4-mode optgroup{font-weight:600}
+.q4 .q4-mode option{font-weight:400}
+.q4 .q4-hud{max-width:calc(100% - 205px)}
+.q4 .q4-hud span{white-space:nowrap}
+@container (max-width:490px){
+ .q4 .q4-gates button span{font-size:10px}
+ .q4[data-exercise=inverted] .q4-gates button span{display:none}
+ .q4[data-exercise=inverted] .q4-gates button i{display:inline}
+}
+@container (max-width:380px){
+ .q4 .q4-gates:has([data-gate="8"]:not([hidden])) button span{display:none}
+ .q4 .q4-gates:has([data-gate="8"]:not([hidden])) button i{display:inline}
+}
+@media(max-width:525px){
+ .q4 .q4-hud{max-width:calc(100% - 160px)}
+ .q4 .q4-hud span{font-size:10px}
+ .q4 .q4-gates button span{font-size:10px}
+}
+@media(max-width:390px){
+ .q4 .q4-actions button{padding-inline:4px;font-size:10.5px}
+ .q4 .q4-actions{gap:4px;padding-inline:5px}
+}
+
+.q4 .q4-plan{margin:10px 0 2px;border:1px solid #43534f;border-radius:7px;padding:7px 10px;font-size:13px}
+.q4 .q4-plan summary{font-weight:600;cursor:pointer;color:#a9e8cf}
+.q4 .q4-plan-scroll{overflow-x:auto;scrollbar-width:thin;max-width:100%;margin:4px 0 8px}
+.q4 .q4-plan table{min-width:100%;white-space:nowrap;border-spacing:0;font:11.5px/1.3 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.q4 .q4-plan th,.q4 .q4-plan td{padding:4px 6px;text-align:right}
+.q4 .q4-plan th{color:#b3c9bf;font-weight:500}
+.q4 .q4-plan tbody tr:nth-child(odd){background:#ffffff08}
+.q4 .q4-plan tbody tr:last-child{background:#30554b65;color:#b8f7d8}
+.q4 .q4-plan .q4-miss{color:#ffe1c6}
+.q4 .rv-guide section>code{white-space:pre-wrap;overflow-wrap:anywhere}

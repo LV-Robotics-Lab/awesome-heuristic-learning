@@ -1,7 +1,9 @@
-import {repo,sha,files} from './pins.js';
+import {acroHooks} from './acro-hooks.js';
+import {acceptance} from './acceptance.js';
+import {repo,sha,files} from './pins.js?v=acro1';
 import {verified} from '../upstream.js';
 import {instrumentAudit} from './audit.js';
-import {attach} from './observe.js';
+import {attach} from './observe.js?v=acro1';
 
 const github='https://raw.githubusercontent.com/'+repo+'/'+sha+'/';
 const mirror='https://cdn.jsdelivr.net/gh/'+repo+'@'+sha+'/';
@@ -51,7 +53,7 @@ export async function load(progress,withAudit=false,fast=false){
   function make(path){
     if(Object.hasOwn(urls,path))return urls[path];
     const clean=untype(path,sources[path]);
-    const observed=attach(path,clean);
+    const observed=acceptance(path,acroHooks(path,attach(path,clean)));
     const code=instrumentAudit(path,observed,fast).replace(/\bfrom\s*'([^']+)'/g,
       (_,spec)=>"from '"+resolve(path,spec)+"'");
     const url=jsURL(code+'\n//# sourceURL=q4/'+path+'\n');
@@ -64,6 +66,6 @@ export async function load(progress,withAudit=false,fast=false){
   ]);
   if(physics.version!=='4.2.0')throw Error('Expected MuJoCo 4.2.0');
   return {sources,air,course,policy,physics,frame,errors,flight,check,
-    tune:()=>read(tests[0]),verify:()=>read(tests[1]),
+    acro:()=>read('tests/verify-mujoco.mjs'),tune:()=>read(tests[0]),verify:()=>read(tests[1]),
     close(){for(const u of generated)URL.revokeObjectURL(u)}};
 }

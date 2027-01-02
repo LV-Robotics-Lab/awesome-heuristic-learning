@@ -33,7 +33,7 @@ export function sceneMenu(id,search,t,svg){
   const trial=picked[0];
   const labels={
     x2:t('Tracking','动作跟踪'),
-    chairs:t('Rocket Chairs','火箭抢位'),drone:t('LSY · racing','LSY · 竞速'),'flight-lab':t('QuadRace','四旋翼竞速'),'flight-nav':t('Drone navigation','无人机导航'),'reflex-forge':t('Cargo drone','吊运无人机'),skydio:t('X2 flips','X2 前翻'),q4flight:t('Q4 · tilted gates','Q4 · 斜门穿越'),
+    chairs:t('Rocket Chairs','火箭抢位'),drone:t('LSY · racing','LSY · 竞速'),'flight-lab':t('QuadRace','四旋翼竞速'),'flight-nav':t('Drone navigation','无人机导航'),'reflex-forge':t('Cargo drone','吊运无人机'),skydio:t('X2 flips','X2 前翻'),q4flight:t('Q4 · flight','Q4 · 特技飞行'),
     'kori-quad':t('Quadruped','四足奔跑'),
     backflip:t('Backflip','后空翻'),hopper:t('Hopper','单腿跳'),walker:t('Walker2d','双足走'),pusher:t('Pusher','推圆盘'),
     humanoid:t('Humanoid','人形奔跑'),stand:t('Stand up','起身站稳'),

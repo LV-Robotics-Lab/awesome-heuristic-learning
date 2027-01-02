@@ -1,8 +1,10 @@
 import {mountFrame,tag} from '../program-view/view.js?v=survey4';
 import {drawLens} from './lens.js';
-import {editor} from './editor.js';
-import {createScene} from './scene.js';
-import {repo,sha} from './pins.js';
+import {editor} from './editor.js?v=acro1';
+import {createScene} from './scene.js?v=acro1';
+import {extraModes,shortMode,pick,landmark,optionFor,controls as panelControls,slowPhase} from './acro-view.js';
+import {through} from './acro.js';
+import {repo,sha} from './pins.js?v=acro1';
 
 const text=(node,s)=>{if(node.textContent!==s)node.textContent=s};
 const options=list=>list.map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
@@ -10,12 +12,12 @@ const format=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):'—';
 const rates=[.1,.25,.5,1,2,4];
 
 function layout(t,menu,svg){
-  const mode=options([['tuned',t('Tuned · 120 mm','校正 · 120 mm')],['zero',t('No trim · 120 mm','无补偿 · 120 mm')],
-    ['tight',t('Tuned · 94 mm','校正 · 94 mm')]]);
+  const mode='<optgroup label="'+t('Circular course','环形赛道')+'">'+options([['tuned',t('Tuned · 120 mm','校正 · 120 mm')],['zero',t('No trim · 120 mm','无补偿 · 120 mm')],
+    ['tight',t('Tuned · 94 mm','校正 · 94 mm')]])+'</optgroup>'+extraModes(t);
   const views=options([['follow',t('Follow','跟随')],['slot',t('Gate axis','正对门框')],['ring',t('Whole track','俯瞰环线')]]);
   return {
-    id:'q4',style:new URL('./style.css',import.meta.url),link:'https://github.com/'+repo+'/tree/'+sha,
-    top:menu+'<select class="q4-mode" aria-label="'+t('Controller and gate height','控制器与开口高度')+'">'+mode+'</select>'+
+    id:'q4',style:new URL('./style.css?v=acro1',import.meta.url),link:'https://github.com/'+repo+'/tree/'+sha,
+    top:menu+'<select class="q4-mode" aria-label="'+t('Flight maneuver or circuit','飞行动作或环形赛道')+'">'+mode+'</select>'+
       '<select class="q4-seed" aria-label="'+t('Initial perturbation','初始扰动')+'"><option value="">'+t('Nominal','标称')+'</option>'+
       Array.from({length:64},(_,i)=>'<option value="'+i+'">'+t('Seed ','种子 ')+i+'</option>').join('')+'</select>'+
       '<output class="elapsed"></output>',
@@ -54,21 +56,29 @@ export function mount(args){
   const comfort=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const select=(el,v)=>{if([...el.options].some(o=>o.value===v))el.value=v};
   const compact=matchMedia('(max-width: 400px)');
+  function seedMenu(){
+    const count=through(pick(mode.value).mode)?1024:64;
+    if(seed.options.length===count+1)return;
+    const old=seed.value;
+    seed.innerHTML='<option value="">'+t('Nominal','标称')+'</option>'+Array.from({length:count},(_,i)=>
+      '<option value="'+i+'">'+t('Seed ','种子 ')+i+'</option>').join('');
+    select(seed,old);
+  }
   function shortMenu(){
     const mini=compact.matches&&t(true,false);
     const save=(o,short)=>{
       o.title=o.title||o.text;
       o.text=mini?short:o.title;
     };
-    save($('.pool-scene select').selectedOptions[0],'Q4 · gates');
-    for(const [j,o] of Array.from(mode.options).entries())save(o,['Trim 120','Zero 120','Trim 94','Trial 2','Trial 3','Trial 4'][j]);
+    save($('.pool-scene select').selectedOptions[0],'Q4 flight');
+    for(const [j,o] of Array.from(mode.options).entries())save(o,['Trim 120','Zero 120','Trim 94'][j]||(/fit/.test(o.value)?'Trial '+(+o.value.slice(3)+1):shortMode(o.value)));
     for(const [j,o] of Array.from(seed.options).entries())save(o,j?'#'+(j-1):'Base');
   }
   shortMenu();compact.addEventListener('change',shortMenu,{signal});
   const initialMode=params.get('q4Mode');
-  select(mode,initialMode);select(seed,params.get('q4Seed'));select(camera,params.get('q4Cam'));
+  select(mode,initialMode);seedMenu();shortMenu();select(seed,params.get('q4Seed'));select(camera,params.get('q4Cam'));
   const at=params.has('q4At')?Math.max(0,Math.min(24000,Math.round(Number(params.get('q4At'))||0))):null;
-  const config=()=>({mode:mode.value,seed:seed.value===''?null:Number(seed.value)});
+  const config=()=>({...pick(mode.value),seed:seed.value===''?null:Number(seed.value)});
   const url=entries=>{
     const target=new URL(location.href);
     for(const [k,v] of Object.entries(entries)){
@@ -88,7 +98,8 @@ export function mount(args){
   text($('.step span'),t('Step line','逐行'));
   seek.min=0;seek.max=24000;seek.step=1;
   rate.innerHTML=options([['line',t('Line','逐行')],...rates.map(r=>[r,r+'×'])]);rate.value='1';
-  const worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+  const exercises=panelControls(panel,t);
+  const worker=new Worker(new URL('./worker.js?v=acro1',import.meta.url),{type:'module'});
   let world,code,state,shape,result,viewIndex=-1,ready=false,playing=false,failed=false;
   let useLens=camera.value==='slot',lensRecord,manualLens=false;
   const resize=new ResizeObserver(()=>{if(lensRecord&&!lens.hidden)drawLens($('.q4-lens canvas'),shape,lensRecord)});
@@ -106,6 +117,7 @@ export function mount(args){
     bench.classList.toggle('playing',playing);
     const modal=!report.hidden;
     for(const b of controls)b.disabled=!ready||modal;
+    gap.disabled=!ready||modal||!gap.title;
     prev.disabled=!ready||modal||(!state.k&&!state.trace.ops.length);
     step.disabled=more.disabled=end.disabled=!ready||modal||!!done;
     expand.setAttribute('aria-label',bench.classList.contains('expanded')?t('Collapse','收起'):t('Expand','放大'));
@@ -121,6 +133,7 @@ export function mount(args){
     tag(wait,'small','',e.message||String(e));const b=tag(wait,'button','',t('Retry','重试'));b.onclick=()=>location.reload();
   }
   function isSlow(ms){
+    if(shape.acro)return slow.getAttribute('aria-pressed')==='true'&&slowPhase(shape,ms);
     const {lead,sector}=shape;
     return slow.getAttribute('aria-pressed')==='true'&&Math.abs(ms-lead-Math.round((ms-lead)/sector)*sector)<120;
   }
@@ -131,7 +144,7 @@ export function mount(args){
     const ms=frame.ms,valid=cross.filter(h=>h.ms<=ms+1e-6);
     const contact=endOfTick&&state.contact;
     const verdict=endOfTick&&state.verdict;
-    const i=Math.min(15,valid.length-(valid.length&&ms-valid.at(-1).ms<125?1:0));
+    const i=shape.acro?0:Math.min(15,valid.length-(valid.length&&ms-valid.at(-1).ms<125?1:0));
     const g=shape.gates[i];
     const gaps=trace.prior.slice();
     for(let j=0;j<=viewIndex;j++){
@@ -143,9 +156,9 @@ export function mount(args){
     const record=near||best;
     bench.dataset.tick=String(state.k);bench.dataset.time=String(ms);bench.dataset.line=event?.key||'';
     bench.dataset.gateId=String(i+1);bench.dataset.passes=String(valid.length);
-    bench.dataset.outcome=contact?'contact':verdict?.goal?'lap':verdict?'check':'';
+    bench.dataset.outcome=contact?'contact':verdict?.goal?(shape.acro?'pass':'lap'):verdict?'check':'';
     bench.dataset.view=String(viewIndex);
-    gateKeys.forEach((b,n)=>{
+    if(!shape.acro)gateKeys.forEach((b,n)=>{
       b.classList.toggle('q4-through',n<valid.length);
       b.classList.toggle('q4-next',n===i);
       b.classList.toggle('q4-strike',!!contact&&n===i);
@@ -153,20 +166,23 @@ export function mount(args){
       b.setAttribute('aria-label',b.title);
     });
     text($('.elapsed'),format(ms/1000,3)+' s');
-    text($('.rv-count'),format(ms/1000,contact||frame.live?5:3)+' / 24 s');
+    text($('.rv-count'),format(ms/1000,contact||frame.live?5:3)+' / '+shape.duration/1000+' s');
     seek.value=Math.round(ms);
-    text($('.q4-door'),t('Gate ','门 ')+String(i+1).padStart(2,'0')+' · '+g.tilt+'°');
-    text($('.q4-roll'),format(frame.turns,2)+t(' rolls',' 圈')+' · '+format(Math.hypot(...frame.v))+' m/s');
-    text($('.q4-speed'),'ωz '+format(frame.w[2]*180/Math.PI,0)+'°/s'+(playing&&isSlow(ms)&&rate.value!=='line'?t(' · slow',' · 慢放'):''));
+    const hasPair=!!record?.segment;
+    const showLens=hasPair&&((contact&&!manualLens)||useLens&&(manualLens||!!near||!!verdict));
+    const act=shape.acro?exercises.draw(shape,state,ms,contact,verdict,valid,frame,record,showLens,trace.ops[0]?.value?.[0]):null;
+    text($('.q4-door'),act?act.door:t('Gate ','门 ')+String(i+1).padStart(2,'0')+' · '+g.tilt+'°');
+    text($('.q4-roll'),act?act.angle:format(frame.turns,2)+t(' rolls',' 圈')+' · '+format(Math.hypot(...frame.v))+' m/s');
+    text($('.q4-speed'),(act?.rate||'ωz ')+format(frame.w[act?.axis??2]*180/Math.PI,0)+'°/s'+(playing&&isSlow(ms)&&rate.value!=='line'?t(' · slow',' · 慢放'):''));
     const name=n=>n==='chassis'?t('body','机身'):n.startsWith('disc')?t('rotor ','桨 ')+(Number(n.slice(4))+1):
+      n==='post-1'?t('post −','立柱 −'):n==='post1'?t('post +','立柱 +'):
+      n==='rail1'?t('top','上沿'):n==='rail-1'?t('bottom','下沿'):
       n.includes('upper')?t('top','上沿'):n.includes('lower')?t('bottom','下沿'):n.split('_').at(-1);
     const pair=p=>p.map(name).join(' × ');
     const finished=verdict?.goal?t('Lap clear','全圈无接触'):t('Check lap','核验全圈');
-    text($('.q4-status'),contact?pair(contact.pair):verdict?finished+' · '+valid.length+'/16':valid.length+'/16 · '+
+    text($('.q4-status'),contact?pair(contact.pair):act?act.status:verdict?finished+' · '+valid.length+'/16':valid.length+'/16 · '+
       (Math.abs(ms-(shape.lead+i*shape.sector))<=126?t('Aligning','对齐门框'):t('Rolling','横滚中')));
-    const hasPair=!!record?.segment;
-    const showLens=hasPair&&((contact&&!manualLens)||useLens&&(manualLens||!!near||!!verdict));
-    text(gap,(contact?t('Contact ','接触 ')+format(contact.ms,2)+' ms':
+    text(gap,act&&!contact?act.info:(contact?t('Contact ','接触 ')+format(contact.ms,2)+' ms':
       record?(near?t('G','门 ')+(i+1):t('Lap min','全程最小'))+' · '+format(record.mm,3)+' mm':
         t('Opening ','开口 ')+format(shape.height*1000,0)+' mm')+(hasPair?(showLens?' −':' +'):''));
     gap.disabled=!hasPair;gap.setAttribute('aria-pressed',String(showLens));
@@ -186,6 +202,7 @@ export function mount(args){
     for(let j=0;j<=viewIndex;j++){
       const {key,value:v}=trace.ops[j];
       if(key==='c98')cmd[v[0]]=v[v[0]+1];
+      if(key==='a112'||key==='p58')cmd=v.slice();
     }
     if(event){
       const {key,value:v}=event,n=Number(key.slice(1));
@@ -201,7 +218,7 @@ export function mount(args){
     });
     const path=state.path.filter((_,idx)=>idx!==state.path.length-1||ms+1e-6>=state.k);
     world.draw({frame,gate:i,passed:valid.length,record:near,collision:contact,path});
-    code.draw(state,viewIndex,manual);
+    code.draw(state,viewIndex,manual,shape.plan);
     refresh();
   }
   function openFit(){
@@ -235,8 +252,13 @@ export function mount(args){
         if(!mode.querySelector('[value="fit1"]'))for(let j=1;j<=3;j++)mode.add(new Option(t('Trial ','第 ')+(j+1)+t(' · raw',' 轮原值'),'fit'+j));
         shortMenu();
       }
-      if(!queued)mode.value=state.scenario.mode;
-      if(d.geometry)shape=d.geometry;
+      if(!queued)mode.value=optionFor(state.scenario);
+      if(d.geometry){
+        shape=d.geometry;
+        exercises.setUp(shape,state.scenario);
+        if(!queued&&d.state.scenario.seed!==undefined)seed.value=String(d.state.scenario.seed??'');
+        if(!queued&&Number(new URL(location).searchParams.get('q4At'))>shape.duration)url({q4At:shape.duration});
+      }
       if(!ready){
         world=createScene($('.q4-sky canvas'),shape,signal);world.camera(camera.value);world.hull(useLens);hull.setAttribute('aria-pressed',String(useLens));
         code=editor(args,d.sources,inspect,halt);
@@ -260,7 +282,7 @@ export function mount(args){
         const n=byLine?1:Math.floor(credit);credit-=n;
         if(viewIndex<state.trace.ops.length-1){viewIndex++;draw(true)}
         else if(byLine)send({op:'line'},null,true);
-        else send({op:'seek',ms:Math.min(24000,state.k+n)});
+        else send({op:'seek',ms:Math.min(shape.duration,state.k+n)});
       }
     }
     if(playing)timer=requestAnimationFrame(frame);
@@ -275,7 +297,8 @@ export function mount(args){
   function load(auto,target=null){
     halt();code?.live();
     manualLens=false;useLens=camera.value==='slot';
-    const preset=config();url({q4Mode:preset.mode==='tuned'?null:preset.mode,q4Seed:preset.seed,q4At:target});
+    world.hull(useLens);hull.setAttribute('aria-pressed',String(useLens));
+    const preset=config();url({q4Mode:preset.mode==='tuned'?null:optionFor(preset),q4Seed:preset.seed,q4At:target});
     send({op:'reset',config:preset,ms:target},auto?run:null);
   }
   function to(ms){halt();code.live();url({q4At:ms});send({op:'seek',ms})}
@@ -287,7 +310,9 @@ export function mount(args){
   function toggle(el){const on=el.getAttribute('aria-pressed')!=='true';el.setAttribute('aria-pressed',String(on));return on}
   mode.onchange=seed.onchange=()=>{
     const ms=Number(bench.dataset.time);
-    const keep=!playing&&ms>0;
+    seedMenu();shortMenu();
+    const selected=pick(mode.value);
+    const keep=!playing&&ms>0&&(shape.acro?shape.mode===selected.mode:!selected.acro);
     load(!keep&&!comfort,keep?Math.ceil(ms-1e-6):null);
   };
   gap.onclick=()=>{halt();manualLens=true;useLens=lens.hidden;draw()};
@@ -303,16 +328,29 @@ export function mount(args){
     if(viewIndex<state.trace.ops.length-1&&state.trace.completed)inspect(state.trace.ops.length-1);
     else send({op:'tick'},null,true);
   };
-  gateKeys.forEach((b,i)=>b.onclick=()=>to(shape.lead+i*shape.sector));
-  tight.onclick=()=>{switchCamera('slot');to(2687)};
+  gateKeys.forEach((b,i)=>b.onclick=()=>{
+    if(!shape.acro){to(shape.lead+i*shape.sector);return}
+    const p=shape.phases[i];
+    // First control at lift performs the slit’s compensation. Other phases
+    // are easier to inspect halfway through their motion.
+    to(shape.mode==='slit'&&p.name==='抬升'?p.start+1:Math.round((p.start+p.end)/2));
+  });
+  tight.onclick=()=>{switchCamera('slot');to(landmark(shape.mode))};
   prev.onclick=()=>to(Math.max(0,state.k-(state.trace.completed&&!state.contact?1:0)));
-  seek.oninput=()=>to(Number(seek.value));end.onclick=()=>to(24000);
+  seek.oninput=()=>to(Number(seek.value));end.onclick=()=>to(shape.duration);
   camera.onchange=()=>switchCamera(camera.value);
   home.onclick=()=>switchCamera('follow');
   hull.onclick=()=>world.hull(toggle(hull));
   slow.onclick=()=>toggle(slow);
   rate.onchange=()=>{credit=0;clock=performance.now()};
-  fit.onclick=()=>{halt();if(result)openFit();else send({op:'tune'},openFit)};
+  fit.onclick=()=>{
+    halt();
+    if(!shape.acro){if(result)openFit();else send({op:'tune'},openFit);return}
+    if(!through(shape.mode)){code.test();return}
+    mode.value=shape.mode+(state.scenario.tight?'':'-tight');
+    const ms=Math.ceil(+bench.dataset.time-1e-6);
+    load(false,ms||landmark(shape.mode));
+  };
   $('.q4-close').onclick=()=>{report.hidden=true;refresh();fit.focus({preventScroll:true})};
   $('.notes').onclick=()=>window.dispatchEvent(new CustomEvent('notes',{detail:'q4flight'}));
   expand.onclick=()=>{document.body.classList.toggle('big-lab',bench.classList.toggle('expanded'));refresh()};

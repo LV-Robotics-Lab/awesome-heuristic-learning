@@ -97,7 +97,7 @@ export function attach(path,text){
   // Save the exact segment at each new portal minimum. The original code stores
   // only a global minimum and the distance upper limit for each portal.
   src[78]+='\n    q4Records=[]; get q4Data(){return d}';
-  src[122]+='\n              if (this.portalGaps && dist<this.portalGaps[index]) this.q4Records[index]=globalThis.q4Watch.witness(mj,m,d,i,k,dist,[names[i],names[k]]);';
+  src[122]+='\n              if (dist<(this.portalGaps?.[index]??this.gap)) this.q4Records[index]=globalThis.q4Watch.witness(mj,m,d,i,k,dist,[names[i],names[k]]);';
   const start=gen('m',80,86,'start','*$start','start',{
     81:l=>l+';$w.call("mj_resetData")',84:l=>l+';$w.call("mj_forward")'
   });
@@ -108,7 +108,7 @@ export function attach(path,text){
     128:l=>l+';yield $w.operation("m128",[index,i,k,dist]);',
     133:l=>l // the contact test yields immediately before the conditional
   },{
-    133:'if($tests)yield $w.operation("m123",[$tests,index,this.portalGaps[index],Number(near)]);'
+    133:'if($tests)yield $w.operation("m123",[$tests,index,this.portalGaps?.[index]??this.gap,Number(near)]);'
   });
   // Both arms of the contact test must be inspectable.
   const branch=';yield $w.operation("m133",[d.ncon]);';

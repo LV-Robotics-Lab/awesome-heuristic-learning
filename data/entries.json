@@ -3463,7 +3463,8 @@
     ],
     "links": {
       "X": "https://x.com/Janebek_EE/status/2138664138725351654",
-      "Prior work": "https://jin-cao-tma.github.io/narcissus/"
+      "Prior work": "https://jin-cao-tma.github.io/narcissus/",
+      "Reset policy": "https://x.com/zycliao/status/2138887031350853895"
     },
     "scope": {
       "kind": "named",
@@ -10788,8 +10789,8 @@
   {
     "id": "q4flight",
     "name": [
-      "Q4 · Rolling through tilted gates",
-      "Q4 · 连续横滚穿越倾斜窄门"
+      "Q4 · Tilted gates and aerobatics",
+      "Q4 · 斜门穿越与特技飞行"
     ],
     "category": "control",
     "author": "ZHT1235456",
@@ -10799,8 +10800,8 @@
       "四旋翼仿真中每圈 24 秒，连续横滚 101 周，穿过 16 道倾斜窄门。MuJoCo 连续飞行 100 圈，1,600 次穿门均无接触。这段长测报告的最小净空为 2.929 毫米。"
     ],
     "detail": [
-      "The circuit starts in flight and assumes reversible thrust, full state feedback and no wind. In a separate test, a 92 mm thick body passed a 94 mm horizontal opening on 1,024 perturbed starts. With the opening reduced to 93 mm the test recorded contact. Neither experiment used a physical aircraft.",
-      "环线从飞行中开始，假设推力可反向、状态完全可见且无风。另一项测试中，厚 92 毫米的机身在 1,024 组扰动初态下通过了高 94 毫米的横缝。开口缩至 93 毫米时，测试检出接触。两项实验均为仿真。"
+      "Use the same controller to fly a 92 mm body through a straight horizontal slit. At 94 mm the nominal run clears by 0.401 mm. At 93 mm it touches the lower edge at 2.180 s. The eight standalone flights passed all 3,392 perturbed starts in both native MuJoCo and Chrome. The circuit uses a different trajectory and touches at 94 mm. These simulations assume full state feedback, reversible thrust and no wind.",
+      "直线穿横缝时，92 毫米高的机身在 94 毫米开口的标称飞行中只剩 0.401 毫米净空。飞控不变，开口降到 93 毫米，在 2.180 秒触碰下沿。八项独立动作共 3,392 次扰动开局，原生 MuJoCo 与 Chrome 均全部通过。环线用的是另一条轨迹，开口为 94 毫米时会撞框。仿真假设状态完全可见、推力可反向且无风。"
     ],
     "links": {
       "Project": "https://github.com/ZHT1235456/heuristic-quadcopter/tree/78d38702f68c53f734c1dc8f324e39b186f12b88",
@@ -10810,7 +10811,9 @@
       "Circuit tests": "https://github.com/ZHT1235456/heuristic-quadcopter/blob/78d38702f68c53f734c1dc8f324e39b186f12b88/reports/circuit.json",
       "Slit tests": "https://github.com/ZHT1235456/heuristic-quadcopter/blob/78d38702f68c53f734c1dc8f324e39b186f12b88/reports/mujoco.json",
       "Lap setup": "https://github.com/ZHT1235456/heuristic-quadcopter/blob/78d38702f68c53f734c1dc8f324e39b186f12b88/reports/README.md#L32-L36",
-      "Model assumptions": "https://github.com/ZHT1235456/heuristic-quadcopter/blob/78d38702f68c53f734c1dc8f324e39b186f12b88/README.md#L130-L134"
+      "Model assumptions": "https://github.com/ZHT1235456/heuristic-quadcopter/blob/78d38702f68c53f734c1dc8f324e39b186f12b88/README.md#L130-L134",
+      "Eight flights": "https://github.com/ZHT1235456/heuristic-quadcopter/blob/78d38702f68c53f734c1dc8f324e39b186f12b88/reports/mujoco.json",
+      "Browser tests": "https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/tree/main/tools/q4-acro"
     },
     "scope": {
       "kind": "named",

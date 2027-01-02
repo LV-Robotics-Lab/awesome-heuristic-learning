@@ -143,7 +143,7 @@ window.labCases = {
   backflip:['Backflip','单腿后空翻','Hopper-v5','223 B','physics'],
   'flight-lab':['QuadRace','四旋翼竞速','Xijie Huang','100 Hz','flight-lab'],
   'reflex-forge':['Cargo drone','吊运无人机','zxem · Lab','ReflexForge','reflex-forge'],
-  q4flight:['Q4 · Tilted gates','Q4 · 斜门穿越','ZHT1235456','1 kHz','q4flight'],
+  q4flight:['Q4 · Flight','Q4 · 特技飞行','ZHT1235456','1 kHz','q4flight'],
   skydio:['Skydio X2 flips','Skydio X2 连续前翻','Skydio X2','236 B','skydio'],
   promptpo:['PromptPO','PromptPO','Hatgis-Kessell & Brunskill','Gymnasium v5','promptpo'],
   envpool:['MuJoCo','MuJoCo','MuJoCo','EnvPool 1.4','physics'],

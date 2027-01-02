@@ -1,5 +1,6 @@
 import * as T from '../vendor/three.module.min.js';
 import {vehicle} from './vehicle.js';
+import {pitchMode} from './acro-view.js';
 
 const tau=Math.PI*2;
 const vec=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
@@ -59,6 +60,62 @@ function hall(world,radius){
   roof.rotation.x=Math.PI/2;roof.position.y=5.5;
 }
 
+// These runway markings and hangar walls are visual landmarks only. The
+// ground and all six aperture solids follow the same axes as the MuJoCo XML.
+function runway(world,shape){
+  const hasRoute=!!shape.route;
+  const lo=shape.route?.start??0,hi=shape.route?.finish??0;
+  const floor=mesh(world,new T.PlaneGeometry(120,120),solid(0x31444d));
+  floor.rotation.x=-Math.PI/2;
+  const paint=[],metal=[],lights=[];
+  const line=(x,z,w,d,c,y=.002)=>paint.push([[x,y,z],[w,.001,d],0,c]);
+  for(let i=-20;i<=20;i++){
+    line(0,i,16,.007,i%5?0x48616b:0x57717c);
+    if(Math.abs(i)<=8)line(i,0,.007,40,0x48616b);
+    for(const sign of [-1,1]){
+      const x=sign*7.8;
+      metal.push([[x,2,i],[.12,4,.992],0,i%2?0x223743:0x253c49],
+        [[x-sign*.08,1.92,i+.47],[.1,3.84,.055],0,0x102735]);
+      lights.push([[x-sign*.14,.55,i],[.016,.026,.98],0,0x61b4b6],
+        [[x-sign*.14,2.9,i],[.024,.071,.73],0,0xd1f8f4]);
+      if(i%4===0)lights.push([[x-sign*.14,1.4,i],[.018,.68,.13],0,0xf68d47]);
+    }
+  }
+  for(const sign of [-1,1]){
+    metal.push([[0,2,sign*20.5],[15.8,4,.16],0,0x243e49]);
+    for(let x=-7;x<=7;x++){
+      const z=sign*20.36;
+      metal.push([[x,1.94,z],[.06,3.88,.1],0,0x102735]);
+      lights.push([[x-.5,2.9,z],[.77,.08,.015],0,0xd1f8f4],
+        [[x-.5,.55,z],[.97,.023,.015],0,0x61b4b6]);
+    }
+    const x=sign*.61;
+    line(x,(lo+hi)/2,.019,hi-lo+2.2,0xa7c5c6,.004);
+    line(x+sign*.07,(lo+hi)/2,.026,hi-lo+2.2,0xd68549,.004);
+  }
+  if(hasRoute){
+    for(let i=Math.ceil((lo+.45)*4);i<4*(hi-.45);i++){
+      const z=i*.25;
+      line(0,z,.016,.132,0x92b9bc,.005);
+      for(const s of [-1,1])line(s*.53,z,i%4?.044:.12,.014,i%4?0x759ca5:0xe8b77f,.005);
+    }
+    line(0,0,1.15,.028,0xf9904a,.005);
+  }
+  for(const [z,col] of (hasRoute?[[lo,0x86deca],[hi,0xffb45f]]:[[0,0x86deca]])){
+    for(const [r,w] of [[.33,.014],[.27,.004],[.067,.007]]){
+      const ring=mesh(world,new T.RingGeometry(r-w,r,80),ink(col));
+      ring.position.set(0,.006,z);ring.rotation.x=-Math.PI/2;
+    }
+    for(const sign of [-1,1]){
+      line(0,z+.278*sign,.018,.26,col,.007);
+      line(.278*sign,z,.26,.018,col,.007);
+    }
+  }
+  slots(world,paint,ink(0xffffff));
+  slots(world,metal,solid(0xffffff));
+  slots(world,lights,ink(0xffffff));
+}
+
 function badges(){
   const c=document.createElement('canvas');c.width=1024;c.height=256;
   const g=c.getContext('2d');g.textAlign='center';g.textBaseline='middle';g.font='bold 74px monospace';
@@ -72,6 +129,26 @@ function badges(){
 }
 
 function portals(world,shape){
+  if(shape.acro){
+    if(!shape.opening)return [];
+    const frame=new T.Group();world.add(frame);
+    const parts=shape.gates[0].parts;
+    slots(frame,parts.map(p=>[p.p,p.size,p.q,p.name.startsWith('post')?0xee7633:
+      p.name.startsWith('rail')?0xffaa35:0x132833]),solid(0xffffff));
+    const marks=[];
+    for(const p of parts){
+      if(p.name.startsWith('foot'))continue;
+      const rail=p.name.startsWith('rail');
+      const axis=rail?0:1,span=p.size[axis],n=Math.min(3,Math.floor(span/.045));
+      for(const face of [-1,1])for(const side of [-1,1])for(let j=0;j<n;j++){
+        const q=p.p.slice();
+        q[2]+=face*(p.size[2]+.0004)/2;
+        q[axis]+=side*(span/2-.014-j*.016);
+        marks.push([q,rail?[.007,.019,.0004]:[.019,.007,.0004],0,0x452f25]);
+      }
+    }
+    slots(frame,marks,ink(0xffffff));return [frame];
+  }
   const atlas=badges();
   const paint=solid(0xffffff);
   return shape.gates.map((g,i)=>{
@@ -120,8 +197,21 @@ export function createScene(canvas,shape,signal){
   key.position.set(1,3,2);rim.position.set(-2,1,-2);
   scene.add(hemi,key,rim);
   const stadium=new T.Group();scene.add(stadium);
-  hall(stadium,shape.radius);
+  function rebuild(spec){
+    release(stadium);stadium.clear();
+    if(spec.acro)runway(stadium,spec);
+    else hall(stadium,spec.radius);
+  }
+  rebuild(shape);
   const model=vehicle(shape);scene.add(model.body);
+  // Visual floor cue, centered under the measured fuselage in every view.
+  const inkPad=document.createElement('canvas');inkPad.width=inkPad.height=96;
+  const brush=inkPad.getContext('2d'),falloff=brush.createRadialGradient(48,48,0,48,48,48);
+  falloff.addColorStop(0,'#081719');falloff.addColorStop(.56,'#08171999');falloff.addColorStop(1,'#08171900');
+  brush.fillStyle=falloff;brush.fillRect(0,0,96,96);
+  const shade=mesh(scene,new T.PlaneGeometry(.56,.56),new T.MeshBasicMaterial({
+    map:new T.CanvasTexture(inkPad),transparent:true,depthWrite:false}));
+  shade.rotation.x=-Math.PI/2;
   let doors=portals(scene,shape);
   const trace=new T.Line(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x82ede2,transparent:true,opacity:.62}));
   const trail=new T.BufferAttribute(new Float32Array(3*56),3);trace.frustumCulled=false;
@@ -137,7 +227,7 @@ export function createScene(canvas,shape,signal){
   const pos=vec(),target=vec(),fwd=vec(),offset=vec();
   const map=document.createElement('div');
   map.className='q4-map';map.setAttribute('aria-hidden','true');canvas.after(map);
-  const badges=shape.gates.map((_,i)=>{
+  const badges=Array.from({length:16},(_,i)=>{
     const el=document.createElement('i');
     el.textContent=String(i+1);map.append(el);return el;
   });
@@ -164,30 +254,45 @@ export function createScene(canvas,shape,signal){
     const {frame:f,gate:i,record,collision,path,passed}=last,g=shape.gates[i];
     const wide=camera==='ring',slot=camera==='slot',ratio=w/h;
     pos.fromArray(f.p);
-    const heading=Math.atan2(pos.z,-pos.x);
+    const acro=!!shape.acro,pitchAxis=acro&&pitchMode(shape.mode);
+    const heading=acro?0:Math.atan2(pos.z,-pos.x);
     const place=Math.hypot(pos.x-g.x,pos.z-g.z);
-    const a=slot?g.yaw:heading;
+    const a=slot?(acro&&!shape.opening&&pitchAxis?Math.PI/2:g.yaw):heading;
     fwd.set(Math.sin(a),0,Math.cos(a));
-    const nudge=slot?0:Math.max(0,Math.min(1,(place-.32)/1.35));
-    const az=wide?yaw-.3:a+yaw+(ratio>1.4?.31:.14)*nudge;
-    const elevation=wide?Math.min(1.52,pitch+.83):pitch*(.25+.75*nudge);
-    const distance=(wide?Math.max(37,47/Math.min(1,ratio)):.83+Math.max(0,1.52-ratio)*.34)*zoom;
+    const ease=u=>u*u*(3-2*u);
+    const nudge=slot?0:acro?shape.opening?ease(Math.max(0,Math.min(1,(place-.25)/2.75))):1:
+      Math.max(0,Math.min(1,(place-.32)/1.35));
+    const lo=shape.route?.start??0,hi=shape.route?.finish??0;
+    const extent=Math.max(shape.mode==='inverted'?2.75:2.15,(hi-lo+1.4)/ratio*1.42);
+    const acroAz=wide?Math.PI/2:!shape.route?(pitchAxis?1.22:.26):
+      (shape.mode==='gate'?.72:shape.mode==='slit'?.52:.28)*nudge;
+    const az=acro?yaw+acroAz:wide?yaw-.3:a+yaw+(ratio>1.4?.31:.14)*nudge;
+    const elevation=acro?(wide?Math.max(.04,pitch):pitch*(shape.opening?.12+.88*nudge:1.04)):
+      wide?Math.min(1.52,pitch+.83):pitch*(.25+.75*nudge);
+    const distance=acro?(wide?extent:.88+Math.max(0,1.52-ratio)*.30)*zoom:
+      (wide?Math.max(37,47/Math.min(1,ratio)):.83+Math.max(0,1.52-ratio)*.34)*zoom;
     const c=Math.cos(elevation);
     offset.set(-Math.sin(az)*distance*c,Math.sin(elevation)*distance,-Math.cos(az)*distance*c);
-    target.copy(pos).addScaledVector(fwd,.20*nudge);
+    target.copy(pos).addScaledVector(fwd,(acro?shape.route?.125:0:.20)*nudge);
     target.y+=.008;
-    if(wide)target.set(0,.55,0);
+    if(wide)target.set(0,acro?(shape.opening?.center||.78)*.63:.55,acro?(lo+hi)/2:0);
     eye.position.copy(target).add(offset);
     eye.aspect=ratio;eye.near=wide?.3:.008;eye.fov=wide?47:35;eye.far=wide?160:80;
     eye.lookAt(target);eye.updateProjectionMatrix();
     let active=eye;
     if(slot){
-      const span=(g.tilt===90?.275:Math.max(.17,.24*Math.abs(Math.sin(g.roll))+.06))*zoom;
+      const span=acro?Math.max(.235,(shape.height||.37)*.69)*zoom:(g.tilt===90?.275:Math.max(.17,.24*Math.abs(Math.sin(g.roll))+.06))*zoom;
       const half=Math.max(span,.274*zoom/ratio);
       door.left=-half*ratio;door.right=half*ratio;door.top=half;door.bottom=-half;
       target.set(g.x,g.y,g.z);
-      if(place>.9)target.lerp(pos,Math.min(1,(place-.9)/.7));
-      door.position.copy(target).addScaledVector(fwd,-7);
+      if(acro){
+        // An axis close-up follows the aircraft outside the aperture.
+        // Keeping the lens behind the craft also avoids a near-plane cut
+        // at the start of the 23.7 m slit run.
+        if(!shape.opening)target.copy(pos);
+        else target.lerp(pos,ease(Math.max(0,Math.min(1,(place-.23)/.8))));
+      }else if(place>.9)target.lerp(pos,Math.min(1,(place-.9)/.7));
+      door.position.copy(target).addScaledVector(fwd,acro?-19:-7);
       door.lookAt(target);door.updateProjectionMatrix();active=door;
     }
     for(let j=0;j<doors.length;j++){
@@ -195,12 +300,20 @@ export function createScene(canvas,shape,signal){
       const ahead=(pos.x-b.x)*Math.sin(b.yaw)+(pos.z-b.z)*Math.cos(b.yaw);
       const near=Math.hypot(pos.x-b.x,pos.z-b.z);
       // Avoid looking through the gate just passed when the chase camera trails behind it.
-      doors[j].visible=wide||(slot?j===i:!(near<2.4&&ahead>.255));
+      doors[j].visible=wide||(slot?j===i&&(!acro||place<.96):!(near<2.4&&ahead>.255));
     }
+    // A long straight overview can place the camera outside the hangar.
+    if(acro)for(const child of stadium.children.slice(-2))child.visible=!wide;
     stadium.visible=!slot;scene.fog=slot||wide?null:mist;
     model.update(f,show);
+    shade.visible=acro&&!slot;
+    if(shade.visible){
+      shade.position.set(pos.x,.008,pos.z);
+      shade.material.opacity=.68/(1+pos.y*1.8);
+      shade.scale.setScalar(1+pos.y*.53);
+    }
     marker.visible=wide;marker.position.copy(pos);marker.quaternion.copy(active.quaternion);
-    marker.scale.setScalar(2.9*zoom);
+    marker.scale.setScalar((acro?Math.min(2,1+extent*.014):2.9)*zoom);
     trace.visible=!slot&&path?.length>0;
     if(trace.visible){
       for(let j=0;j<path.length;j++)trail.setXYZ(j,...path[j]);
@@ -213,8 +326,8 @@ export function createScene(canvas,shape,signal){
       point.color.setHex(collision?0xff4d36:0x83fff1);
     }
     ren.render(scene,active);
-    map.hidden=!wide;
-    if(wide)labelGates(w,h,passed,i);
+    map.hidden=!wide||acro;
+    if(wide&&!acro)labelGates(w,h,passed,i);
   }
   function restore(){pitch=.24;yaw=0;zoom=1;render()}
   const on=(event,fn,extra={})=>canvas.addEventListener(event,fn,{signal,...extra});
@@ -245,10 +358,16 @@ export function createScene(canvas,shape,signal){
     camera(name){camera=name;canvas.dataset.camera=name;restore()},
     hull(on){show=on;render()},
     change(spec){
-      if(spec.height!==shape.height){
-        for(const p of doors){scene.remove(p);release(p)}
-        shape=spec;doors=portals(scene,shape);
+      last=null;
+      if(spec.acro!==shape.acro||spec.mode!==shape.mode){
+        rebuild(spec);
+        pitch=.24;yaw=0;zoom=1;
       }
+      if(spec.height!==shape.height||spec.width!==shape.width||spec.mode!==shape.mode){
+        for(const p of doors){scene.remove(p);release(p)}
+        doors=portals(scene,spec);
+      }
+      shape=spec;
     }
   };
 }

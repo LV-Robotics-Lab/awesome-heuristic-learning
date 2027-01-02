@@ -1,8 +1,9 @@
-import {load} from './source.js';
+import {createAcro,acts} from './acro.js';
+import {load} from './source.js?v=acro1';
 import {createFlight} from './flight.js';
 import {recorder} from './audit.js';
 
-let lib,flight,tuning;
+let lib,flight,tuning,isAcro=false,test;
 self.onmessage=async({data:q})=>{
   try{
     const extras={};
@@ -20,6 +21,13 @@ self.onmessage=async({data:q})=>{
       extras.tuning=tuning;
     }
     if(q.config){
+      const acro=acts.includes(q.config.mode);
+      if(acro!==isAcro){
+        flight.close();
+        if(acro)test??=await lib.acro();
+        flight=acro?createAcro(lib,test):createFlight(lib);
+        isAcro=acro;
+      }
       flight.reset({...q.config,trials:tuning?.trials});
       extras.geometry=flight.geometry();
     }

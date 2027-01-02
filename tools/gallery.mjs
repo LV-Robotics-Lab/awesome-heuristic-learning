@@ -18,6 +18,7 @@ const choices=[
   ['#reflex-forge','29/32'],['?rfSeed=404&rfPolicy=gen0#reflex-forge','101,532'],
   ['?rfPolicy=lab-swing&rfSeed=505&rfLayout=ceiling&rfCompare=1#reflex-forge','32/32'],
   ['#q4flight','1,600'],['?q4Mode=zero#q4flight','64/64'],['?q4Mode=tight#q4flight','94'],
+  ['?q4Mode=slit&q4At=2193&q4Cam=slot#q4flight','3,392/3,392'],['?q4Mode=slit-tight&q4At=5313&q4Cam=slot#q4flight','2.180'],
   ['#ocr','1,073'],
   ['?grip=fingers-05t&seed=845230#pen','1,370'],['?grip=fingers-05m&seed=845742#pen','584'],
   ['?grip=seven&seed=1034312#pen','1034281'],['?grip=seven-hour&seed=1034312#pen','350.775'],
@@ -286,7 +287,8 @@ try{
     ]));
     assert.deepEqual(settings,[[39,38,0],[42,38,72],[43.5,80,84],[45,142,97],[49,187,99],[52,117,97]]
       .map(([time,lines,rate])=>['https://www.bilibili.com/video/BV1Qj2rzvEp4/?t='+time,String(lines),rate+'%']));
-    assert.equal(await page.locator('dialog[open] .flight-compare a').count(),3);
+    assert.equal(await page.locator('dialog[open] .flight-compare a').count(),4);
+    assert.equal(await page.locator('dialog[open] .flight-compare a[href$="#q4flight"]').count(),2);
     assert.equal(await page.locator('dialog[open] .flight-compare a[href$="#flight-lab"]').count(),1);
     assert.equal(await page.locator('dialog[open] .notes-run').count(),0);
     assert.ok(await challenge.evaluate(el=>el.scrollWidth<=el.clientWidth+1));

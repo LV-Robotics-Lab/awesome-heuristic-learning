@@ -89,11 +89,11 @@ function evidence({id,t,player,pool,grip,fluid,sensor,revision,traffic,force,tas
       '两版引擎对 256 局的送达判定一致。Chrome 每步均与两版 TypeScript 原始得分相符。101,532 步中最大绝对差小于 2.3 × 10⁻¹³。作者报告第 4 代为 4/8，未找到该版程序。'),
     'reflex-forge/README.md','reflex-forge/results.csv');
   if(id==='q4flight')return row('Q4 · ZHT1235456 · MuJoCo 4.2.0',
-    t('Native MuJoCo and Chrome each cleared 64/64 perturbed starts. In a separate 100-lap run each crossed 1,600 gates and completed 10,100 rolls without a contact. The smallest sampled gap was 2.929 mm in that run.',
-      '原生 MuJoCo 和 Chrome 分别通过 64/64 次扰动开局。另一次连续 100 圈实验中，两端都穿过 1,600 道门、完成 10,100 次横滚，零接触。该次最小采样间距为 2.929 毫米。'),
-    t('The circuit starts in flight with full state feedback, reversible motors and no wind. Removing the correction or reducing the opening to 94 mm leads to contact at gate 1. This check covers the circuit in simulation only.',
-      '环线飞行中起步，使用完整状态反馈、双向电机和无风环境。去掉补偿或将短边收窄至 94 毫米，都会撞上首门。仅核验仿真环线。'),
-    'q4flight/README.md','q4flight/verified.csv');
+    t('Native MuJoCo and Chrome each passed 3,392/3,392 perturbed starts across eight standalone flights. The circuit passed its own 64/64 starts. In 100 consecutive laps each cleared 1,600 gates and completed 10,100 rolls.',
+      '原生 MuJoCo 和 Chrome 在八项独立动作上均通过 3,392/3,392 次扰动开局，环线另通过 64/64 次。两端连续 100 圈各穿过 1,600 道门并横滚 10,100 周。'),
+    t('Simulation with full state feedback and no wind. The straight 94 mm slit cleared by 0.401 mm at the closest nominal sample. Narrowing it to 93 mm caused contact at 2.180 s. A 94 mm opening on the rolling circuit also caused contact.',
+      '仿真使用完整状态反馈，未加入风。标称直线穿越 94 毫米横缝的采样最小间距为 0.401 毫米，收窄至 93 毫米后在 2.180 秒接触。环线采用 94 毫米开口时也会撞框。'),
+    'q4flight/README.md','q4-acro/pairs.csv',t('Eight flights · paired results','八项动作逐次对照'));
   if(id==='skydio')return row('Skydio X2 · MuJoCo 4.2.0',
     t('We ran the eight Python lines in native MuJoCo. All 3,600 four-motor commands matched the browser port exactly. Each launch completed four forward turns without contact.',
       '原帖的 8 行 Python 在原生 MuJoCo 运行。3,600 拍的四路电机指令逐值与网页移植版相同。三次起飞各完成四次前翻，全程无接触。'),
