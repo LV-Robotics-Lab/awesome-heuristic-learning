@@ -129,3 +129,4 @@ def analyze(pcm):
     assert len(data) % 960 == 0
     frames = [pair(data[j:j+960]) for j in range(0, len(data), 960)]
     return json.dumps(frames, separators=(',', ':'), allow_nan=False)
+
